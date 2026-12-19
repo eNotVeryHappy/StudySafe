@@ -1,0 +1,26 @@
+[project]
+name = "studysafe"
+version = "0.1.0"
+description = "StudySafe — Bilingual (TH/EN) Scholarship Evidence Checker prototype, a research assistant, not a judge."
+requires-python = ">=3.12"
+dependencies = [
+    "fastapi>=0.115.0",
+    "uvicorn[standard]>=0.32.0",
+    "httpx>=0.28.0",
+    "beautifulsoup4>=4.12.3",
+    "ddgs>=7.0.0",
+    "pydantic>=2.10.0",
+    "python-multipart>=0.0.18",
+    "python-dotenv>=1.0.1",
+    "pillow>=11.0.0",
+    "pytesseract>=0.3.13",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8.3.0",
+]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]

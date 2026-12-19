@@ -1,0 +1,57 @@
+{
+  "demos": [
+    {
+      "id": "demo_1",
+      "label_en": "Demo 1: Suspicious Post",
+      "label_th": "ตัวอย่างที่ 1: โพสต์น่าสงสัย",
+      "description_en": "Unverified fast-track scholarship post asking for an upfront processing fee and passport scan via private chat.",
+      "description_th": "โพสต์ทุนเร่งด่วนที่ไม่พบแหล่งอ้างอิง เรียกเก็บค่าดำเนินการล่วงหน้า และขอสำเนาพาสปอร์ตผ่านแชทส่วนตัว",
+      "input_type": "text",
+      "poster_domain": "global-edu-fasttrack-2026.xyz",
+      "content_en": "URGENT! Global Future Leaders Fast-Track Scholarship 2026 (UK & Japan)\nPosted by: Global Edu FastTrack (https://global-edu-fasttrack-2026.xyz)\nAmount: Full tuition + 50,000 THB/month stipend\nEligibility: Any high school or university student, no IELTS required.\nGuarantee: 100% guaranteed full scholarship seat if you register before Friday!\nDeadline: 30 April 2026\nHow to apply: Add LINE OA @fasttrack_scholar2026 immediately. Pay a 1,500 THB processing fee and send a scan of your passport and national ID card to reserve your seat.",
+      "content_th": "ด่วน! ทุน Global Future Leaders Fast-Track Scholarship 2026 (เรียนต่ออังกฤษและญี่ปุ่น)\nผู้โพสต์: Global Edu FastTrack (https://global-edu-fasttrack-2026.xyz)\nมูลค่าทุน: ทุนเต็มจำนวน + ค่าครองชีพ 50,000 บาท/เดือน\nคุณสมบัติ: นักเรียน ม.ปลาย หรือนักศึกษาทุกสาขา ไม่ต้องใช้ผลสอบ IELTS\nเงื่อนไขพิเศษ: การันตีได้ทุนแน่นอน 100% หากลงทะเบียนภายในวันศุกร์นี้\nหมดเขตรับสมัคร: 30 เมษายน 2569\nวิธีสมัคร: แอดไลน์ LINE OA @fasttrack_scholar2026 ทักแชทเพื่อจองสิทธิ์ ชำระค่าดำเนินการ 1,500 บาท และส่งสำเนาพาสปอร์ตและบัตรประชาชนเพื่อยืนยันตัวตน"
+    },
+    {
+      "id": "demo_2",
+      "label_en": "Demo 2: Real Third-Party Post",
+      "label_th": "ตัวอย่างที่ 2: โพสต์แชร์ต่อจากแหล่งจริง",
+      "description_en": "A third-party Thai scholarship aggregator sharing the UK Government Chevening Scholarship with official .org link.",
+      "description_th": "เพจรวมข่าวทุนการศึกษาที่แชร์ต่อรายละเอียดทุน Chevening ของรัฐบาลสหราชอาณาจักร พร้อมลิงก์เว็บไซต์ทางการ",
+      "input_type": "text",
+      "poster_domain": "scholarship.in.th",
+      "content_en": "Chevening Scholarships 2026/2027 — UK Government Global Scholarship Programme\nShared by: Scholarship.in.th (https://scholarship.in.th)\nProvider: UK Foreign, Commonwealth and Development Office (FCDO)\nAmount: Full university tuition fees, monthly living stipend, and return airfare to the UK.\nEligibility: Citizens of eligible countries (including Thailand) with an undergraduate degree and at least 2 years of work experience.\nFees: Free to apply (no application fee).\nDeadline: 5 November 2026\nHow to apply: Apply directly through the official Chevening online application system at https://www.chevening.org/apply/",
+      "content_th": "ข่าวดี! เปิดรับสมัครทุน Chevening Scholarships 2026/2027 โดยรัฐบาลสหราชอาณาจักร\nแชร์โดย: Scholarship.in.th (https://scholarship.in.th)\nผู้ให้ทุน: Foreign, Commonwealth and Development Office (FCDO) สหราชอาณาจักร\nมูลค่าทุน: ทุนเต็มจำนวน ครอบคลุมค่าเล่าเรียน ค่าครองชีพรายเดือน และตั๋วเครื่องบินไป-กลับ\nคุณสมบัติ: จบการศึกษาระดับปริญญาตรี และมีประสบการณ์ทำงานอย่างน้อย 2 ปี\nค่าสมัคร: สมัครฟรี ไม่มีค่าธรรมเนียมการสมัคร\nหมดเขตรับสมัคร: 5 พฤศจิกายน 2569\nวิธีสมัคร: สมัครโดยตรงผ่านเว็บไซต์ทางการของ Chevening ที่ https://www.chevening.org/apply/"
+    },
+    {
+      "id": "demo_3",
+      "label_en": "Demo 3: Credible Official Link",
+      "label_th": "ตัวอย่างที่ 3: ลิงก์ทางการที่น่าเชื่อถือ",
+      "description_en": "Official Japanese government Study in Japan (.go.jp) scholarship portal.",
+      "description_th": "ลิงก์เว็บไซต์ทางการของรัฐบาลญี่ปุ่น (.go.jp) สำหรับทุนการศึกษา MEXT",
+      "input_type": "url",
+      "poster_domain": "studyinjapan.go.jp",
+      "url": "https://www.studyinjapan.go.jp/en/planning/scholarship/"
+    },
+    {
+      "id": "demo_4",
+      "label_en": "Demo 4: Suspicious Unverified Link",
+      "label_th": "ตัวอย่างที่ 4: ลิงก์น่าสงสัย",
+      "description_en": "Unverified .xyz fast-track scholarship domain not registered or backed by any official source.",
+      "description_th": "ลิงก์โดเมน .xyz ที่ไม่ทราบตัวตนและไม่พบแหล่งข้อมูลทางการรองรับ",
+      "input_type": "url",
+      "poster_domain": "fasttrack-scholarship-2026.xyz",
+      "url": "https://fasttrack-scholarship-2026.xyz/claim-seat"
+    },
+    {
+      "id": "demo_5",
+      "label_en": "Demo 5: Thai Listing (OCSC)",
+      "label_th": "ตัวอย่างที่ 5: โพสต์ทุนไทย (ทุน ก.พ.)",
+      "description_en": "Thai-language scholarship listing sharing the Royal Thai Government OCSC scholarship.",
+      "description_th": "โพสต์ภาษาไทยแนะนำทุนรัฐบาลไทย (ทุน ก.พ. / OCSC) จากเว็บไซต์ข่าวการศึกษา",
+      "input_type": "text",
+      "poster_domain": "dek-d.com",
+      "content_en": "ประกาศรับสมัครทุนรัฐบาลไทย (ทุน ก.พ. / OCSC) ประจำปีงบประมาณ 2569\nแชร์โดย: Dek-D.com (https://www.dek-d.com/studyabroad)\nผู้ให้ทุน: สำนักงานคณะกรรมการข้าราชการพลเรือน (สำนักงาน ก.พ. / OCSC)\nมูลค่าทุน: ทุนเต็มจำนวน ครอบคลุมค่าเล่าเรียน ค่าใช้จ่ายรายเดือน และตั๋วเครื่องบินไป-กลับ\nคุณสมบัติ: สัญชาติไทย อายุไม่เกินที่กำหนด และมีผลคะแนนภาษาตามเกณฑ์ ก.พ.\nค่าสมัคร: สมัครผ่านระบบออนไลน์ทางการ ไม่มีค่าดำเนินการล่วงหน้าให้บุคคลทั่วไป\nหมดเขตรับสมัคร: 31 มกราคม 2569\nวิธีสมัคร: สมัครโดยตรงผ่านเว็บไซต์ทางการของสำนักงาน ก.พ. ที่ https://www.ocsc.go.th/",
+      "content_th": "ประกาศรับสมัครทุนรัฐบาลไทย (ทุน ก.พ. / OCSC) ประจำปีงบประมาณ 2569\nแชร์โดย: Dek-D.com (https://www.dek-d.com/studyabroad)\nผู้ให้ทุน: สำนักงานคณะกรรมการข้าราชการพลเรือน (สำนักงาน ก.พ. / OCSC)\nมูลค่าทุน: ทุนเต็มจำนวน ครอบคลุมค่าเล่าเรียน ค่าใช้จ่ายรายเดือน และตั๋วเครื่องบินไป-กลับ\nคุณสมบัติ: สัญชาติไทย อายุไม่เกินที่กำหนด และมีผลคะแนนภาษาตามเกณฑ์ ก.พ.\nค่าสมัคร: สมัครผ่านระบบออนไลน์ทางการ ไม่มีค่าดำเนินการล่วงหน้าให้บุคคลทั่วไป\nหมดเขตรับสมัคร: 31 มกราคม 2569\nวิธีสมัคร: สมัครโดยตรงผ่านเว็บไซต์ทางการของสำนักงาน ก.พ. ที่ https://www.ocsc.go.th/"
+    }
+  ]
+}

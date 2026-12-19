@@ -1,0 +1,260 @@
+from __future__ import annotations
+
+import asyncio
+from typing import Literal
+from urllib.parse import urlparse
+
+from ddgs import DDGS
+
+from app.models import (
+    ExtractedScholarship,
+    OfficialSourceResult,
+    SourceComparisonRow,
+    SourceType,
+    TrackRecordItem,
+)
+from app.pipeline.extractor import _rule_based_extract
+from app.pipeline.fetcher import extract_domain, fetch_url
+from app.pipeline.poster import _domain_matches, load_known_sources
+
+SOURCE_TYPE_LABELS: dict[SourceType, dict[str, str]] = {
+    "official_site": {"en": "Official Site", "th": "เว็บไซต์ทางการ"},
+    "government": {"en": "Government", "th": "หน่วยงานรัฐ"},
+    "university": {"en": "University", "th": "มหาวิทยาลัย"},
+    "foundation": {"en": "Foundation", "th": "มูลนิธิ / องค์กร"},
+    "news": {"en": "News", "th": "สื่อข่าว"},
+    "registry": {"en": "Registry / Directory", "th": "ทำเนียบ / ฐานข้อมูล"},
+}
+
+GOV_TLDS = (".go.th", ".gov", ".gov.uk", ".go.jp", ".gov.au", ".gov.sg", ".go.kr")
+UNI_TLDS = (".ac.th", ".edu", ".ac.uk", ".ac.jp", ".edu.au", ".edu.sg", ".edu.my", ".ac.kr", ".edu.cn", ".edu.tw")
+
+
+def is_independent_source(
+    url: str,
+    poster_domain: str | None,
+    poster_handle: str | None = None,
+) -> bool:
+    """Ensure a candidate source is NOT controlled by the poster and NOT a social media wall."""
+    domain = extract_domain(url)
+    if not domain:
+        return False
+
+    if poster_domain:
+        pd = poster_domain.lower().strip()
+        if pd.startswith("www."):
+            pd = pd[4:]
+        if domain == pd or domain.endswith("." + pd) or pd.endswith("." + domain):
+            return False
+
+    sources = load_known_sources()
+    for social in sources.get("social_domains", []):
+        if _domain_matches(domain, social):
+            return False
+
+    for agg in sources.get("known_aggregators", []):
+        if _domain_matches(domain, agg):
+            return False
+
+    if poster_handle:
+        clean_handle = poster_handle.lstrip("@").lower()
+        if clean_handle and clean_handle in url.lower():
+            return False
+
+    return True
+
+
+def classify_source_type(url: str) -> SourceType | None:
+    """Classify an independent URL into one of the allowed source types, or None if unrecognized."""
+    domain = extract_domain(url)
+    if not domain:
+        return None
+
+    sources = load_known_sources()
+
+    for prov in sources.get("official_providers", []):
+        for d in prov.get("domains", []):
+            if _domain_matches(domain, d):
+                return prov.get("source_type", "official_site")
+
+    for tld in GOV_TLDS:
+        if domain.endswith(tld):
+            return "government"
+
+    for tld in UNI_TLDS:
+        if domain.endswith(tld):
+            return "university"
+
+    if domain.endswith(".or.th"):
+        return "foundation"
+
+    for nd in sources.get("news_domains", []):
+        if _domain_matches(domain, nd):
+            return "news"
+
+    for rd in sources.get("registry_domains", []):
+        if _domain_matches(domain, rd):
+            return "registry"
+
+    return None
+
+
+def _ddgs_search_sync(query: str, max_results: int = 6) -> list[dict]:
+    try:
+        with DDGS() as ddgs:
+            results = list(ddgs.text(query, max_results=max_results))
+            return results or []
+    except Exception:
+        return []
+
+
+async def search_independent_sources(
+    extracted: ExtractedScholarship,
+    lang: Literal["th", "en"],
+) -> tuple[OfficialSourceResult, list[TrackRecordItem]]:
+    """Find official scholarship page (Section B) and provider track record (Section C)."""
+    name = extracted.name
+    provider = extracted.provider
+    not_specified_vals = {"Not specified", "ไม่ระบุในโพสต์"}
+
+    # Build targeted search queries
+    queries: list[str] = []
+    if name not in not_specified_vals:
+        short_name = " ".join(name.split()[:7])
+        if provider not in not_specified_vals and provider.lower() not in short_name.lower():
+            queries.append(f'"{short_name}" {provider} official scholarship')
+        else:
+            queries.append(f"{short_name} official scholarship")
+
+    if provider not in not_specified_vals:
+        queries.append(f"{provider} scholarship ทุนการศึกษา")
+
+    raw_results: list[dict] = []
+    for q in queries[:2]:
+        res = await asyncio.to_thread(_ddgs_search_sync, q, 6)
+        raw_results.extend(res)
+
+    # Also consider independent official URLs explicitly referenced in the post (never the poster's own domain)
+    for mentioned_url in extracted.urls_mentioned:
+        if is_independent_source(mentioned_url, extracted.poster_domain, extracted.poster_handle):
+            stype = classify_source_type(mentioned_url)
+            if stype in ("official_site", "government", "university", "foundation"):
+                raw_results.append(
+                    {
+                        "title": f"{extracted.provider} Official Page",
+                        "href": mentioned_url,
+                        "body": "",
+                    }
+                )
+
+    seen_urls: set[str] = set()
+    official_candidate: tuple[str, str, SourceType] | None = None
+    track_record: list[TrackRecordItem] = []
+
+    for item in raw_results:
+        url = (item.get("href") or item.get("link") or "").strip()
+        title = (item.get("title") or url).strip()
+        snippet = (item.get("body") or item.get("snippet") or "").strip()
+        if not url or url in seen_urls:
+            continue
+        seen_urls.add(url)
+
+        if not is_independent_source(url, extracted.poster_domain, extracted.poster_handle):
+            continue
+
+        stype = classify_source_type(url)
+        if stype is None:
+            continue
+
+        if official_candidate is None and stype in ("official_site", "government", "university", "foundation"):
+            official_candidate = (url, title, stype)
+
+        track_record.append(
+            TrackRecordItem(
+                title=title[:140],
+                url=url,
+                source_type=stype,
+                source_type_label=SOURCE_TYPE_LABELS[stype][lang],
+                snippet=snippet[:220],
+            )
+        )
+
+    # Build Section B
+    if official_candidate is None:
+        section_b = OfficialSourceResult(
+            found=False,
+            note=(
+                "No official page found for this scholarship or provider in independent sources."
+                if lang == "en"
+                else "ไม่พบหน้าเว็บไซต์ทางการของทุนหรือผู้ให้ทุนนี้ในแหล่งข้อมูลอิสระ"
+            ),
+        )
+        return section_b, track_record[:6]
+
+    off_url, off_title, off_type = official_candidate
+    fetch_res = await fetch_url(off_url)
+
+    field_labels = {
+        "deadline": "Deadline" if lang == "en" else "วันหมดเขตรับสมัคร",
+        "amount": "Amount" if lang == "en" else "มูลค่าทุน",
+        "eligibility": "Eligibility" if lang == "en" else "คุณสมบัติ",
+        "fees": "Fees" if lang == "en" else "ค่าธรรมเนียม / ค่าสมัคร",
+    }
+
+    if fetch_res.success and fetch_res.raw_text:
+        off_ext = _rule_based_extract(fetch_res.raw_text, fetch_result=fetch_res)
+        not_found_str = "Not listed on page" if lang == "en" else "ไม่พบข้อมูลในหน้าเว็บ"
+
+        def _pick(val: str) -> str:
+            return not_found_str if val in not_specified_vals else val
+
+        comparison_rows = [
+            SourceComparisonRow(
+                field=field_labels["deadline"],
+                post_says=extracted.deadline,
+                official_says=_pick(off_ext.deadline),
+            ),
+            SourceComparisonRow(
+                field=field_labels["amount"],
+                post_says=extracted.amount,
+                official_says=_pick(off_ext.amount),
+            ),
+            SourceComparisonRow(
+                field=field_labels["eligibility"],
+                post_says=extracted.eligibility,
+                official_says=_pick(off_ext.eligibility),
+            ),
+            SourceComparisonRow(
+                field=field_labels["fees"],
+                post_says=extracted.fees,
+                official_says=_pick(off_ext.fees),
+            ),
+        ]
+        note = (
+            f"Matched official source ({urlparse(off_url).hostname})."
+            if lang == "en"
+            else f"พบหน้าเว็บไซต์ทางการ ({urlparse(off_url).hostname})"
+        )
+    else:
+        unavailable = (
+            "Official page found; automated text comparison unavailable"
+            if lang == "en"
+            else "พบเว็บไซต์ทางการ แต่ไม่สามารถดึงข้อความมาเปรียบเทียบอัตโนมัติได้"
+        )
+        comparison_rows = [
+            SourceComparisonRow(field=field_labels["deadline"], post_says=extracted.deadline, official_says=unavailable),
+            SourceComparisonRow(field=field_labels["amount"], post_says=extracted.amount, official_says=unavailable),
+            SourceComparisonRow(field=field_labels["eligibility"], post_says=extracted.eligibility, official_says=unavailable),
+            SourceComparisonRow(field=field_labels["fees"], post_says=extracted.fees, official_says=unavailable),
+        ]
+        note = unavailable
+
+    section_b = OfficialSourceResult(
+        found=True,
+        url=off_url,
+        title=fetch_res.page_title or off_title,
+        source_type=off_type,
+        comparison_rows=comparison_rows,
+        note=note,
+    )
+    return section_b, track_record[:6]

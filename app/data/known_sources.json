@@ -1,0 +1,137 @@
+{
+  "official_tlds": [
+    ".ac.th",
+    ".go.th",
+    ".or.th",
+    ".edu",
+    ".gov",
+    ".edu.au",
+    ".gov.au",
+    ".ac.uk",
+    ".gov.uk",
+    ".ac.jp",
+    ".go.jp",
+    ".edu.sg",
+    ".gov.sg",
+    ".edu.my",
+    ".ac.kr",
+    ".go.kr",
+    ".edu.cn",
+    ".edu.tw"
+  ],
+  "official_providers": [
+    {
+      "name": "Chevening Scholarships",
+      "domains": ["chevening.org"],
+      "source_type": "government"
+    },
+    {
+      "name": "Fulbright Program",
+      "domains": ["fulbrightonline.org", "fulbrightthai.org", "cies.org", "eca.state.gov"],
+      "source_type": "government"
+    },
+    {
+      "name": "DAAD",
+      "domains": ["daad.de", "daad.or.th", "funding-guide.de"],
+      "source_type": "foundation"
+    },
+    {
+      "name": "MEXT Scholarship",
+      "domains": ["studyinjapan.go.jp", "mext.go.jp", "th.emb-japan.go.jp"],
+      "source_type": "government"
+    },
+    {
+      "name": "Erasmus+",
+      "domains": ["erasmus-plus.ec.europa.eu", "ec.europa.eu"],
+      "source_type": "government"
+    },
+    {
+      "name": "Office of the Civil Service Commission (OCSC Thailand)",
+      "domains": ["ocsc.go.th"],
+      "source_type": "government"
+    },
+    {
+      "name": "DPST / IPST Thailand",
+      "domains": ["ipst.ac.th", "dpst.ipst.ac.th"],
+      "source_type": "government"
+    },
+    {
+      "name": "MHESI Thailand",
+      "domains": ["mhesi.go.th"],
+      "source_type": "government"
+    },
+    {
+      "name": "Australia Awards",
+      "domains": ["dfat.gov.au", "australiaawards.gov.au"],
+      "source_type": "government"
+    },
+    {
+      "name": "Gates Cambridge",
+      "domains": ["gatescambridge.org"],
+      "source_type": "foundation"
+    },
+    {
+      "name": "Knight-Hennessy Scholars",
+      "domains": ["knight-hennessy.stanford.edu"],
+      "source_type": "university"
+    },
+    {
+      "name": "British Council",
+      "domains": ["britishcouncil.org", "britishcouncil.or.th"],
+      "source_type": "foundation"
+    }
+  ],
+  "known_aggregators": [
+    "scholarship.in.th",
+    "dek-d.com",
+    "eduzones.com",
+    "hotcourses.in.th",
+    "camphub.in.th",
+    "admissionpremium.com",
+    "afterschool.in.th",
+    "scholarshipportal.com",
+    "scholarships.com",
+    "opportunitiescorners.com",
+    "scholarshiproar.com",
+    "scholars4dev.com",
+    "globalscholarships.com"
+  ],
+  "news_domains": [
+    "bangkokpost.com",
+    "nationthailand.com",
+    "thaipbs.or.th",
+    "matichon.co.th",
+    "thairath.co.th",
+    "prachachat.net",
+    "thestandard.co",
+    "bbc.com",
+    "reuters.com",
+    "timeshighereducation.com",
+    "topuniversities.com",
+    "studyinternational.com"
+  ],
+  "registry_domains": [
+    "wikipedia.org",
+    "en.wikipedia.org",
+    "th.wikipedia.org",
+    "unesco.org",
+    "iie.org",
+    "campusfrance.org",
+    "goethe.de",
+    "studyinuk.britishcouncil.org"
+  ],
+  "social_domains": [
+    "facebook.com",
+    "fb.com",
+    "m.facebook.com",
+    "instagram.com",
+    "tiktok.com",
+    "twitter.com",
+    "x.com",
+    "line.me",
+    "lin.ee",
+    "t.me",
+    "linktr.ee",
+    "threads.net"
+  ]
+}
