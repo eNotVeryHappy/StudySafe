@@ -108,7 +108,7 @@ def test_api_endpoints_and_neutral_wording():
     demos_resp = client.get("/api/demos")
     assert demos_resp.status_code == 200
     demos_list = demos_resp.json()["demos"]
-    assert len(demos_list) == 5
+    assert len(demos_list) >= 6
     assert demos_list[2]["input_type"] == "url"
     assert demos_list[3]["input_type"] == "url"
     assert demos_list[4]["id"] == "demo_5"
@@ -128,7 +128,7 @@ def test_api_endpoints_and_neutral_wording():
         data1 = resp1.json()
         assert data1["header"]["independent_sources_count"] == 0
         assert data1["header"]["coverage_text"] == "0 independent sources found"
-        assert data1["header"]["overall_status"] == "Dangerous"
+        assert data1["header"]["overall_status"] == "warning_signs"
         assert data1["section_b"]["found"] is False
         assert "No official page found" in data1["section_b"]["note"]
         assert data1["section_e"]["aoc_1441"]["hotline"] == "1441"
@@ -188,9 +188,9 @@ def test_api_endpoints_and_neutral_wording():
         data2 = resp2.json()
         assert data2["report_lang"] == "th"
         assert data2["header"]["independent_sources_count"] >= 2
-        # The post is Thai and the fetched official page is English. The tool
-        # now asks for human review instead of treating cross-language fields as exact matches.
-        assert data2["header"]["overall_status"] == "Unsure"
+        # The official source and apply channel are independently confirmed. Detail
+        # comparisons still surface as review items because the page is in English.
+        assert data2["header"]["overall_status"] == "evidence_found"
         assert "พบแหล่งข้อมูลอิสระ" in data2["header"]["coverage_text"]
         assert data2["section_b"]["found"] is True
         assert len(data2["section_b"]["comparison_rows"]) == 4
@@ -212,7 +212,7 @@ def test_api_endpoints_and_neutral_wording():
             },
         )
         assert resp_unsure.status_code == 200
-        assert resp_unsure.json()["header"]["overall_status"] == "Unsure"
+        assert resp_unsure.json()["header"]["overall_status"] == "not_enough_evidence"
 
     # Demo 5 (Thai OCSC listing) extraction check
     ext5 = asyncio.run(extract_scholarship_info(DEMOS[4]["content_th"]))

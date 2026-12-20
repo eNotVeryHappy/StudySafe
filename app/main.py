@@ -17,6 +17,7 @@ from fastapi.staticfiles import StaticFiles
 from PIL import Image
 
 from app.models import CheckRequest, EvidenceReport, FetchResult
+from app.pipeline import demo_cache
 from app.pipeline.extractor import extract_scholarship_info
 from app.pipeline.fetcher import extract_text_from_image, fetch_url
 from app.pipeline.poster import identify_poster
@@ -83,6 +84,13 @@ async def health() -> dict[str, str]:
 async def get_demos() -> dict:
     with DEMOS_PATH.open("r", encoding="utf-8") as fh:
         return json.load(fh)
+
+
+@app.get("/api/config")
+async def get_config() -> dict:
+    """Lets the page show the demo-mode banner, so nobody mistakes saved results for live ones."""
+    return {"demo_mode": demo_cache.is_demo_mode()}
+
 
 
 @app.post("/api/check", response_model=EvidenceReport)

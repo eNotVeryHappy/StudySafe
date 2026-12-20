@@ -1,0 +1,12 @@
+{
+  "name": "studysafe-css",
+  "private": true,
+  "description": "Builds static/styles.css so the page works offline (no Tailwind CDN).",
+  "scripts": {
+    "build:css": "tailwindcss -i styles/tailwind.css -o static/styles.css --minify"
+  },
+  "devDependencies": {
+    "@tailwindcss/cli": "^4.3.5",
+    "tailwindcss": "^4.3.5"
+  }
+}

@@ -4,12 +4,13 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>StudySafe — Scholarship Evidence Checker</title>
-  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="/static/styles.css" />
 </head>
 <body class="bg-[#F4F6FC] text-[#17213C] min-h-screen flex flex-col">
+  <div id="demo-banner" class="hidden bg-[#162768] text-white text-sm text-center px-4 py-2 border-b-4 border-[#F2B925]" role="status"></div>
   <button id="report-top-button" type="button" class="fixed top-3 right-3 z-50 px-5 py-2.5 text-sm font-semibold rounded-lg bg-[#162768] hover:bg-[#0E1949] text-white shadow-md transition">Report</button>
   <!-- Top Bar -->
-  <header class="bg-[#FFFFFF] border-b border-[#D8DEEF] sticky top-0 z-10">
+  <header class="bg-[#FFFFFF] border-t-4 border-t-[#F2B925] border-b border-[#D8DEEF] sticky top-0 z-10">
     <div class="max-w-4xl mx-auto px-4 py-4 flex flex-wrap items-center justify-between gap-3">
       <div>
         <h1 id="app-title" class="text-xl font-bold text-[#17213C]">StudySafe</h1>

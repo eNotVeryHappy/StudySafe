@@ -55,6 +55,7 @@
       appSubtitle: "A research assistant, not a judge — gather independent evidence before you apply or pay.",
       topReport: "Report",
       demoLabel: "Quick Demo Scenarios",
+      demoModeBanner: "Demo mode: saved search results are in use; checks are not live.",
       tabUrl: "Paste Link",
       tabText: "Paste Text",
       tabScreenshot: "Upload Screenshot (OCR)",
@@ -66,9 +67,9 @@
       btnClearScreenshot: "Clear",
       confidenceLabel: "Source confidence",
       confidenceNote: "Evidence coverage score, not a probability or guarantee.",
-      statusSafe: "No major red flags found",
-      statusUnsure: "Not enough evidence",
-      statusDangerous: "Multiple warning signs",
+      statusEvidence: "Evidence found",
+      statusInsufficient: "Not enough evidence",
+      statusWarning: "Warning signs",
       missingTitle: "More information needed",
       missingPrompt: "The post did not include these details. Confirm them with the provider before relying on the result.",
       matchLabel: "Comparison",
@@ -114,6 +115,7 @@
       appSubtitle: "ผู้ช่วยค้นคว้าหลักฐาน ไม่ใช่ผู้ตัดสิน — รวบรวมข้อมูลจากแหล่งอิสระก่อนสมัครหรือโอนเงิน",
       topReport: "รายงาน",
       demoLabel: "ตัวอย่างทดสอบด่วน",
+      demoModeBanner: "โหมดเดโม: ใช้ผลค้นหาที่บันทึกไว้ ไม่ใช่การค้นหาสด",
       tabUrl: "วางลิงก์",
       tabText: "วางข้อความ",
       tabScreenshot: "อัปโหลดภาพหน้าจอ (OCR)",
@@ -125,9 +127,9 @@
       btnClearScreenshot: "ล้างภาพ",
       confidenceLabel: "ระดับความครอบคลุมของหลักฐาน",
       confidenceNote: "คะแนนแสดงความครอบคลุมของหลักฐาน ไม่ใช่ความน่าจะเป็นหรือการรับรอง",
-      statusSafe: "ยังไม่พบสัญญาณเสี่ยงหลัก",
-      statusUnsure: "หลักฐานยังไม่เพียงพอ",
-      statusDangerous: "พบสัญญาณเตือนหลายรายการ",
+      statusEvidence: "พบหลักฐานรองรับ",
+      statusInsufficient: "หลักฐานยังไม่เพียงพอ",
+      statusWarning: "พบสัญญาณเสี่ยง",
       missingTitle: "ต้องการข้อมูลเพิ่มเติม",
       missingPrompt: "โพสต์ไม่ได้ระบุข้อมูลเหล่านี้ โปรดยืนยันกับผู้ให้ทุนก่อนใช้ผลตรวจสอบ",
       matchLabel: "ผลเปรียบเทียบ",
@@ -178,6 +180,7 @@
     el("app-title").textContent = t.appTitle;
     el("app-subtitle").textContent = t.appSubtitle;
     el("report-top-button").textContent = t.topReport;
+    if (!el("demo-banner").classList.contains("hidden")) el("demo-banner").textContent = t.demoModeBanner;
     el("demo-label").textContent = t.demoLabel;
     el("tab-url").textContent = t.tabUrl;
     el("tab-text").textContent = t.tabText;
@@ -284,24 +287,24 @@
 
     const statusBadge = el("rpt-status-badge");
     const statusText = {
-      Safe: t.statusSafe,
-      Unsure: t.statusUnsure,
-      Dangerous: t.statusDangerous,
+      evidence_found: t.statusEvidence,
+      not_enough_evidence: t.statusInsufficient,
+      warning_signs: t.statusWarning,
     };
     statusBadge.textContent = statusText[data.header.overall_status] || data.header.overall_status_label || data.header.overall_status;
     const summaryCard = el("report-summary-card");
     const summaryColors = {
-      Safe: ["#ecfdf5", "#a7f3d0", "#059669"],
-      Unsure: ["#fffbeb", "#fcd34d", "#d97706"],
-      Dangerous: ["#fff1f2", "#fda4af", "#e11d48"],
+      evidence_found: ["#f5f7fc", "#f2b925", "#162768"],
+      not_enough_evidence: ["#fffbeb", "#f2b925", "#8a5b00"],
+      warning_signs: ["#fff1f2", "#e8a09a", "#8b1e2d"],
     };
-    const [cardBackground, cardBorder, cardAccent] = summaryColors[data.header.overall_status] || summaryColors.Unsure;
+    const [cardBackground, cardBorder, cardAccent] = summaryColors[data.header.overall_status] || summaryColors.not_enough_evidence;
     summaryCard.style.backgroundColor = cardBackground;
     summaryCard.style.borderColor = cardBorder;
     summaryCard.style.borderLeftColor = cardAccent;
-    if (data.header.overall_status === "Safe") {
-      statusBadge.className = "px-3.5 py-2 rounded-lg border border-emerald-300 bg-emerald-50 text-emerald-900 text-sm font-bold";
-    } else if (data.header.overall_status === "Dangerous") {
+    if (data.header.overall_status === "evidence_found") {
+      statusBadge.className = "px-3.5 py-2 rounded-lg border border-[#F2B925] bg-[#F5F7FC] text-[#162768] text-sm font-bold";
+    } else if (data.header.overall_status === "warning_signs") {
       statusBadge.className = "px-3.5 py-2 rounded-lg border border-rose-300 bg-rose-50 text-rose-900 text-sm font-bold";
     } else {
       statusBadge.className = "px-3.5 py-2 rounded-lg border border-amber-300 bg-amber-50 text-amber-900 text-sm font-bold";
@@ -584,7 +587,7 @@
         poster: ["Global Edu FastTrack", "Global Edu FastTrack"],
         domain: "global-edu-fasttrack-2026.xyz",
         type: ["Unknown account or unverified website", "บัญชีหรือเว็บไซต์ที่ยังไม่ยืนยัน"],
-        status: "Dangerous",
+        status: "warning_signs",
         reason: ["This post asks for a 1,500 THB upfront fee and passport/national ID scans through private LINE chat, and promises a guaranteed award. No official source supports these claims.", "โพสต์นี้เรียกเก็บเงินล่วงหน้า 1,500 บาท ขอสำเนาพาสปอร์ตและบัตรประชาชนผ่านแชท LINE ส่วนตัว และรับประกันว่าจะได้ทุน โดยไม่มีแหล่งทางการรองรับคำกล่าวอ้างเหล่านี้"],
         confidence: 0,
         flags: ["This post mentions a 1,500 THB processing fee.", "It directs applicants to private LINE chat.", "It asks for passport and national ID scans."],
@@ -595,7 +598,7 @@
         poster: ["Scholarship.in.th", "Scholarship.in.th"],
         domain: "scholarship.in.th",
         type: ["Known agency or scholarship aggregator", "เว็บไซต์รวบรวมทุนที่รู้จัก"],
-        status: "Safe",
+        status: "evidence_found",
         reason: ["Applications for 2027/28 in Thailand are closed. See the linked official pages for award, eligibility, and fee details.", "การสมัครปี 2027/28 ในประเทศไทยปิดแล้ว ดูข้อมูลทุน คุณสมบัติ และค่าธรรมเนียมได้จากหน้าเว็บทางการที่ลิงก์ไว้"],
         confidence: 100,
         confidenceReason: ["The linked official pages cover the four details shown below.", "หน้าเว็บทางการที่ลิงก์ไว้มีข้อมูลทั้งสี่รายการด้านล่าง"],
@@ -613,7 +616,7 @@
         poster: ["Study in Japan", "Study in Japan"],
         domain: "studyinjapan.go.jp",
         type: ["Official provider", "เว็บไซต์ทางการ"],
-        status: "Safe",
+        status: "evidence_found",
         confidence: 100,
         source: { title: "Japanese Government (MEXT) Scholarship", url: "https://www.studyinjapan.go.jp/en/planning/scholarships/mext-scholarships/", type: "government" },
         confidenceReason: ["The linked official page covers scholarship types, stipend, tuition, travel, and application routes.", "หน้าเว็บทางการที่ลิงก์ไว้มีข้อมูลประเภททุน เงินรายเดือน ค่าเล่าเรียน การเดินทาง และช่องทางสมัคร"],
@@ -630,7 +633,7 @@
         poster: ["FastTrack Scholarship", "FastTrack Scholarship"],
         domain: "fasttrack-scholarship-2026.xyz",
         type: ["Unknown account or unverified website", "บัญชีหรือเว็บไซต์ที่ยังไม่ยืนยัน"],
-        status: "Unsure",
+        status: "not_enough_evidence",
         reason: ["This unfamiliar URL has no confirmed provider identity or official source match. The URL alone does not prove fraud; verify the provider before sharing data or paying.", "URL นี้ไม่คุ้นเคยและยังยืนยันตัวผู้ให้ทุนหรือแหล่งทางการที่ตรงกันไม่ได้ URL เพียงอย่างเดียวยังพิสูจน์ว่าเป็นการหลอกลวงไม่ได้ ควรตรวจสอบผู้ให้ทุนก่อนส่งข้อมูลหรือชำระเงิน"],
         confidence: 10,
         flags: ["No independent official source was found.", "The URL alone cannot establish whether the offer is genuine or fraudulent.", "Verify the provider before sharing personal or payment information."],
@@ -641,7 +644,7 @@
         poster: ["Dek-D.com", "Dek-D.com"],
         domain: "dek-d.com",
         type: ["Known agency or scholarship aggregator", "เว็บไซต์รวบรวมทุนที่รู้จัก"],
-        status: "Unsure",
+        status: "not_enough_evidence",
         reason: ["The OCSC announcement confirms this 2569 scholarship and two application rounds totaling 10 awards. Both rounds have closed, so this is not an active application opportunity. Check the official announcement for the full terms.", "ประกาศสำนักงาน ก.พ. ยืนยันทุนปี 2569 นี้และการเปิดรับ 2 รอบ รวม 10 ทุน แต่ทั้งสองรอบปิดแล้ว จึงไม่ใช่โอกาสสมัครที่ยังเปิดอยู่ โปรดดูเงื่อนไขทั้งหมดในประกาศทางการ"],
         confidence: 70,
         source: { title: "OCSC 2569 scholarship announcement", url: "https://www.ocsc.go.th/?p=114703&post_type=news", type: "government" },
@@ -662,8 +665,8 @@
       status: rowStatus,
     }));
     const statusLabels = {
-      en: { Safe: "Safe", Unsure: "Unsure", Dangerous: "Dangerous" },
-      th: { Safe: "ปลอดภัย (Safe)", Unsure: "ไม่แน่ใจ (Unsure)", Dangerous: "อันตราย (Dangerous)" },
+      en: { evidence_found: "Evidence found", not_enough_evidence: "Not enough evidence", warning_signs: "Warning signs" },
+      th: { evidence_found: "พบหลักฐานรองรับ", not_enough_evidence: "หลักฐานยังไม่เพียงพอ", warning_signs: "พบสัญญาณเสี่ยง" },
     };
     const reasons = examples.flags ? (lang === "en" ? examples.flags : examples.flags_th) : [];
     const scamNextSteps = index === 0
@@ -870,4 +873,14 @@
 
   applyLanguage("en");
   switchTab("text");
+  fetch("/api/config")
+    .then((response) => (response.ok ? response.json() : null))
+    .then((config) => {
+      const banner = el("demo-banner");
+      if (config && config.demo_mode) {
+        banner.textContent = I18N[uiLang].demoModeBanner;
+        banner.classList.remove("hidden");
+      }
+    })
+    .catch(() => {});
 })();

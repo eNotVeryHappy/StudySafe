@@ -19,3 +19,9 @@ htmlcov/
 # OS
 .DS_Store
 app/data/submissions.sqlite3*
+
+# Node (only used to build static/styles.css)
+node_modules/
+
+# Node (only used to build static/styles.css)
+node_modules/

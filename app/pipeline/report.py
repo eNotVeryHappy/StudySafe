@@ -9,6 +9,7 @@ from app.models import (
     EvidenceReport,
     ExtractedScholarship,
     OfficialSourceResult,
+    OverallStatus,
     PosterIdentity,
     ReportHeader,
     SectionE,
@@ -26,16 +27,16 @@ def _build_observations(
 
     if "upfront_fee" in flags:
         obs.append(
-            "This post mentions an upfront, processing, or registration fee. Most legitimate government and university scholarships do not charge fees to reserve a seat; confirm directly on the official provider site before paying."
+            "This post asks for money upfront (a processing, deposit, visa, insurance or agency fee). Legitimate scholarships do not charge to reserve a seat, and for overseas jobs, check the agency with Thailand's Department of Employment first; confirm on the official site before paying."
             if lang == "en"
-            else "โพสต์นี้มีการกล่าวถึงค่าดำเนินการ ค่ามัดจำ หรือค่าจองสิทธิ์ โดยทั่วไปทุนรัฐบาลและมหาวิทยาลัยทางการมักไม่เรียกเก็บเงินเพื่อจองสิทธิ์ ควรตรวจสอบกับเว็บไซต์ทางการของผู้ให้ทุนก่อนโอนเงิน"
+            else "โพสต์นี้เรียกเงินล่วงหน้า (เช่น ค่าดำเนินการ ค่ามัดจำ ค่าวีซ่า ค่าประกัน หรือค่านายหน้า) ทุนการศึกษาทางการไม่เก็บเงินเพื่อจองสิทธิ์ และการไปทำงานต่างประเทศควรตรวจกับกรมการจัดหางานก่อน ควรยืนยันกับเว็บไซต์ทางการก่อนโอนเงิน"
         )
 
     if "guaranteed_award" in flags:
         obs.append(
-            "This post uses guaranteed-award language (e.g., '100% guaranteed'). Legitimate scholarships normally select recipients through competitive review."
+            "This post promises a guaranteed result (e.g., '100% guaranteed', 'visa guaranteed'). Real scholarships select through review, and no one can guarantee a visa."
             if lang == "en"
-            else "โพสต์นี้มีการใช้ถ้อยคำรับรองผล (เช่น 'การันตีได้ทุน 100%') โดยปกติทุนการศึกษาที่ถูกต้องจะมีกระบวนการคัดเลือกตามคุณสมบัติ"
+            else "โพสต์นี้ใช้คำรับรองผล (เช่น 'การันตีได้ทุน 100%' หรือ 'ได้วีซ่าแน่นอน') ทุนจริงมีการคัดเลือกตามคุณสมบัติ และไม่มีใครรับรองผลวีซ่าได้"
         )
 
     if "private_chat" in flags:
@@ -50,6 +51,15 @@ def _build_observations(
             "This post requests sensitive identity documents (such as a passport scan, national ID, or bank details) early in the process. Confirm the recipient's official identity before sending personal documents."
             if lang == "en"
             else "โพสต์นี้มีการขอเอกสารสำคัญส่วนตัว (เช่น สำเนาพาสปอร์ต บัตรประชาชน หรือข้อมูลบัญชี) ตั้งแต่ขั้นตอนแรก ควรยืนยันตัวตนผู้รับอย่างเป็นทางการก่อนส่งเอกสาร"
+        )
+
+    if "apply_link_mismatch" in flags:
+        apply = ", ".join(extracted.apply_domains[:3])
+        official = ", ".join(section_b.official_domains[:3])
+        obs.append(
+            f"The post sends you to apply at {apply}, which is not the official site ({official}). Scammers often reuse a real scholarship name with a look-alike link."
+            if lang == "en"
+            else f"โพสต์นี้ให้ไปสมัครที่ {apply} ซึ่งไม่ใช่เว็บทางการ ({official}) มิจฉาชีพมักใช้ชื่อทุนจริงคู่กับลิงก์ที่หน้าตาคล้ายกัน"
         )
 
     if not section_b.found:
@@ -69,60 +79,60 @@ def _build_observations(
     return obs
 
 
+STATUS_LABELS: dict[str, dict[str, str]] = {
+    "evidence_found": {"en": "Evidence found", "th": "พบหลักฐานรองรับ"},
+    "not_enough_evidence": {"en": "Not enough evidence", "th": "หลักฐานยังไม่พอ"},
+    "warning_signs": {"en": "Warning signs found", "th": "พบสัญญาณเสี่ยง"},
+}
+
+
 def _determine_overall_status(
     extracted: ExtractedScholarship,
     section_a: PosterIdentity,
     section_b: OfficialSourceResult,
     independent_count: int,
     lang: Literal["th", "en"],
-) -> tuple[Literal["Safe", "Unsure", "Dangerous"], str, str]:
+) -> tuple[OverallStatus, str, str]:
     flags = set(extracted.observation_flags)
     rep_flagged = "flagged" in section_a.reputation_status.lower()
 
+    def _out(status: OverallStatus, reason_en: str, reason_th: str) -> tuple[OverallStatus, str, str]:
+        return status, STATUS_LABELS[status][lang], (reason_en if lang == "en" else reason_th)
+
     if rep_flagged or len(flags) >= 2 or ("upfront_fee" in flags and not section_b.found):
-        label = "Dangerous" if lang == "en" else "อันตราย (Dangerous)"
-        reason = (
-            "Multiple high-risk indicators detected (e.g., upfront fee, guaranteed award, private chat, or ID request) without official verification."
-            if lang == "en"
-            else "พบสัญญาณความเสี่ยงหลายรายการ (เช่น ค่าดำเนินการล่วงหน้า การันตีผล แชทส่วนตัว หรือขอเอกสารสำคัญ) และไม่พบการยืนยันจากแหล่งทางการ"
+        return _out(
+            "warning_signs",
+            "Several warning signs (such as an upfront fee, a guaranteed award, private chat, an early ID request, or an apply link that is not the official site) and no official confirmation.",
+            "พบสัญญาณเสี่ยงหลายข้อ (เช่น เรียกค่าดำเนินการล่วงหน้า การันตีได้ทุน ให้คุยแชทส่วนตัว ขอเอกสารสำคัญ หรือลิงก์สมัครไม่ใช่เว็บทางการ) และไม่มีแหล่งทางการยืนยัน",
         )
-        return "Dangerous", label, reason
-
-    comparison_statuses = [row.status for row in section_b.comparison_rows]
-    if "mismatch" in comparison_statuses:
-        label = "Unsure" if lang == "en" else "ไม่แน่ใจ (Unsure)"
-        reason = (
-            "Some details differ between the post and the official page. Check the highlighted fields before acting."
-            if lang == "en"
-            else "รายละเอียดบางรายการไม่ตรงกันระหว่างโพสต์กับหน้าเว็บทางการ ควรตรวจสอบหัวข้อที่ระบุให้ชัดเจนก่อนดำเนินการ"
+    if "apply_link_mismatch" in flags:
+        official = ", ".join(section_b.official_domains[:3]) or "-"
+        return _out(
+            "not_enough_evidence",
+            f"This post uses a known scholarship name, but its apply link is not on the official site ({official}). Apply only through the official site.",
+            f"โพสต์นี้ใช้ชื่อทุนที่มีอยู่จริง แต่ลิงก์สมัครไม่ใช่เว็บทางการ ({official}) ให้สมัครผ่านเว็บทางการเท่านั้น",
         )
-        return "Unsure", label, reason
 
-    missing_input = any(
-        value in ("Not specified", "ไม่ระบุในโพสต์")
-        for value in (extracted.name, extracted.provider, extracted.deadline, extracted.amount, extracted.eligibility, extracted.fees)
-    )
-    enough_comparison = bool(comparison_statuses) and all(status == "match" for status in comparison_statuses)
+    # Evidence found requires an independent official page, a matching application
+    # channel when one is provided, and no detected warning signs. Detail gaps remain
+    # visible in the report but do not erase the independent evidence that was found.
     if (
-        ((section_b.found and enough_comparison) or (section_a.poster_type == "official_provider" and independent_count >= 1))
-        and not missing_input
+        section_b.found
+        and section_b.apply_channel_matches is not False
+        and independent_count >= 1
         and len(flags) == 0
     ):
-        label = "Safe" if lang == "en" else "ปลอดภัย (Safe)"
-        reason = (
-            "Matched independent official source(s) with no upfront-fee, guarantee, private-chat, or early-ID indicators."
-            if lang == "en"
-            else "พบแหล่งข้อมูลทางการอิสระรองรับ และไม่พบสัญญาณการเรียกเก็บเงิน การันตีผล หรือการขอเอกสารสำคัญ"
+        return _out(
+            "evidence_found",
+            "An independent search found the official page, the apply link (if any) is on the official site, and no warning signs were seen. Still confirm on the official site before you send documents or money.",
+            "ค้นเจอหน้าทางการจากแหล่งอิสระ ลิงก์สมัคร (ถ้ามี) อยู่บนเว็บทางการ และไม่พบสัญญาณเสี่ยง แต่ยังควรยืนยันกับเว็บทางการก่อนส่งเอกสารหรือโอนเงิน",
         )
-        return "Safe", label, reason
 
-    label = "Unsure" if lang == "en" else "ไม่แน่ใจ (Unsure)"
-    reason = (
-        "Insufficient independent official confirmation or mixed signals; verify directly on the provider's official website."
-        if lang == "en"
-        else "ข้อมูลจากแหล่งอิสระยังไม่เพียงพอหรือไม่ชัดเจน ควรตรวจสอบกับเว็บไซต์ทางการของผู้ให้ทุนโดยตรง"
+    return _out(
+        "not_enough_evidence",
+        "Independent sources do not confirm this post yet, or the signals are mixed. Check directly on the provider's official website.",
+        "แหล่งข้อมูลอิสระยังยืนยันโพสต์นี้ไม่ได้ หรือสัญญาณยังไม่ชัด ควรตรวจสอบกับเว็บไซต์ทางการของผู้ให้ทุนโดยตรง",
     )
-    return "Unsure", label, reason
 
 
 def _missing_fields(extracted: ExtractedScholarship, lang: Literal["th", "en"]) -> list[str]:
@@ -157,6 +167,9 @@ def build_report(
     if section_b.found and section_b.url:
         unique_urls.add(section_b.url)
     count = len(unique_urls)
+
+    if section_b.apply_channel_matches is False and "apply_link_mismatch" not in extracted.observation_flags:
+        extracted.observation_flags.append("apply_link_mismatch")
 
     coverage_text = (
         f"{count} independent sources found"
@@ -268,9 +281,9 @@ def build_report(
     )
 
     footer = (
-        "Disclaimer: This report summarizes publicly observable information and independent search results. It is a research aid, not a legal, financial, or safety verdict."
+        "Disclaimer: This report summarizes publicly observable information and independent search results. It is a research aid, not a legal or financial verdict and not a guarantee."
         if lang == "en"
-        else "ข้อจำกัดความรับผิดชอบ: รายงานนี้สรุปข้อมูลที่สังเกตได้จากโพสต์และผลการค้นหาจากแหล่งข้อมูลอิสระ เพื่อช่วยประกอบการตัดสินใจเท่านั้น ไม่ใช่คำตัดสินทางกฎหมาย การเงิน หรือการรับรองความปลอดภัย"
+        else "ข้อจำกัดความรับผิดชอบ: รายงานนี้สรุปข้อมูลที่สังเกตได้จากโพสต์และผลการค้นหาจากแหล่งข้อมูลอิสระ เพื่อช่วยประกอบการตัดสินใจเท่านั้น ไม่ใช่คำตัดสินทางกฎหมายหรือการเงิน และไม่ใช่การรับประกัน"
     )
 
     return EvidenceReport(
