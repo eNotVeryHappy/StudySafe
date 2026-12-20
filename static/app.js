@@ -666,6 +666,11 @@
       th: { Safe: "ปลอดภัย (Safe)", Unsure: "ไม่แน่ใจ (Unsure)", Dangerous: "อันตราย (Dangerous)" },
     };
     const reasons = examples.flags ? (lang === "en" ? examples.flags : examples.flags_th) : [];
+    const scamNextSteps = index === 0
+      ? [lang === "en"
+        ? "If you already paid or shared information: contact your bank and AOC 1441 immediately to request help stopping the transfer; report it to police and keep transfer receipts, chat screenshots, profile details, and account numbers."
+        : "หากโอนเงินหรือส่งข้อมูลไปแล้ว: ติดต่อธนาคารและ AOC 1441 ทันทีเพื่อขอความช่วยเหลือระงับธุรกรรม แจ้งความกับตำรวจ และเก็บสลิป ภาพแชท รายละเอียดโปรไฟล์ และเลขบัญชีไว้เป็นหลักฐาน"]
+      : [];
 
     return {
       report_lang: lang,
@@ -705,9 +710,14 @@
         source_type_label: sourceTypeLabel,
         snippet: "",
       })),
-      section_d: reasons.length ? reasons : [examples.reason[lang === "en" ? 0 : 1]],
+      section_d: [...(reasons.length ? reasons : [examples.reason[lang === "en" ? 0 : 1]]), ...scamNextSteps],
       section_e: {
-        official_links: links,
+        official_links: index === 0
+          ? [
+              { label: lang === "en" ? "Bank of Thailand: What to do after a financial scam" : "ธนาคารแห่งประเทศไทย: วิธีรับมือเมื่อถูกหลอกทางการเงิน", url: "https://www.bot.or.th/th/research-and-publications/articles-and-publications/bot-magazine-issues/phrasiam-69-1/Financial-fraud-in-the-age-of-AI.html", source_type: "government" },
+              { label: lang === "en" ? "Official online police report" : "แจ้งความออนไลน์กับตำรวจ", url: "https://www.thaipoliceonline.go.th/", source_type: "government" },
+            ]
+          : links,
         application_links: index === 1
           ? [{ label: lang === "en" ? "Open the Chevening application form" : "เปิดแบบฟอร์มสมัคร Chevening", url: "https://www.chevening.org/apply/" }]
           : index === 2
@@ -716,7 +726,9 @@
         aoc_1441: {
           title: lang === "en" ? "Thailand Anti-Online Scam Operation Center (AOC 1441)" : "ศูนย์ปฏิบัติการแก้ไขปัญหาอาชญากรรมออนไลน์ (AOC 1441)",
           hotline: "1441",
-          message: lang === "en" ? "If you have transferred money or shared sensitive information, contact the relevant official agencies immediately." : "หากโอนเงินหรือส่งข้อมูลสำคัญไปแล้ว โปรดติดต่อหน่วยงานทางการที่เกี่ยวข้องทันที",
+          message: index === 0
+            ? (lang === "en" ? "If money was transferred, contact your bank and AOC 1441 right away." : "หากมีการโอนเงิน โปรดติดต่อธนาคารและ AOC 1441 ทันที")
+            : (lang === "en" ? "If you have transferred money or shared sensitive information, contact the relevant official agencies immediately." : "หากโอนเงินหรือส่งข้อมูลสำคัญไปแล้ว โปรดติดต่อหน่วยงานทางการที่เกี่ยวข้องทันที"),
         },
         guidance: lang === "en"
           ? ["Check the provider's official page before acting on a scholarship post.", "Do not pay fees or share sensitive documents until the provider is confirmed."]
