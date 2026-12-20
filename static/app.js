@@ -1,6 +1,5 @@
 (() => {
   const TABS = ["text", "url", "screenshot", "parent"];
-  const POLICE_URL = "https://www.thaipoliceonline.go.th";
 
   let uiLang = (navigator.language || "").toLowerCase().startsWith("en") ? "en" : "th";
   let activeTab = "text";
@@ -8,7 +7,6 @@
   let demoMode = false;
   let checklist = { th: [], en: [] };
   const parentAnswers = {};
-  let lastResult = null; // { kind: "post" | "parent", data, input }
 
   const I18N = {
     th: {
@@ -51,17 +49,6 @@
       call1441: "โทร 1441 สายด่วนแจ้งกลโกงออนไลน์",
       whatNext: "ต้องทำอะไรต่อ",
       seeEvidence: "ดูหลักฐาน",
-      reportTitle: "รายงานแหล่งทุนปลอม",
-      reportSteps: [
-        "กด \"คัดลอกข้อความแจ้งความ\" ด้านล่าง",
-        "เปิดเว็บแจ้งความออนไลน์ แล้ววางข้อความในช่องรายละเอียดเหตุการณ์",
-        "แนบรูปหน้าจอโพสต์ แชต เลขบัญชีปลายทาง และสลิป (ถ้ามี)",
-      ],
-      copyReport: "คัดลอกข้อความแจ้งความ",
-      openPolice: "เปิดเว็บแจ้งความออนไลน์",
-      copied: "คัดลอกแล้ว วางในช่องรายละเอียดของหน้าแจ้งความได้เลย",
-      copyFailed: "คัดลอกไม่ได้ ให้เลือกข้อความเองจากกล่องนี้",
-      reportNote: "แอปนี้ไม่ได้ส่งเรื่องให้ตำรวจ คุณต้องแจ้งความเองที่เว็บแจ้งความออนไลน์ หรือโทร 1441",
       secA: "ใครเป็นคนโพสต์",
       lblPosterName: "ชื่อผู้โพสต์ / เพจ",
       lblPosterDomain: "เว็บ / บัญชี",
@@ -83,7 +70,6 @@
       factAmount: "จำนวนเงิน",
       factActions: "สิ่งที่ถูกขอให้ทำ",
       none: "ไม่พบ",
-      reportHeader: "ข้อความแจ้งความ (สร้างโดย StudySafe)",
     },
     en: {
       pageTitle: "StudySafe — Scholarship Evidence Checker",
@@ -125,17 +111,6 @@
       call1441: "Call 1441 scam hotline",
       whatNext: "What to do next",
       seeEvidence: "See the evidence",
-      reportTitle: "Report a fake scholarship",
-      reportSteps: [
-        "Press \"Copy police report text\" below.",
-        "Open the online police report site and paste it into the incident details box.",
-        "Attach screenshots of the post, the chat, the receiving account number and any transfer slip.",
-      ],
-      copyReport: "Copy police report text",
-      openPolice: "Open online police report",
-      copied: "Copied. Paste it into the details box on the police report page.",
-      copyFailed: "Could not copy. Please select the text yourself.",
-      reportNote: "This app does not send anything to the police. You must file the report yourself online or call 1441.",
       secA: "Who posted this",
       lblPosterName: "Poster / page name",
       lblPosterDomain: "Website / account",
@@ -157,7 +132,6 @@
       factAmount: "Amount",
       factActions: "What you are asked to do",
       none: "None found",
-      reportHeader: "Police report text (made with StudySafe)",
     },
   };
 
@@ -188,10 +162,6 @@
     "parent-intro": "parentIntro",
     "label-story": "labelStory",
     "btn-demo-toggle": "demoToggle",
-    "report-helper-title": "reportTitle",
-    "btn-copy-report": "copyReport",
-    "btn-open-police": "openPolice",
-    "report-helper-note": "reportNote",
     "sec-a-title": "secA",
     "sec-b-title": "secB",
     "sec-c-title": "secC",
@@ -227,10 +197,6 @@
     document.title = s.pageTitle;
     Object.entries(STATIC_TEXT).forEach(([id, key]) => setText(id, s[key]));
     el("input-story").placeholder = s.storyPlaceholder;
-
-    const stepsList = el("report-helper-steps");
-    stepsList.innerHTML = "";
-    s.reportSteps.forEach((step) => addLi(stepsList, step));
 
     ["th", "en"].forEach((code) => {
       const btn = el(`btn-lang-${code}`);
@@ -448,9 +414,6 @@
     });
     actions.appendChild(next);
 
-    el("report-helper").classList.toggle("hidden", !URGENT.has(status));
-    setText("copy-status", "");
-
     card.classList.remove("hidden");
     card.scrollIntoView({ behavior: scrollBehavior(), block: "start" });
     el("result-heading").focus({ preventScroll: true });
@@ -624,72 +587,6 @@
     });
   }
 
-  // ---------- report.txt (WP9 short form: built in the browser, nothing stored on the server) ----------
-  function bangkokNow(th) {
-    const d = new Date(Date.now() + 7 * 3600 * 1000);
-    return d.toISOString().slice(0, 16).replace("T", " ") + (th ? " (เวลาไทย)" : " (Bangkok time)");
-  }
-
-  function buildReportText() {
-    if (!lastResult) return "";
-    const d = lastResult.data;
-    const th = d.report_lang === "th";
-    const L = I18N[d.report_lang];
-    const lines = [L.reportHeader, (th ? "เวลาที่ตรวจ: " : "Checked at: ") + bangkokNow(th), ""];
-    if (lastResult.kind === "parent") {
-      lines.push(
-        th
-          ? "เหตุการณ์: มีผู้ติดต่อบุตรของข้าพเจ้าอ้างเรื่องทุนการศึกษา และให้ครอบครัวโอนเงินหรือแสดงเงินในบัญชี"
-          : "Incident: someone contacted my child about a scholarship and asked the family to transfer or show money.",
-      );
-      lines.push((th ? "สิ่งที่ลูกเล่า: " : "What my child said: ") + lastResult.input.story);
-      lines.push((th ? "จำนวนเงินที่ถูกขอ: " : "Amount asked: ") + d.facts.amount);
-      lines.push((th ? "สิ่งที่ถูกขอให้ทำ: " : "Asked to: ") + (d.facts.requested_action_labels.join(", ") || "-"));
-      const yes = d.checklist.filter((c) => c.answer === "yes").map((c) => "- " + c.question);
-      if (yes.length) lines.push(th ? "สัญญาณที่พบ:" : "Signs seen:", ...yes);
-      lines.push((th ? "ผลตรวจของ StudySafe: " : "StudySafe result: ") + d.outcome_label);
-    } else {
-      lines.push(th ? "เหตุการณ์: พบโพสต์ประกาศทุนการศึกษาที่มีสัญญาณหลอกลวง" : "Incident: a scholarship post with scam warning signs.");
-      lines.push((th ? "ชื่อทุนในโพสต์: " : "Scholarship named in post: ") + d.header.scholarship_name);
-      lines.push((th ? "ผู้โพสต์: " : "Posted by: ") + d.header.poster_display);
-      lines.push((th ? "สิ่งที่ตรวจ: " : "Checked: ") + d.header.input_checked);
-      const apply = (d.extraction_summary.apply_domains || []).join(", ");
-      if (apply) lines.push((th ? "เว็บที่โพสต์ให้ไปสมัคร: " : "Apply sites in post: ") + apply);
-      const urls = (d.extraction_summary.urls_mentioned || []).join(" ");
-      if (urls) lines.push((th ? "ลิงก์ทั้งหมดในโพสต์: " : "All links in post: ") + urls);
-      if (d.extraction_summary.poster_handle) lines.push((th ? "บัญชีที่ให้ติดต่อ: " : "Contact account: ") + d.extraction_summary.poster_handle);
-      lines.push((th ? "ผลตรวจของ StudySafe: " : "StudySafe result: ") + d.header.overall_status_label);
-      lines.push(th ? "สิ่งที่พบ:" : "Findings:");
-      d.section_d.forEach((o) => lines.push("- " + o));
-      if (d.section_b.found && d.section_b.url) lines.push((th ? "เว็บทางการที่ควรเป็น: " : "Official site should be: ") + d.section_b.url);
-    }
-    lines.push(
-      "",
-      th
-        ? "หลักฐานที่แนบ: ภาพหน้าจอโพสต์หรือโปรไฟล์ผู้โพสต์, ภาพแชต, เลขบัญชีปลายทาง, สลิปโอนเงิน (ถ้ามี)"
-        : "Evidence attached: screenshots of the post or profile, the chat, the receiving account number, transfer slip (if any).",
-    );
-    return lines.join("\n");
-  }
-
-  async function copyReport() {
-    const text = buildReportText();
-    try {
-      await navigator.clipboard.writeText(text);
-      setText("copy-status", t().copied);
-    } catch (_) {
-      const status = el("copy-status");
-      status.textContent = t().copyFailed;
-      const ta = document.createElement("textarea");
-      ta.value = text;
-      ta.rows = 8;
-      ta.readOnly = true;
-      ta.className = "w-full rounded border border-[#8C7B6B] p-2 text-sm mt-2";
-      status.appendChild(ta);
-      ta.select();
-    }
-  }
-
   // ---------- Submit ----------
   async function submitCheck(e) {
     if (e) e.preventDefault();
@@ -699,7 +596,6 @@
     const tab = activeTab;
     let ok = false;
     let resp;
-    let input = {};
 
     if (tab === "parent" && !el("input-story").value.trim()) return showError(s.errEmptyStory);
     if (tab === "screenshot" && !(el("input-file").files || []).length) return showError(s.errNoFile);
@@ -709,11 +605,10 @@
     startProgress();
     try {
       if (tab === "parent") {
-        input = { story: el("input-story").value.trim(), answers: { ...parentAnswers } };
         resp = await fetch("/api/parent-check", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ ...input, lang: uiLang }),
+          body: JSON.stringify({ story: el("input-story").value.trim(), answers: { ...parentAnswers }, lang: uiLang }),
         });
       } else if (tab === "screenshot") {
         const fd = new FormData();
@@ -722,7 +617,6 @@
         resp = await fetch("/api/check/upload", { method: "POST", body: fd });
       } else {
         const content = el(`input-${tab}`).value.trim();
-        input = { content };
         resp = await fetch("/api/check", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
@@ -739,10 +633,8 @@
       ok = true;
       stopProgress(true);
       if (tab === "parent") {
-        lastResult = { kind: "parent", data: payload, input };
         renderParentReport(payload);
       } else {
-        lastResult = { kind: "post", data: payload, input };
         renderPostReport(payload);
       }
     } catch (err) {
@@ -771,8 +663,6 @@
       el(`tab-${name}`).addEventListener("keydown", onTabKey);
     });
     el("check-form").addEventListener("submit", submitCheck);
-    el("btn-copy-report").addEventListener("click", copyReport);
-    el("btn-open-police").href = POLICE_URL;
     el("btn-demo-toggle").addEventListener("click", () => {
       const menu = el("demo-menu");
       const open = menu.classList.toggle("hidden") === false;

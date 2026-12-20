@@ -10,5 +10,3 @@
 | หลักฐานที่ตำรวจใช้ตอนแจ้งความ: ภาพโปรไฟล์ ลิงก์ ภาพแชต เลขบัญชีปลายทาง สลิป | ไทยรัฐ (19 ม.ค. 2569) | https://www.thairath.co.th/lifestyle/life/2908696 |
 | แจ้งความออนไลน์ได้ที่ thaipoliceonline.go.th ที่เดียว ไม่รับแจ้งผ่านเพจหรือแชต | Thai PBS | https://www.thaipbs.or.th/now/content/1223 |
 | สายด่วน AOC 1441 ตลอด 24 ชั่วโมง | Thai PBS | https://www.thaipbs.or.th/now/content/1223 |
-
-หมายเหตุ: hand-off plan เขียนเว็บแจ้งความเป็น thaipoliceonline.com แต่เว็บทางการคือ **thaipoliceonline.go.th** แอปใช้ .go.th
