@@ -32,17 +32,13 @@ def test_demo_mode_replays_every_demo_without_network(monkeypatch):
     ):
         for demo in DEMOS:
             for lang in ("th", "en"):
-                if demo["input_type"] == "parent":
-                    r = client.post("/api/parent-check", json={"story": demo[f"content_{lang}"], "answers": demo["answers"], "lang": lang})
-                    assert r.json()["outcome"] == "stop_transfer"
-                    continue
                 content = demo.get("url") or demo[f"content_{lang}"]
                 r = client.post("/api/check", json={"input_type": demo["input_type"], "content": content, "lang": lang})
                 if demo["id"] == "demo_4":
                     assert r.status_code == 422  # the .xyz site does not resolve; saved as a failed fetch
                     continue
                 status = r.json()["header"]["overall_status"]
-                expected = {"demo_1": "warning_signs", "demo_7": "not_enough_evidence"}.get(demo["id"], "evidence_found")
+                expected = {"demo_1": "warning_signs", "demo_6": "not_enough_evidence"}.get(demo["id"], "evidence_found")
                 assert status == expected, (demo["id"], lang, status)
     demo_cache.reset()
 

@@ -113,49 +113,6 @@ class SectionE(BaseModel):
     guidance: list[str] = Field(default_factory=list)
 
 
-ParentAnswer = Literal["yes", "no", "unsure"]
-ParentOutcome = Literal["stop_transfer", "warning_signs", "not_enough_evidence"]
-
-
-class ParentCheckRequest(BaseModel):
-    story: str
-    answers: dict[str, ParentAnswer] = Field(default_factory=dict)
-    lang: Literal["auto", "th", "en"] = "auto"
-
-
-class ParentChecklistItem(BaseModel):
-    id: str
-    question: str
-    weight: Literal["high", "medium"]
-    answer: ParentAnswer | None = None
-
-
-class ParentStoryFacts(BaseModel):
-    scholarship_name: str
-    provider: str
-    amount: str
-    mentions_scholarship: bool
-    requested_actions: list[str] = Field(default_factory=list)
-    requested_action_labels: list[str] = Field(default_factory=list)
-
-
-class ParentReport(BaseModel):
-    report_lang: Literal["th", "en"]
-    outcome: ParentOutcome
-    outcome_label: str
-    outcome_reason: str
-    reasons: list[str] = Field(default_factory=list)
-    facts: ParentStoryFacts
-    checklist: list[ParentChecklistItem] = Field(default_factory=list)
-    official_found: bool = False
-    official_url: str | None = None
-    official_note: str = ""
-    next_steps: list[str] = Field(default_factory=list)
-    hotlines: list[dict[str, str]] = Field(default_factory=list)
-    date_checked: str
-    footer_disclaimer: str
-
-
 class EvidenceReport(BaseModel):
     report_lang: Literal["th", "en"]
     header: ReportHeader

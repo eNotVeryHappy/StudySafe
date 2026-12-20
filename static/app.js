@@ -1,12 +1,10 @@
 (() => {
-  const TABS = ["text", "url", "screenshot", "parent"];
+  const TABS = ["text", "url", "screenshot"];
 
   let uiLang = (navigator.language || "").toLowerCase().startsWith("en") ? "en" : "th";
   let activeTab = "text";
   let demosData = [];
   let demoMode = false;
-  let checklist = { th: [], en: [] };
-  const parentAnswers = {};
 
   const I18N = {
     th: {
@@ -19,33 +17,21 @@
       tabText: "วางข้อความโพสต์",
       tabUrl: "วางลิงก์",
       tabScreenshot: "รูปหน้าจอ",
-      tabParent: "ผู้ปกครอง",
       labelText: "วางข้อความโพสต์ทุน (จาก Facebook, LINE, TikTok หรืออีเมล)",
       labelUrl: "ลิงก์ของโพสต์หรือเว็บทุน",
       hintUrl: "เซิร์ฟเวอร์จะเปิดลิงก์ให้ คุณไม่ต้องกดเปิดลิงก์ที่ไม่รู้จักเอง",
       labelFile: "อัปโหลดรูปหน้าจอโพสต์ (PNG, JPG หรือ WebP)",
       hintFile: "ไม่เก็บรูปหลังตรวจเสร็จ ควรปิดชื่อ เบอร์โทร และเลขบัตรก่อนอัปโหลด",
-      parentIntro: "สำหรับพ่อแม่ที่ได้ยินว่า \"ลูกได้ทุน ต้องโอนเงินหรือโชว์ statement\" เล่าสิ่งที่ลูกบอก แล้วตอบคำถาม 6 ข้อ",
-      labelStory: "ลูกบอกว่าอะไร",
-      storyPlaceholder: "เช่น ลูกบอกได้ทุนญี่ปุ่น ต้องโอน 3 แสนเข้าบัญชีค้ำประกัน",
-      checklistHint: "ตอบเท่าที่รู้ ไม่แน่ใจก็เลือกได้",
-      answerYes: "ใช่",
-      answerNo: "ไม่ใช่",
-      answerUnsure: "ไม่แน่ใจ",
       submit: "ตรวจหลักฐาน",
-      submitParent: "ตรวจเรื่องนี้",
       demoToggle: "ลองตัวอย่าง",
       steps: ["กำลังอ่านโพสต์", "กำลังค้นหาแหล่งทางการ", "กำลังสรุปผล"],
-      stepsParent: ["กำลังอ่านเรื่องที่เล่า", "กำลังค้นหาทุนในแหล่งทางการ", "กำลังสรุปผล"],
       checking: "กำลังตรวจ…",
       done: "ตรวจเสร็จแล้ว",
       errEmpty: "กรุณาวางลิงก์หรือข้อความที่ต้องการตรวจ",
-      errEmptyStory: "กรุณาเล่าสิ่งที่ลูกบอกก่อน",
       errNoFile: "กรุณาเลือกรูปหน้าจอก่อน",
       errRequest: "ตรวจไม่สำเร็จ",
       errNetwork: "เชื่อมต่อเซิร์ฟเวอร์ไม่ได้",
       eyebrowPost: "ผลตรวจโพสต์",
-      eyebrowParent: "ผลตรวจสำหรับผู้ปกครอง",
       call1441: "โทร 1441 สายด่วนแจ้งกลโกงออนไลน์",
       whatNext: "ต้องทำอะไรต่อ",
       seeEvidence: "ดูหลักฐาน",
@@ -64,12 +50,6 @@
       secD: "สิ่งที่พบ และควรตรวจเอง",
       secE: "ตรวจยืนยันได้ที่ไหน",
       secENoLinks: "ไม่พบลิงก์เว็บทางการที่ยืนยันได้",
-      prWhy: "ทำไมถึงได้ผลนี้",
-      prSteps: "ทำตอนนี้",
-      factScholarship: "ทุน / ผู้ให้ทุน",
-      factAmount: "จำนวนเงิน",
-      factActions: "สิ่งที่ถูกขอให้ทำ",
-      none: "ไม่พบ",
     },
     en: {
       pageTitle: "StudySafe — Scholarship Evidence Checker",
@@ -81,33 +61,21 @@
       tabText: "Paste post text",
       tabUrl: "Paste link",
       tabScreenshot: "Screenshot",
-      tabParent: "For parents",
       labelText: "Paste the scholarship post (from Facebook, LINE, TikTok or email)",
       labelUrl: "Link to the post or scholarship site",
       hintUrl: "The server opens the link for you, so you don't have to open an unknown link yourself.",
       labelFile: "Upload a screenshot of the post (PNG, JPG or WebP)",
       hintFile: "Images are not kept after the check. Cover names, phone numbers and ID numbers before uploading.",
-      parentIntro: "For parents told \"your child won a scholarship, you must transfer money or show a statement\". Tell us what your child said, then answer 6 questions.",
-      labelStory: "What did your child say?",
-      storyPlaceholder: "e.g. My child says they won a Japan scholarship and we must transfer 300,000 baht into a guarantee account",
-      checklistHint: "Answer what you know. \"Not sure\" is fine.",
-      answerYes: "Yes",
-      answerNo: "No",
-      answerUnsure: "Not sure",
       submit: "Check evidence",
-      submitParent: "Check this story",
       demoToggle: "Try an example",
       steps: ["Reading the post", "Searching official sources", "Summarising"],
-      stepsParent: ["Reading the story", "Searching official sources", "Summarising"],
       checking: "Checking…",
       done: "Check finished",
       errEmpty: "Please enter a link or text to check.",
-      errEmptyStory: "Please describe what your child said first.",
       errNoFile: "Please choose a screenshot first.",
       errRequest: "The check did not finish",
       errNetwork: "Could not reach the server",
       eyebrowPost: "Post check result",
-      eyebrowParent: "Result for parents",
       call1441: "Call 1441 scam hotline",
       whatNext: "What to do next",
       seeEvidence: "See the evidence",
@@ -126,12 +94,6 @@
       secD: "What we found, and what to check yourself",
       secE: "Where to confirm",
       secENoLinks: "No verified official links found.",
-      prWhy: "Why this result",
-      prSteps: "Do this now",
-      factScholarship: "Scholarship / provider",
-      factAmount: "Amount",
-      factActions: "What you are asked to do",
-      none: "None found",
     },
   };
 
@@ -139,9 +101,8 @@
     evidence_found: { icon: "✓", box: "border-emerald-700 bg-emerald-50 text-emerald-950" },
     not_enough_evidence: { icon: "?", box: "border-amber-700 bg-amber-50 text-amber-950" },
     warning_signs: { icon: "!", box: "border-orange-700 bg-orange-50 text-orange-950" },
-    stop_transfer: { icon: "✋", box: "border-red-800 bg-red-50 text-red-950" },
   };
-  const URGENT = new Set(["warning_signs", "stop_transfer"]);
+  const URGENT = new Set(["warning_signs"]);
 
   // id in the page -> key in I18N
   const STATIC_TEXT = {
@@ -153,14 +114,11 @@
     "tab-text": "tabText",
     "tab-url": "tabUrl",
     "tab-screenshot": "tabScreenshot",
-    "tab-parent": "tabParent",
     "label-text": "labelText",
     "label-url": "labelUrl",
     "hint-url": "hintUrl",
     "label-file": "labelFile",
     "hint-file": "hintFile",
-    "parent-intro": "parentIntro",
-    "label-story": "labelStory",
     "btn-demo-toggle": "demoToggle",
     "sec-a-title": "secA",
     "sec-b-title": "secB",
@@ -175,8 +133,6 @@
     "th-field": "thField",
     "th-post": "thPost",
     "th-official": "thOfficial",
-    "pr-why-title": "prWhy",
-    "pr-steps-title": "prSteps",
   };
 
   const el = (id) => document.getElementById(id);
@@ -196,7 +152,6 @@
     document.documentElement.lang = lang;
     document.title = s.pageTitle;
     Object.entries(STATIC_TEXT).forEach(([id, key]) => setText(id, s[key]));
-    el("input-story").placeholder = s.storyPlaceholder;
 
     ["th", "en"].forEach((code) => {
       const btn = el(`btn-lang-${code}`);
@@ -208,12 +163,11 @@
     });
 
     updateSubmitLabel();
-    renderChecklist();
     renderDemoMenu();
   }
 
   function updateSubmitLabel() {
-    setText("btn-submit", activeTab === "parent" ? t().submitParent : t().submit);
+    setText("btn-submit", t().submit);
   }
 
   // ---------- Tabs (ARIA tabs pattern, arrow keys move between tabs) ----------
@@ -248,54 +202,6 @@
     }
   }
 
-  // ---------- Parent checklist ----------
-  function renderChecklist() {
-    const wrap = el("parent-checklist");
-    const items = checklist[uiLang] || [];
-    wrap.innerHTML = "";
-    if (!items.length) return;
-    const hint = document.createElement("p");
-    hint.className = "text-sm text-[#6B5E53]";
-    hint.textContent = t().checklistHint;
-    wrap.appendChild(hint);
-    items.forEach((item, i) => {
-      const fs = document.createElement("fieldset");
-      fs.className = "rounded-lg border border-[#DDD3C5] p-3 space-y-2";
-      const lg = document.createElement("legend");
-      lg.className = "px-1 text-base font-medium text-[#2C2520]";
-      lg.textContent = `${i + 1}. ${item.question}`;
-      fs.appendChild(lg);
-      const row = document.createElement("div");
-      row.className = "flex flex-wrap gap-2";
-      [
-        ["yes", t().answerYes],
-        ["no", t().answerNo],
-        ["unsure", t().answerUnsure],
-      ].forEach(([val, label]) => {
-        const id = `ans-${item.id}-${val}`;
-        const lab = document.createElement("label");
-        lab.htmlFor = id;
-        lab.className =
-          "inline-flex items-center gap-2 min-h-11 px-3 rounded-lg border border-[#8C7B6B] bg-[#FFFDF9] cursor-pointer has-[:checked]:bg-[#4A3F35] has-[:checked]:text-[#FFFDF9] has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-[#4A3F35]";
-        const input = document.createElement("input");
-        input.type = "radio";
-        input.name = `ans-${item.id}`;
-        input.id = id;
-        input.value = val;
-        input.className = "size-4 accent-[#4A3F35]";
-        input.checked = parentAnswers[item.id] === val;
-        input.addEventListener("change", () => {
-          parentAnswers[item.id] = val;
-        });
-        lab.appendChild(input);
-        lab.appendChild(document.createTextNode(label));
-        row.appendChild(lab);
-      });
-      fs.appendChild(row);
-      wrap.appendChild(fs);
-    });
-  }
-
   // ---------- Demo menu ----------
   function renderDemoMenu() {
     const menu = el("demo-menu");
@@ -314,14 +220,7 @@
   function runDemo(index) {
     const demo = demosData[index];
     if (!demo) return;
-    if (demo.input_type === "parent") {
-      switchTab("parent");
-      el("input-story").value = uiLang === "en" ? demo.content_en : demo.content_th;
-      Object.keys(parentAnswers).forEach((k) => delete parentAnswers[k]);
-      Object.assign(parentAnswers, demo.answers || {});
-      renderChecklist();
-      el("input-story").focus();
-    } else if (demo.input_type === "url") {
+    if (demo.input_type === "url") {
       switchTab("url");
       el("input-url").value = demo.url || "";
       el("input-url").focus();
@@ -347,7 +246,7 @@
   let progressTimer = null;
   function startProgress() {
     const list = el("progress-steps");
-    const steps = activeTab === "parent" ? t().stepsParent : t().steps;
+    const steps = t().steps;
     list.innerHTML = "";
     steps.forEach((label) => addLi(list, label));
     list.classList.remove("hidden");
@@ -447,7 +346,6 @@
 
   function renderPostReport(data) {
     const s = I18N[data.report_lang] || t();
-    el("parent-report").classList.add("hidden");
     el("report-container").classList.remove("hidden");
 
     // What we found
@@ -537,56 +435,6 @@
     });
   }
 
-  function renderParentReport(data) {
-    const s = I18N[data.report_lang] || t();
-    el("report-container").classList.add("hidden");
-    el("parent-report").classList.remove("hidden");
-
-    const reasons = clearList("pr-reasons");
-    data.reasons.forEach((r) => addLi(reasons, r));
-
-    const facts = clearList("pr-facts");
-    [
-      [s.factScholarship, data.facts.scholarship_name],
-      [s.factAmount, data.facts.amount],
-      [s.factActions, data.facts.requested_action_labels.join(", ") || s.none],
-    ].forEach(([k, v]) => {
-      const div = document.createElement("div");
-      div.className = "bg-[#F5EFE6] rounded-lg p-3";
-      const dt = document.createElement("dt");
-      dt.className = "text-sm text-[#6B5E53]";
-      dt.textContent = k;
-      const dd = document.createElement("dd");
-      dd.className = "font-medium text-base mt-0.5";
-      dd.textContent = v;
-      div.appendChild(dt);
-      div.appendChild(dd);
-      facts.appendChild(div);
-    });
-
-    const steps = clearList("pr-steps");
-    data.next_steps.forEach((st) => addLi(steps, st));
-    const hot = clearList("pr-hotlines");
-    data.hotlines.forEach((h) => {
-      const a = document.createElement("a");
-      a.href = h.tel;
-      a.className = "inline-flex items-center min-h-11 px-4 rounded-lg bg-[#4A3F35] text-[#FFFDF9] text-base font-semibold";
-      a.textContent = `☎ ${h.label}`;
-      hot.appendChild(a);
-    });
-    setText("pr-footer", data.footer_disclaimer);
-
-    showResultCard({
-      status: data.outcome,
-      label: data.outcome_label,
-      reason: data.outcome_reason,
-      meta: data.date_checked,
-      eyebrow: s.eyebrowParent,
-      detailsTarget: "parent-report",
-      lang: data.report_lang,
-    });
-  }
-
   // ---------- Submit ----------
   async function submitCheck(e) {
     if (e) e.preventDefault();
@@ -597,20 +445,13 @@
     let ok = false;
     let resp;
 
-    if (tab === "parent" && !el("input-story").value.trim()) return showError(s.errEmptyStory);
     if (tab === "screenshot" && !(el("input-file").files || []).length) return showError(s.errNoFile);
     if ((tab === "url" || tab === "text") && !el(`input-${tab}`).value.trim()) return showError(s.errEmpty);
 
     btn.disabled = true;
     startProgress();
     try {
-      if (tab === "parent") {
-        resp = await fetch("/api/parent-check", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ story: el("input-story").value.trim(), answers: { ...parentAnswers }, lang: uiLang }),
-        });
-      } else if (tab === "screenshot") {
+      if (tab === "screenshot") {
         const fd = new FormData();
         fd.append("file", el("input-file").files[0]);
         fd.append("lang", uiLang);
@@ -632,11 +473,7 @@
       }
       ok = true;
       stopProgress(true);
-      if (tab === "parent") {
-        renderParentReport(payload);
-      } else {
-        renderPostReport(payload);
-      }
+      renderPostReport(payload);
     } catch (err) {
       showError(`${s.errNetwork} (${err.message})`);
     } finally {
@@ -672,16 +509,10 @@
     switchTab("text");
     applyLanguage(uiLang);
 
-    const [cfg, demos, clTh, clEn] = await Promise.all([
-      loadJSON("/api/config"),
-      loadJSON("/api/demos"),
-      loadJSON("/api/parent-checklist?lang=th"),
-      loadJSON("/api/parent-checklist?lang=en"),
-    ]);
+    const [cfg, demos] = await Promise.all([loadJSON("/api/config"), loadJSON("/api/demos")]);
     demoMode = !!(cfg && cfg.demo_mode);
     el("demo-banner").classList.toggle("hidden", !demoMode);
     demosData = (demos && demos.demos) || [];
-    checklist = { th: (clTh && clTh.items) || [], en: (clEn && clEn.items) || [] };
     applyLanguage(uiLang);
   }
 

@@ -33,13 +33,7 @@ def main() -> int:
     client = TestClient(app)
     for demo in demos:
         for lang in ("th", "en"):
-            if demo["input_type"] == "parent":
-                resp = client.post(
-                    "/api/parent-check",
-                    json={"story": demo[f"content_{lang}"], "answers": demo.get("answers", {}), "lang": lang},
-                )
-                outcome = resp.json().get("outcome") if resp.status_code == 200 else resp.text[:80]
-            elif demo["input_type"] == "url":
+            if demo["input_type"] == "url":
                 resp = client.post("/api/check", json={"input_type": "url", "content": demo["url"], "lang": lang})
                 outcome = resp.json()["header"]["overall_status"] if resp.status_code == 200 else f"HTTP {resp.status_code}"
             else:

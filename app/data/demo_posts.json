@@ -55,26 +55,8 @@
     },
     {
       "id": "demo_6",
-      "label_en": "Demo 6: Parent gets a LINE from their child",
-      "label_th": "ตัวอย่างที่ 6: แม่ได้ LINE จากลูก",
-      "description_en": "Fictional scene: a child says they won a US scholarship and the family must show 1 million baht. Based on the fake-police pattern in ACSC cases.",
-      "description_th": "ฉากสมมติ: ลูกบอกว่าได้ทุนเรียนอเมริกา ต้องโชว์เงิน 1 ล้านบาท ตามรูปแบบตำรวจปลอมในเคสของ ACSC",
-      "input_type": "parent",
-      "content_th": "ลูกส่ง LINE มาบอกว่าได้ทุนเรียนต่ออเมริกา แต่ต้องโชว์เงินในบัญชี 1 ล้านบาท เพื่อยืนยันกับสถานทูต ลูกบอกว่ามีเจ้าหน้าที่ตำรวจโทรมาช่วยดูเรื่องเอกสาร ต้องโอนเข้าบัญชีค้ำประกันภายในวันนี้ แล้วจะได้เงินคืนหลังได้วีซ่า",
-      "content_en": "My child sent a LINE message saying they won a scholarship to study in the US, but we must show 1 million baht in an account for the embassy. A police officer called to help with the documents. We have to transfer into a guarantee account today and will get it back after the visa.",
-      "answers": {
-        "police_claim": "yes",
-        "transfer_to_prove": "unsure",
-        "secrecy": "yes",
-        "always_on_call": "yes",
-        "isolated": "no",
-        "urgent_today": "yes"
-      }
-    },
-    {
-      "id": "demo_7",
-      "label_en": "Demo 7: Real name, fake apply link",
-      "label_th": "ตัวอย่างที่ 7: ชื่อทุนจริง แต่ลิงก์สมัครปลอม",
+      "label_en": "Demo 6: Real name, fake apply link",
+      "label_th": "ตัวอย่างที่ 6: ชื่อทุนจริง แต่ลิงก์สมัครปลอม",
       "description_en": "Fictional post using the real Chevening name with a look-alike apply link. Shows the checker looks at where the post sends you, not just the name.",
       "description_th": "โพสต์สมมติที่ใช้ชื่อทุน Chevening จริง แต่ลิงก์สมัครเป็นเว็บหน้าตาคล้าย แสดงว่าแอปดูว่าโพสต์พาไปสมัครที่ไหน ไม่ได้ดูแค่ชื่อทุน",
       "input_type": "text",

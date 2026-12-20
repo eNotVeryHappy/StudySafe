@@ -33,11 +33,10 @@
     <section class="bg-[#FFFDF9] rounded-xl border border-[#E8E0D5] shadow-sm p-4 sm:p-5 space-y-4" aria-labelledby="input-heading">
       <h2 id="input-heading" class="sr-only">ตรวจสอบ</h2>
 
-      <div role="tablist" id="tablist" aria-labelledby="input-heading" class="grid grid-cols-2 sm:grid-cols-4 gap-1.5 bg-[#F5EFE6] p-1 rounded-lg">
+      <div role="tablist" id="tablist" aria-labelledby="input-heading" class="grid grid-cols-3 gap-1.5 bg-[#F5EFE6] p-1 rounded-lg">
         <button id="tab-text" role="tab" type="button" aria-controls="panel-text" class="tab-btn min-h-11 px-2 text-sm font-medium rounded-md"></button>
         <button id="tab-url" role="tab" type="button" aria-controls="panel-url" class="tab-btn min-h-11 px-2 text-sm font-medium rounded-md"></button>
         <button id="tab-screenshot" role="tab" type="button" aria-controls="panel-screenshot" class="tab-btn min-h-11 px-2 text-sm font-medium rounded-md"></button>
-        <button id="tab-parent" role="tab" type="button" aria-controls="panel-parent" class="tab-btn min-h-11 px-2 text-sm font-medium rounded-md"></button>
       </div>
 
       <form id="check-form" class="space-y-4" novalidate>
@@ -58,15 +57,6 @@
           <p id="hint-file" class="text-sm text-[#6B5E53]"></p>
         </div>
 
-        <!-- Parent mode (WP3) -->
-        <div id="panel-parent" role="tabpanel" aria-labelledby="tab-parent" class="hidden space-y-4">
-          <p id="parent-intro" class="text-base text-[#3E352E]"></p>
-          <div class="space-y-2">
-            <label for="input-story" id="label-story" class="block text-base font-medium text-[#3E352E]"></label>
-            <textarea id="input-story" rows="4" class="w-full rounded-lg border border-[#8C7B6B] bg-[#FFFDF9] px-3 py-2 text-base focus:outline-2 focus:outline-[#4A3F35] focus:outline-offset-1"></textarea>
-          </div>
-          <div id="parent-checklist" class="space-y-3"></div>
-        </div>
 
         <div class="flex flex-wrap items-center justify-between gap-3">
           <button id="btn-demo-toggle" type="button" aria-expanded="false" aria-controls="demo-menu" class="min-h-11 px-3 text-sm font-medium rounded-lg border border-[#8C7B6B] text-[#2C2520] hover:bg-[#F5EFE6]"></button>
@@ -96,21 +86,6 @@
       <a id="btn-call-1441" href="tel:1441" class="hidden flex items-center justify-center gap-2 w-full min-h-14 rounded-lg bg-[#9F1D1D] hover:bg-[#7F1717] text-white text-lg font-bold focus:outline-2 focus:outline-offset-2 focus:outline-[#2C2520]"></a>
       <div id="result-actions" class="flex flex-wrap gap-2"></div>
       <p id="result-meta" class="text-sm opacity-90"></p>
-    </section>
-
-    <!-- Parent report details -->
-    <section id="parent-report" class="hidden space-y-4">
-      <div class="bg-[#FFFDF9] rounded-xl border border-[#E8E0D5] shadow-sm p-5 space-y-3">
-        <h3 id="pr-why-title" class="text-lg font-semibold"></h3>
-        <ul id="pr-reasons" class="list-disc pl-5 space-y-1.5 text-base text-[#3E352E]"></ul>
-        <dl id="pr-facts" class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-sm"></dl>
-      </div>
-      <div class="bg-[#FFFDF9] rounded-xl border border-[#E8E0D5] shadow-sm p-5 space-y-3">
-        <h3 id="pr-steps-title" class="text-lg font-semibold"></h3>
-        <ol id="pr-steps" class="list-decimal pl-5 space-y-1.5 text-base text-[#3E352E]"></ol>
-        <div id="pr-hotlines" class="flex flex-wrap gap-2"></div>
-      </div>
-      <p id="pr-footer" class="text-sm text-[#6B5E53] text-center px-4 pb-4"></p>
     </section>
 
     <!-- Evidence Report details -->
