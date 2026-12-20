@@ -18,3 +18,6 @@ htmlcov/
 
 # OS
 .DS_Store
+
+# Node (only used to build static/styles.css)
+node_modules/

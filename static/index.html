@@ -1,168 +1,149 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="th">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>StudySafe — Scholarship Evidence Checker</title>
-  <script src="https://cdn.tailwindcss.com"></script>
+  <title>StudySafe — ตรวจหลักฐานทุนการศึกษา</title>
+  <link rel="stylesheet" href="/static/styles.css" />
 </head>
-<body class="bg-[#FAF7F2] text-[#2C2520] min-h-screen flex flex-col">
-  <!-- Top Bar -->
-  <header class="bg-[#FFFDF9] border-b border-[#E8E0D5] sticky top-0 z-10">
-    <div class="max-w-4xl mx-auto px-4 py-4 flex flex-wrap items-center justify-between gap-3">
+<body class="bg-[#FAF7F2] text-[#2C2520] min-h-screen flex flex-col text-base">
+  <a href="#main" class="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:z-50 focus:bg-[#FFFDF9] focus:px-4 focus:py-3 focus:rounded-lg focus:outline-2 focus:outline-[#4A3F35]" id="skip-link">ข้ามไปที่เนื้อหา</a>
+
+  <!-- Demo mode banner (WP2): shown only when STUDYSAFE_DEMO_MODE=1 -->
+  <div id="demo-banner" class="hidden bg-[#4A3F35] text-[#FFFDF9] text-sm text-center px-4 py-2" role="status"></div>
+
+  <header class="bg-[#FFFDF9] border-b border-[#E8E0D5]">
+    <div class="max-w-4xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
       <div>
         <h1 id="app-title" class="text-xl font-bold text-[#2C2520]">StudySafe</h1>
-        <p id="app-subtitle" class="text-xs text-[#6B5E53]">A research assistant, not a judge — gather independent evidence before you apply or pay.</p>
+        <p id="app-subtitle" class="text-sm text-[#6B5E53]"></p>
       </div>
-      <div class="flex items-center gap-2">
-        <span id="lang-label" class="text-xs text-[#6B5E53]">Language:</span>
-        <div class="inline-flex rounded-lg border border-[#DDD3C5] bg-[#F5EFE6] p-0.5">
-          <button id="btn-lang-en" type="button" class="px-3 py-1 text-xs font-medium rounded-md bg-[#FFFDF9] text-[#2C2520] shadow-sm">EN</button>
-          <button id="btn-lang-th" type="button" class="px-3 py-1 text-xs font-medium rounded-md text-[#6B5E53] hover:text-[#2C2520]">ไทย</button>
+      <div class="flex items-center gap-2" role="group" aria-labelledby="lang-label">
+        <span id="lang-label" class="text-sm text-[#6B5E53]">ภาษา</span>
+        <div class="inline-flex rounded-lg border border-[#8C7B6B] bg-[#F5EFE6] p-0.5">
+          <button id="btn-lang-th" type="button" lang="th" aria-pressed="true" class="lang-btn min-h-11 min-w-11 px-3 text-sm font-medium rounded-md">ไทย</button>
+          <button id="btn-lang-en" type="button" lang="en" aria-pressed="false" class="lang-btn min-h-11 min-w-11 px-3 text-sm font-medium rounded-md">EN</button>
         </div>
       </div>
     </div>
   </header>
 
-  <main class="max-w-4xl w-full mx-auto px-4 py-6 flex-1 space-y-6">
+  <main id="main" class="max-w-4xl w-full mx-auto px-4 py-5 flex-1 space-y-5">
     <!-- Input Card -->
-    <section class="bg-[#FFFDF9] rounded-xl border border-[#E8E0D5] shadow-sm p-5 space-y-4">
-      <!-- Demo Quick-Load Buttons -->
-      <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-[#EFE8DC]">
-        <span id="demo-label" class="text-xs font-semibold uppercase tracking-wide text-[#6B5E53]">Quick Demo Scenarios</span>
-        <div class="flex flex-wrap gap-2">
-          <button id="btn-demo-1" type="button" class="px-3 py-1.5 text-xs font-medium rounded-lg border border-[#DDD3C5] bg-[#F5EFE6] hover:bg-[#EDE4D7] text-[#2C2520] transition">
-            Demo 1: Suspicious Post
-          </button>
-          <button id="btn-demo-2" type="button" class="px-3 py-1.5 text-xs font-medium rounded-lg border border-[#DDD3C5] bg-[#F5EFE6] hover:bg-[#EDE4D7] text-[#2C2520] transition">
-            Demo 2: Real Third-Party Post
-          </button>
-          <button id="btn-demo-3" type="button" class="px-3 py-1.5 text-xs font-medium rounded-lg border border-[#DDD3C5] bg-[#F5EFE6] hover:bg-[#EDE4D7] text-[#2C2520] transition">
-            Demo 3: Credible Official Link
-          </button>
-          <button id="btn-demo-4" type="button" class="px-3 py-1.5 text-xs font-medium rounded-lg border border-[#DDD3C5] bg-[#F5EFE6] hover:bg-[#EDE4D7] text-[#2C2520] transition">
-            Demo 4: Suspicious Unverified Link
-          </button>
-          <button id="btn-demo-5" type="button" class="px-3 py-1.5 text-xs font-medium rounded-lg border border-[#DDD3C5] bg-[#F5EFE6] hover:bg-[#EDE4D7] text-[#2C2520] transition">
-            Demo 5: Thai Listing (OCSC)
-          </button>
-        </div>
+    <section class="bg-[#FFFDF9] rounded-xl border border-[#E8E0D5] shadow-sm p-4 sm:p-5 space-y-4" aria-labelledby="input-heading">
+      <h2 id="input-heading" class="sr-only">ตรวจสอบ</h2>
+
+      <div role="tablist" id="tablist" aria-labelledby="input-heading" class="grid grid-cols-2 sm:grid-cols-4 gap-1.5 bg-[#F5EFE6] p-1 rounded-lg">
+        <button id="tab-text" role="tab" type="button" aria-controls="panel-text" class="tab-btn min-h-11 px-2 text-sm font-medium rounded-md"></button>
+        <button id="tab-url" role="tab" type="button" aria-controls="panel-url" class="tab-btn min-h-11 px-2 text-sm font-medium rounded-md"></button>
+        <button id="tab-screenshot" role="tab" type="button" aria-controls="panel-screenshot" class="tab-btn min-h-11 px-2 text-sm font-medium rounded-md"></button>
+        <button id="tab-parent" role="tab" type="button" aria-controls="panel-parent" class="tab-btn min-h-11 px-2 text-sm font-medium rounded-md"></button>
       </div>
 
-      <!-- 3 Equal Input Tabs -->
-      <div class="grid grid-cols-3 gap-2 bg-[#F5EFE6] p-1 rounded-lg">
-        <button id="tab-url" type="button" class="tab-btn py-2 px-3 text-sm font-medium rounded-md text-[#6B5E53] hover:text-[#2C2520]">
-          Paste Link
-        </button>
-        <button id="tab-text" type="button" class="tab-btn py-2 px-3 text-sm font-medium rounded-md bg-[#FFFDF9] text-[#2C2520] shadow-sm">
-          Paste Text
-        </button>
-        <button id="tab-screenshot" type="button" class="tab-btn py-2 px-3 text-sm font-medium rounded-md text-[#6B5E53] hover:text-[#2C2520]">
-          Upload Screenshot (OCR)
-        </button>
-      </div>
-
-      <!-- Tab Panels -->
-      <form id="check-form" class="space-y-4">
-        <div id="panel-url" class="hidden space-y-2">
-          <label for="input-url" id="label-url" class="block text-sm font-medium text-[#3E352E]">Scholarship Post URL</label>
-          <input id="input-url" type="url" placeholder="https://..." class="w-full rounded-lg border border-[#DDD3C5] bg-[#FFFDF9] px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#B8A894]" />
-          <p id="hint-url" class="text-xs text-[#6B5E53]">Fetched safely by the server so you don't have to open unverified links directly.</p>
+      <form id="check-form" class="space-y-4" novalidate>
+        <div id="panel-text" role="tabpanel" aria-labelledby="tab-text" class="space-y-2">
+          <label for="input-text" id="label-text" class="block text-base font-medium text-[#3E352E]"></label>
+          <textarea id="input-text" rows="6" class="w-full rounded-lg border border-[#8C7B6B] bg-[#FFFDF9] px-3 py-2 text-base focus:outline-2 focus:outline-[#4A3F35] focus:outline-offset-1"></textarea>
         </div>
 
-        <div id="panel-text" class="space-y-2">
-          <label for="input-text" id="label-text" class="block text-sm font-medium text-[#3E352E]">Paste Scholarship Post Text</label>
-          <textarea id="input-text" rows="6" placeholder="Paste the scholarship announcement, LINE/Facebook post, or email text here..." class="w-full rounded-lg border border-[#DDD3C5] bg-[#FFFDF9] px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#B8A894]"></textarea>
+        <div id="panel-url" role="tabpanel" aria-labelledby="tab-url" class="hidden space-y-2">
+          <label for="input-url" id="label-url" class="block text-base font-medium text-[#3E352E]"></label>
+          <input id="input-url" type="url" placeholder="https://..." aria-describedby="hint-url" class="w-full min-h-11 rounded-lg border border-[#8C7B6B] bg-[#FFFDF9] px-3 py-2 text-base focus:outline-2 focus:outline-[#4A3F35] focus:outline-offset-1" />
+          <p id="hint-url" class="text-sm text-[#6B5E53]"></p>
         </div>
 
-        <div id="panel-screenshot" class="hidden space-y-2">
-          <label for="input-file" id="label-file" class="block text-sm font-medium text-[#3E352E]">Upload Screenshot Image (PNG / JPG)</label>
-          <input id="input-file" type="file" accept="image/*" class="block w-full text-sm text-[#6B5E53] file:mr-4 file:py-2 file:px-4 file:rounded-lg file:border file:border-[#DDD3C5] file:text-sm file:font-medium file:bg-[#F5EFE6] file:text-[#2C2520] hover:file:bg-[#EDE4D7]" />
-          <p id="hint-file" class="text-xs text-[#6B5E53]">Extracts text via Gemini Vision (if configured) or local Tesseract OCR.</p>
+        <div id="panel-screenshot" role="tabpanel" aria-labelledby="tab-screenshot" class="hidden space-y-2">
+          <label for="input-file" id="label-file" class="block text-base font-medium text-[#3E352E]"></label>
+          <input id="input-file" type="file" accept="image/png,image/jpeg,image/webp" aria-describedby="hint-file" class="block w-full text-sm text-[#6B5E53] file:mr-4 file:min-h-11 file:px-4 file:rounded-lg file:border file:border-[#8C7B6B] file:text-sm file:font-medium file:bg-[#F5EFE6] file:text-[#2C2520]" />
+          <p id="hint-file" class="text-sm text-[#6B5E53]"></p>
         </div>
 
-        <div class="flex items-center justify-between gap-3">
-          <span id="status-msg" class="text-xs text-[#6B5E53]"></span>
-          <button id="btn-submit" type="submit" class="px-5 py-2.5 rounded-lg bg-[#4A3F35] hover:bg-[#382F27] text-[#FFFDF9] text-sm font-medium transition disabled:opacity-50">
-            Check Evidence
-          </button>
-        </div>
-
-        <!-- Progress Bar -->
-        <div id="progress-wrap" class="hidden space-y-1.5 pt-1">
-          <div class="flex items-center justify-between text-xs text-[#6B5E53]">
-            <span id="progress-label">Checking independent sources...</span>
-            <span id="progress-pct">0%</span>
+        <!-- Parent mode (WP3) -->
+        <div id="panel-parent" role="tabpanel" aria-labelledby="tab-parent" class="hidden space-y-4">
+          <p id="parent-intro" class="text-base text-[#3E352E]"></p>
+          <div class="space-y-2">
+            <label for="input-story" id="label-story" class="block text-base font-medium text-[#3E352E]"></label>
+            <textarea id="input-story" rows="4" class="w-full rounded-lg border border-[#8C7B6B] bg-[#FFFDF9] px-3 py-2 text-base focus:outline-2 focus:outline-[#4A3F35] focus:outline-offset-1"></textarea>
           </div>
-          <div class="w-full h-2.5 bg-[#EFE8DC] rounded-full overflow-hidden">
-            <div id="progress-bar" class="h-2.5 bg-[#4A3F35] rounded-full transition-all duration-300" style="width: 0%"></div>
-          </div>
+          <div id="parent-checklist" class="space-y-3"></div>
         </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <button id="btn-demo-toggle" type="button" aria-expanded="false" aria-controls="demo-menu" class="min-h-11 px-3 text-sm font-medium rounded-lg border border-[#8C7B6B] text-[#2C2520] hover:bg-[#F5EFE6]"></button>
+          <button id="btn-submit" type="submit" class="min-h-11 px-6 rounded-lg bg-[#4A3F35] hover:bg-[#382F27] text-[#FFFDF9] text-base font-semibold disabled:opacity-50 focus:outline-2 focus:outline-offset-2 focus:outline-[#4A3F35]"></button>
+        </div>
+
+        <div id="demo-menu" class="hidden flex flex-wrap gap-2 pt-1"></div>
+
+        <!-- Progress as named steps, no fake percentage (WP8A) -->
+        <ol id="progress-steps" class="hidden space-y-1 text-sm text-[#6B5E53]" aria-hidden="true"></ol>
+        <p id="status-msg" class="text-sm text-[#6B5E53]" aria-live="polite"></p>
       </form>
 
-      <!-- Error / Login-Wall Alert -->
-      <div id="error-box" class="hidden rounded-lg border border-amber-300 bg-amber-50 p-3 text-sm text-amber-900"></div>
+      <div id="error-box" role="alert" class="hidden rounded-lg border border-amber-700 bg-amber-50 p-3 text-base text-amber-950"></div>
     </section>
 
-    <!-- Evidence Report -->
-    <section id="report-container" class="hidden space-y-5">
-      <!-- Report Header -->
-      <div class="bg-[#FFFDF9] rounded-xl border border-[#E8E0D5] shadow-sm p-5 space-y-3">
-        <div class="flex flex-wrap items-start justify-between gap-3">
-          <div>
-            <p id="rpt-eyebrow" class="text-xs font-semibold uppercase tracking-wide text-[#6B5E53]">Evidence Report</p>
-            <h2 id="rpt-title" class="text-lg font-bold text-[#2C2520]"></h2>
-            <p id="rpt-meta" class="text-xs text-[#6B5E53] mt-1"></p>
-          </div>
-          <div class="flex flex-wrap items-center gap-2">
-            <div id="rpt-status-badge" class="px-3.5 py-2 rounded-lg border text-sm font-bold"></div>
-            <div id="rpt-coverage-badge" class="px-3.5 py-2 rounded-lg bg-[#F5EFE6] border border-[#DDD3C5] text-[#2C2520] text-sm font-semibold"></div>
-          </div>
+    <!-- Result card: verdict first, then what to do now (WP8A) -->
+    <section id="result-card" class="hidden rounded-xl border-2 p-4 sm:p-5 space-y-3" aria-labelledby="result-heading">
+      <div class="flex items-start gap-3">
+        <span id="result-icon" class="text-3xl leading-none" aria-hidden="true"></span>
+        <div class="space-y-1">
+          <p id="result-eyebrow" class="text-sm font-medium"></p>
+          <h2 id="result-heading" tabindex="-1" class="text-2xl font-bold focus:outline-none"></h2>
+          <p id="result-reason" class="text-base"></p>
         </div>
-        <p id="rpt-status-reason" class="text-xs text-[#6B5E53] pt-2 border-t border-[#EFE8DC]"></p>
       </div>
+      <a id="btn-call-1441" href="tel:1441" class="hidden flex items-center justify-center gap-2 w-full min-h-14 rounded-lg bg-[#9F1D1D] hover:bg-[#7F1717] text-white text-lg font-bold focus:outline-2 focus:outline-offset-2 focus:outline-[#2C2520]"></a>
+      <div id="result-actions" class="flex flex-wrap gap-2"></div>
+      <p id="result-meta" class="text-sm opacity-90"></p>
+      <!-- WP9 short form: report helper, no server storage -->
+      <div id="report-helper" class="hidden rounded-lg bg-white/70 border border-[#8C7B6B] p-3 space-y-2">
+        <p id="report-helper-title" class="text-base font-semibold"></p>
+        <ol id="report-helper-steps" class="list-decimal pl-5 text-sm space-y-1"></ol>
+        <div class="flex flex-wrap gap-2">
+          <button id="btn-copy-report" type="button" class="min-h-11 px-4 rounded-lg bg-[#4A3F35] text-[#FFFDF9] text-sm font-semibold"></button>
+          <a id="btn-open-police" href="https://www.thaipoliceonline.go.th" target="_blank" rel="noopener noreferrer" class="inline-flex items-center min-h-11 px-4 rounded-lg border border-[#4A3F35] text-[#2C2520] text-sm font-semibold"></a>
+        </div>
+        <p id="copy-status" class="text-sm" aria-live="polite"></p>
+        <p id="report-helper-note" class="text-sm"></p>
+      </div>
+    </section>
 
-      <!-- Section A: Who is posting -->
+    <!-- Parent report details -->
+    <section id="parent-report" class="hidden space-y-4">
       <div class="bg-[#FFFDF9] rounded-xl border border-[#E8E0D5] shadow-sm p-5 space-y-3">
-        <h3 id="sec-a-title" class="text-base font-semibold text-[#2C2520]">A. Who is posting</h3>
-        <dl class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm">
-          <div class="bg-[#F5EFE6] rounded-lg p-3">
-            <dt id="lbl-poster-name" class="text-xs text-[#6B5E53]">Poster Name</dt>
-            <dd id="val-poster-name" class="font-medium text-[#2C2520] mt-0.5"></dd>
-          </div>
-          <div class="bg-[#F5EFE6] rounded-lg p-3">
-            <dt id="lbl-poster-domain" class="text-xs text-[#6B5E53]">Domain / Account</dt>
-            <dd id="val-poster-domain" class="font-medium text-[#2C2520] mt-0.5 break-all"></dd>
-          </div>
-          <div class="bg-[#F5EFE6] rounded-lg p-3">
-            <dt id="lbl-poster-type" class="text-xs text-[#6B5E53]">Classification</dt>
-            <dd id="val-poster-type" class="font-medium text-[#2C2520] mt-0.5"></dd>
-          </div>
-          <div class="bg-[#F5EFE6] rounded-lg p-3">
-            <dt id="lbl-poster-age" class="text-xs text-[#6B5E53]">Domain Registration / Age (RDAP)</dt>
-            <dd id="val-poster-age" class="font-medium text-[#2C2520] mt-0.5"></dd>
-          </div>
-          <div class="bg-[#F5EFE6] rounded-lg p-3 sm:col-span-2">
-            <dt id="lbl-poster-rep" class="text-xs text-[#6B5E53]">URL Reputation Check</dt>
-            <dd id="val-poster-rep" class="font-medium text-[#2C2520] mt-0.5"></dd>
-          </div>
-        </dl>
+        <h3 id="pr-why-title" class="text-lg font-semibold"></h3>
+        <ul id="pr-reasons" class="list-disc pl-5 space-y-1.5 text-base text-[#3E352E]"></ul>
+        <dl id="pr-facts" class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-sm"></dl>
+      </div>
+      <div class="bg-[#FFFDF9] rounded-xl border border-[#E8E0D5] shadow-sm p-5 space-y-3">
+        <h3 id="pr-steps-title" class="text-lg font-semibold"></h3>
+        <ol id="pr-steps" class="list-decimal pl-5 space-y-1.5 text-base text-[#3E352E]"></ol>
+        <div id="pr-hotlines" class="flex flex-wrap gap-2"></div>
+      </div>
+      <p id="pr-footer" class="text-sm text-[#6B5E53] text-center px-4 pb-4"></p>
+    </section>
+
+    <!-- Evidence Report details -->
+    <section id="report-container" class="hidden space-y-4">
+      <div class="bg-[#FFFDF9] rounded-xl border border-[#E8E0D5] shadow-sm p-5 space-y-3">
+        <h3 id="sec-d-title" class="text-lg font-semibold text-[#2C2520]"></h3>
+        <ul id="sec-d-list" class="list-disc pl-5 space-y-1.5 text-base text-[#3E352E]"></ul>
       </div>
 
-      <!-- Section B: Side-by-Side Source Match -->
       <div class="bg-[#FFFDF9] rounded-xl border border-[#E8E0D5] shadow-sm p-5 space-y-3">
         <div class="flex flex-wrap items-center justify-between gap-2">
-          <h3 id="sec-b-title" class="text-base font-semibold text-[#2C2520]">B. Official source match</h3>
-          <a id="sec-b-link" href="#" target="_blank" rel="noopener noreferrer" class="hidden text-xs font-medium text-[#7C5C3E] hover:underline break-all"></a>
+          <h3 id="sec-b-title" class="text-lg font-semibold text-[#2C2520]"></h3>
+          <a id="sec-b-link" href="#" target="_blank" rel="noopener noreferrer" class="hidden text-sm font-medium text-[#7C5C3E] underline break-all"></a>
         </div>
-        <p id="sec-b-note" class="text-sm text-[#6B5E53]"></p>
+        <p id="sec-b-note" class="text-base text-[#6B5E53]"></p>
         <div id="sec-b-table-wrap" class="hidden overflow-x-auto">
           <table class="w-full text-sm border-collapse">
             <thead>
-              <tr class="border-b border-[#E8E0D5] bg-[#F5EFE6] text-left text-xs font-semibold text-[#6B5E53]">
-                <th id="th-field" class="py-2 px-3">Field</th>
-                <th id="th-post" class="py-2 px-3">Post Says</th>
-                <th id="th-official" class="py-2 px-3">Official Page Says</th>
+              <tr class="border-b border-[#E8E0D5] bg-[#F5EFE6] text-left text-sm font-semibold text-[#6B5E53]">
+                <th id="th-field" scope="col" class="py-2 px-3"></th>
+                <th id="th-post" scope="col" class="py-2 px-3"></th>
+                <th id="th-official" scope="col" class="py-2 px-3"></th>
               </tr>
             </thead>
             <tbody id="sec-b-tbody" class="divide-y divide-[#EFE8DC]"></tbody>
@@ -170,31 +151,48 @@
         </div>
       </div>
 
-      <!-- Section C: Track Record -->
       <div class="bg-[#FFFDF9] rounded-xl border border-[#E8E0D5] shadow-sm p-5 space-y-3">
-        <h3 id="sec-c-title" class="text-base font-semibold text-[#2C2520]">C. Independent track record</h3>
-        <div id="sec-c-list" class="space-y-2.5 text-sm"></div>
-      </div>
-
-      <!-- Section D: Things to verify yourself -->
-      <div class="bg-[#FFFDF9] rounded-xl border border-[#E8E0D5] shadow-sm p-5 space-y-3">
-        <h3 id="sec-d-title" class="text-base font-semibold text-[#2C2520]">D. Things to verify yourself</h3>
-        <ul id="sec-d-list" class="list-disc pl-5 space-y-1.5 text-sm text-[#3E352E]"></ul>
-      </div>
-
-      <!-- Section E: Where to confirm + AOC 1441 -->
-      <div class="bg-[#FFFDF9] rounded-xl border border-[#E8E0D5] shadow-sm p-5 space-y-4">
-        <h3 id="sec-e-title" class="text-base font-semibold text-[#2C2520]">E. Where to confirm</h3>
-        <div id="sec-e-links" class="space-y-1.5 text-sm"></div>
-        <ul id="sec-e-guidance" class="list-disc pl-5 space-y-1 text-sm text-[#6B5E53]"></ul>
+        <h3 id="sec-e-title" class="text-lg font-semibold text-[#2C2520]"></h3>
+        <div id="sec-e-links" class="space-y-1.5 text-base"></div>
+        <ul id="sec-e-guidance" class="list-disc pl-5 space-y-1 text-base text-[#6B5E53]"></ul>
         <div class="rounded-lg border border-[#DDD3C5] bg-[#F5EFE6] p-4 space-y-1">
-          <p id="aoc-title" class="text-sm font-semibold text-[#2C2520]"></p>
-          <p id="aoc-msg" class="text-sm text-[#3E352E]"></p>
+          <p id="aoc-title" class="text-base font-semibold text-[#2C2520]"></p>
+          <p id="aoc-msg" class="text-base text-[#3E352E]"></p>
         </div>
       </div>
 
-      <!-- Footer Disclaimer -->
-      <p id="rpt-footer" class="text-xs text-[#6B5E53] text-center px-4 pb-4"></p>
+      <div class="bg-[#FFFDF9] rounded-xl border border-[#E8E0D5] shadow-sm p-5 space-y-3">
+        <h3 id="sec-a-title" class="text-lg font-semibold text-[#2C2520]"></h3>
+        <dl class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-base">
+          <div class="bg-[#F5EFE6] rounded-lg p-3">
+            <dt id="lbl-poster-name" class="text-sm text-[#6B5E53]"></dt>
+            <dd id="val-poster-name" class="font-medium text-[#2C2520] mt-0.5"></dd>
+          </div>
+          <div class="bg-[#F5EFE6] rounded-lg p-3">
+            <dt id="lbl-poster-domain" class="text-sm text-[#6B5E53]"></dt>
+            <dd id="val-poster-domain" class="font-medium text-[#2C2520] mt-0.5 break-all"></dd>
+          </div>
+          <div class="bg-[#F5EFE6] rounded-lg p-3">
+            <dt id="lbl-poster-type" class="text-sm text-[#6B5E53]"></dt>
+            <dd id="val-poster-type" class="font-medium text-[#2C2520] mt-0.5"></dd>
+          </div>
+          <div class="bg-[#F5EFE6] rounded-lg p-3">
+            <dt id="lbl-poster-age" class="text-sm text-[#6B5E53]"></dt>
+            <dd id="val-poster-age" class="font-medium text-[#2C2520] mt-0.5"></dd>
+          </div>
+          <div id="row-poster-rep" class="bg-[#F5EFE6] rounded-lg p-3 sm:col-span-2">
+            <dt id="lbl-poster-rep" class="text-sm text-[#6B5E53]"></dt>
+            <dd id="val-poster-rep" class="font-medium text-[#2C2520] mt-0.5"></dd>
+          </div>
+        </dl>
+      </div>
+
+      <div class="bg-[#FFFDF9] rounded-xl border border-[#E8E0D5] shadow-sm p-5 space-y-3">
+        <h3 id="sec-c-title" class="text-lg font-semibold text-[#2C2520]"></h3>
+        <div id="sec-c-list" class="space-y-2.5 text-base"></div>
+      </div>
+
+      <p id="rpt-footer" class="text-sm text-[#6B5E53] text-center px-4 pb-4"></p>
     </section>
   </main>
 

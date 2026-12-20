@@ -1,0 +1,9 @@
+/* Source for static/styles.css. Rebuild after changing classes in static/:
+   npx @tailwindcss/cli@4 -i styles/tailwind.css -o static/styles.css --minify */
+@import "tailwindcss";
+@source "../static";
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
