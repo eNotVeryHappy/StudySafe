@@ -13,6 +13,7 @@ from app.models import (
     SourceType,
     TrackRecordItem,
 )
+from app.pipeline import demo_cache
 from app.pipeline.extractor import _rule_based_extract
 from app.pipeline.fetcher import extract_domain, fetch_url
 from app.pipeline.poster import _domain_matches, load_known_sources
@@ -99,6 +100,50 @@ def classify_source_type(url: str) -> SourceType | None:
     return None
 
 
+def provider_for_domain(domain: str | None) -> dict | None:
+    """The curated official provider entry that owns this domain, if any."""
+    if not domain:
+        return None
+    for prov in load_known_sources().get("official_providers", []):
+        if any(_domain_matches(domain, d) for d in prov.get("domains", [])):
+            return prov
+    return None
+
+
+def providers_named_in(extracted: ExtractedScholarship) -> list[dict]:
+    """Curated providers whose name or alias appears in the post's scholarship name or provider."""
+    haystack = f"{extracted.name} {extracted.provider}".lower()
+    matched: list[dict] = []
+    for prov in load_known_sources().get("official_providers", []):
+        aliases = [prov.get("name", "")] + list(prov.get("aliases", []))
+        if any(a and a.lower() in haystack for a in aliases):
+            matched.append(prov)
+    return matched
+
+
+def official_domains_for(extracted: ExtractedScholarship, official_url: str | None) -> list[str]:
+    """Domains an applicant should end up on: the named provider's domains plus the official page found."""
+    domains: list[str] = []
+    for prov in providers_named_in(extracted):
+        for d in prov.get("domains", []):
+            if d not in domains:
+                domains.append(d)
+    if official_url:
+        found = extract_domain(official_url)
+        prov = provider_for_domain(found)
+        for d in (prov.get("domains", []) if prov else [found]):
+            if d not in domains:
+                domains.append(d)
+    return domains
+
+
+def apply_channel_matches(apply_domains: list[str], official_domains: list[str]) -> bool | None:
+    """True if every apply link is on an official domain, False if any is not, None if nothing to compare."""
+    if not apply_domains or not official_domains:
+        return None
+    return all(any(_domain_matches(a, o) for o in official_domains) for a in apply_domains)
+
+
 def _ddgs_search_sync(query: str, max_results: int = 6) -> list[dict]:
     try:
         with DDGS() as ddgs:
@@ -106,6 +151,16 @@ def _ddgs_search_sync(query: str, max_results: int = 6) -> list[dict]:
             return results or []
     except Exception:
         return []
+
+
+def search_web(query: str, max_results: int = 6) -> list[dict]:
+    """Web search, served from the saved demo cache when demo mode is on."""
+    cached = demo_cache.get("search", query)
+    if cached is not None:
+        return cached
+    results = _ddgs_search_sync(query, max_results)
+    demo_cache.record("search", query, results)
+    return results
 
 
 async def search_independent_sources(
@@ -131,21 +186,15 @@ async def search_independent_sources(
 
     raw_results: list[dict] = []
     for q in queries[:2]:
-        res = await asyncio.to_thread(_ddgs_search_sync, q, 6)
+        res = await asyncio.to_thread(search_web, q, 6)
         raw_results.extend(res)
 
-    # Also consider independent official URLs explicitly referenced in the post (never the poster's own domain)
-    for mentioned_url in extracted.urls_mentioned:
-        if is_independent_source(mentioned_url, extracted.poster_domain, extracted.poster_handle):
-            stype = classify_source_type(mentioned_url)
-            if stype in ("official_site", "government", "university", "foundation"):
-                raw_results.append(
-                    {
-                        "title": f"{extracted.provider} Official Page",
-                        "href": mentioned_url,
-                        "body": "",
-                    }
-                )
+    # Links pasted in the post are NOT evidence: a scammer can paste chevening.org as bait.
+    # Only independent search results count. A pasted official link counts only if search finds it too.
+
+    # A poster on a curated official-provider domain (e.g. studyinjapan.go.jp) may be matched by
+    # independent search results on its own domain: the search engine, not the poster, found them.
+    poster_is_curated = bool(extracted.poster_domain) and provider_for_domain(extracted.poster_domain) is not None
 
     seen_urls: set[str] = set()
     official_candidate: tuple[str, str, SourceType] | None = None
@@ -160,7 +209,11 @@ async def search_independent_sources(
         seen_urls.add(url)
 
         if not is_independent_source(url, extracted.poster_domain, extracted.poster_handle):
-            continue
+            on_curated_poster = poster_is_curated and _domain_matches(
+                extract_domain(url), extracted.poster_domain or ""
+            )
+            if not on_curated_poster:
+                continue
 
         stype = classify_source_type(url)
         if stype is None:
@@ -179,6 +232,9 @@ async def search_independent_sources(
             )
         )
 
+    official_domains = official_domains_for(extracted, official_candidate[0] if official_candidate else None)
+    apply_matches = apply_channel_matches(extracted.apply_domains, official_domains)
+
     # Build Section B
     if official_candidate is None:
         section_b = OfficialSourceResult(
@@ -188,6 +244,8 @@ async def search_independent_sources(
                 if lang == "en"
                 else "ไม่พบหน้าเว็บไซต์ทางการของทุนหรือผู้ให้ทุนนี้ในแหล่งข้อมูลอิสระ"
             ),
+            apply_channel_matches=apply_matches,
+            official_domains=official_domains,
         )
         return section_b, track_record[:6]
 
@@ -256,5 +314,7 @@ async def search_independent_sources(
         source_type=off_type,
         comparison_rows=comparison_rows,
         note=note,
+        apply_channel_matches=apply_matches,
+        official_domains=official_domains,
     )
     return section_b, track_record[:6]

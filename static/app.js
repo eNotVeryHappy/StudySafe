@@ -164,9 +164,9 @@
 
     const statusBadge = el("rpt-status-badge");
     statusBadge.textContent = data.header.overall_status_label || data.header.overall_status;
-    if (data.header.overall_status === "Safe") {
+    if (data.header.overall_status === "evidence_found") {
       statusBadge.className = "px-3.5 py-2 rounded-lg border border-emerald-300 bg-emerald-50 text-emerald-900 text-sm font-bold";
-    } else if (data.header.overall_status === "Dangerous") {
+    } else if (data.header.overall_status === "warning_signs") {
       statusBadge.className = "px-3.5 py-2 rounded-lg border border-rose-300 bg-rose-50 text-rose-900 text-sm font-bold";
     } else {
       statusBadge.className = "px-3.5 py-2 rounded-lg border border-amber-300 bg-amber-50 text-amber-900 text-sm font-bold";

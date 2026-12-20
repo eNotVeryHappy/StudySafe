@@ -2,7 +2,6 @@
   "official_tlds": [
     ".ac.th",
     ".go.th",
-    ".or.th",
     ".edu",
     ".gov",
     ".edu.au",
@@ -22,63 +21,143 @@
   "official_providers": [
     {
       "name": "Chevening Scholarships",
-      "domains": ["chevening.org"],
-      "source_type": "government"
+      "domains": [
+        "chevening.org"
+      ],
+      "source_type": "government",
+      "aliases": [
+        "chevening"
+      ]
     },
     {
       "name": "Fulbright Program",
-      "domains": ["fulbrightonline.org", "fulbrightthai.org", "cies.org", "eca.state.gov"],
-      "source_type": "government"
+      "domains": [
+        "fulbrightonline.org",
+        "fulbrightthai.org",
+        "cies.org",
+        "eca.state.gov"
+      ],
+      "source_type": "government",
+      "aliases": [
+        "fulbright"
+      ]
     },
     {
       "name": "DAAD",
-      "domains": ["daad.de", "daad.or.th", "funding-guide.de"],
-      "source_type": "foundation"
+      "domains": [
+        "daad.de",
+        "daad.or.th",
+        "funding-guide.de"
+      ],
+      "source_type": "foundation",
+      "aliases": [
+        "daad"
+      ]
     },
     {
       "name": "MEXT Scholarship",
-      "domains": ["studyinjapan.go.jp", "mext.go.jp", "th.emb-japan.go.jp"],
-      "source_type": "government"
+      "domains": [
+        "studyinjapan.go.jp",
+        "mext.go.jp",
+        "th.emb-japan.go.jp"
+      ],
+      "source_type": "government",
+      "aliases": [
+        "mext",
+        "monbukagakusho",
+        "study in japan"
+      ]
     },
     {
       "name": "Erasmus+",
-      "domains": ["erasmus-plus.ec.europa.eu", "ec.europa.eu"],
-      "source_type": "government"
+      "domains": [
+        "erasmus-plus.ec.europa.eu",
+        "ec.europa.eu"
+      ],
+      "source_type": "government",
+      "aliases": [
+        "erasmus"
+      ]
     },
     {
       "name": "Office of the Civil Service Commission (OCSC Thailand)",
-      "domains": ["ocsc.go.th"],
-      "source_type": "government"
+      "domains": [
+        "ocsc.go.th"
+      ],
+      "source_type": "government",
+      "aliases": [
+        "ocsc",
+        "ทุน ก.พ.",
+        "สำนักงาน ก.พ.",
+        "ทุนรัฐบาลไทย"
+      ]
     },
     {
       "name": "DPST / IPST Thailand",
-      "domains": ["ipst.ac.th", "dpst.ipst.ac.th"],
-      "source_type": "government"
+      "domains": [
+        "ipst.ac.th",
+        "dpst.ipst.ac.th"
+      ],
+      "source_type": "government",
+      "aliases": [
+        "dpst",
+        "ipst",
+        "พสวท",
+        "สสวท"
+      ]
     },
     {
       "name": "MHESI Thailand",
-      "domains": ["mhesi.go.th"],
-      "source_type": "government"
+      "domains": [
+        "mhesi.go.th"
+      ],
+      "source_type": "government",
+      "aliases": [
+        "mhesi"
+      ]
     },
     {
       "name": "Australia Awards",
-      "domains": ["dfat.gov.au", "australiaawards.gov.au"],
-      "source_type": "government"
+      "domains": [
+        "dfat.gov.au",
+        "australiaawards.gov.au"
+      ],
+      "source_type": "government",
+      "aliases": [
+        "australia awards"
+      ]
     },
     {
       "name": "Gates Cambridge",
-      "domains": ["gatescambridge.org"],
-      "source_type": "foundation"
+      "domains": [
+        "gatescambridge.org"
+      ],
+      "source_type": "foundation",
+      "aliases": [
+        "gates cambridge"
+      ]
     },
     {
       "name": "Knight-Hennessy Scholars",
-      "domains": ["knight-hennessy.stanford.edu"],
-      "source_type": "university"
+      "domains": [
+        "knight-hennessy.stanford.edu"
+      ],
+      "source_type": "university",
+      "aliases": [
+        "knight-hennessy",
+        "knight hennessy"
+      ]
     },
     {
       "name": "British Council",
-      "domains": ["britishcouncil.org", "britishcouncil.or.th"],
-      "source_type": "foundation"
+      "domains": [
+        "britishcouncil.org",
+        "britishcouncil.or.th"
+      ],
+      "source_type": "foundation",
+      "aliases": [
+        "british council"
+      ]
     }
   ],
   "known_aggregators": [
@@ -133,5 +212,6 @@
     "t.me",
     "linktr.ee",
     "threads.net"
-  ]
+  ],
+  "_note_official_tlds": ".or.th is left out on purpose: anyone can register a foundation domain, so it only counts as source_type 'foundation', never as an official provider."
 }

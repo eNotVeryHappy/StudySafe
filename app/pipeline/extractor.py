@@ -26,6 +26,14 @@ NO_FEE_RE = re.compile(
     r"(?:ไม่มีค่าธรรมเนียม|ไม่มีค่าดำเนินการ|สมัครฟรี|ฟรีค่าสมัคร|no application fee|free to apply|no fee)",
     re.IGNORECASE,
 )
+# A money demand next to an amount ("โอนค่ามัดจำ 500 บาท", "deposit of $50") is an upfront fee
+# even if the post also says "free to apply" somewhere else.
+_MONEY_WORDS = r"(?:ค่ามัดจำ|ค่าดำเนินการ|ค่าจองสิทธิ์|โอนเงิน|โอน|มัดจำ|deposit|processing fee|registration fee|admin fee|transfer)"
+_AMOUNT = r"(?:[\$£€฿]\s?\d[\d,.]*|\d[\d,.]*\s?(?:บาท|thb|baht|usd|dollars?|฿|k\b))"
+MONEY_DEMAND_WITH_AMOUNT_RE = re.compile(
+    rf"(?:{_MONEY_WORDS}[^\n]{{0,40}}?{_AMOUNT}|{_AMOUNT}[^\n]{{0,25}}?{_MONEY_WORDS})",
+    re.IGNORECASE,
+)
 GUARANTEE_RE = re.compile(
     r"(?:การันตี|ได้ทุนแน่นอน|รับทุน\s*100%|guaranteed|100%\s*(?:guaranteed|scholarship|chance))",
     re.IGNORECASE,
@@ -69,10 +77,41 @@ def _extract_labeled_value(lines: list[str], labels: tuple[str, ...]) -> str | N
     return None
 
 
+def _same_or_sub(domain: str, target: str) -> bool:
+    d, t = domain.lower().lstrip("."), target.lower().lstrip(".")
+    return d == t or d.endswith("." + t)
+
+
+def compute_apply_domains(urls: list[str], poster_domain: str | None) -> list[str]:
+    """Domains the post points applicants to.
+
+    Skips the poster's own page and links that are only references (news, encyclopedias).
+    LINE, Google Forms, short links and look-alike sites all stay in: they are where the money goes.
+    """
+    from app.pipeline.poster import load_known_sources  # local import avoids a cycle
+
+    sources = load_known_sources()
+    reference_domains = list(sources.get("news_domains", [])) + list(sources.get("registry_domains", []))
+    out: list[str] = []
+    for url in urls:
+        dom = _domain_from_url(url)
+        if not dom:
+            continue
+        if poster_domain and (_same_or_sub(dom, poster_domain) or _same_or_sub(poster_domain, dom)):
+            continue
+        if any(_same_or_sub(dom, ref) for ref in reference_domains):
+            continue
+        if dom not in out:
+            out.append(dom)
+    return out
+
+
 def detect_observation_flags(text: str) -> list[str]:
     flags: list[str] = []
     has_no_fee = bool(NO_FEE_RE.search(text))
-    if not has_no_fee and (UPFRONT_FEE_RE.search(text) or APPLICATION_FEE_POS_RE.search(text)):
+    if MONEY_DEMAND_WITH_AMOUNT_RE.search(text):
+        flags.append("upfront_fee")
+    elif not has_no_fee and (UPFRONT_FEE_RE.search(text) or APPLICATION_FEE_POS_RE.search(text)):
         flags.append("upfront_fee")
     if GUARANTEE_RE.search(text):
         flags.append("guaranteed_award")
@@ -116,6 +155,9 @@ def _rule_based_extract(text: str, fetch_result: FetchResult | None = None) -> E
     else:
         poster_name = poster_domain or (handles[0] if handles else not_specified)
 
+    # The poster's page is known only from the fetched URL or a "Posted by" line. A bare link in
+    # the body is a guess for the poster, and still counts as a place the post sends applicants.
+    declared_poster_domain = poster_domain
     if not poster_domain and urls and not poster_line:
         poster_domain = _domain_from_url(urls[0])
 
@@ -155,6 +197,7 @@ def _rule_based_extract(text: str, fetch_result: FetchResult | None = None) -> E
             fees = fee_match.group(1).strip() if fee_match else not_specified
 
     return ExtractedScholarship(
+        apply_domains=compute_apply_domains(urls, declared_poster_domain),
         name=name,
         provider=provider,
         poster_name=poster_name,

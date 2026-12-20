@@ -52,6 +52,8 @@ class ExtractedScholarship(BaseModel):
     detected_lang: Literal["th", "en"] = "en"
     observation_flags: list[str] = Field(default_factory=list)
     urls_mentioned: list[str] = Field(default_factory=list)
+    # Domains the post sends applicants to (not the poster's own page, not news/reference links).
+    apply_domains: list[str] = Field(default_factory=list)
 
 
 class PosterIdentity(BaseModel):
@@ -84,6 +86,13 @@ class OfficialSourceResult(BaseModel):
     source_type: SourceType | None = None
     comparison_rows: list[SourceComparisonRow] = Field(default_factory=list)
     note: str = ""
+    # True: every apply link sits on the official provider's domain(s).
+    # False: at least one apply link points somewhere else. None: nothing to compare.
+    apply_channel_matches: bool | None = None
+    official_domains: list[str] = Field(default_factory=list)
+
+
+OverallStatus = Literal["evidence_found", "not_enough_evidence", "warning_signs"]
 
 
 class ReportHeader(BaseModel):
@@ -93,7 +102,7 @@ class ReportHeader(BaseModel):
     date_checked: str
     independent_sources_count: int
     coverage_text: str
-    overall_status: Literal["Safe", "Unsure", "Dangerous"]
+    overall_status: OverallStatus
     overall_status_label: str
     overall_status_reason: str
 

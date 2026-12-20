@@ -13,6 +13,7 @@ from bs4 import BeautifulSoup
 from PIL import Image
 
 from app.models import FetchResult
+from app.pipeline import demo_cache
 
 MAX_RESPONSE_BYTES = 1_500_000
 MAX_REDIRECTS = 5
@@ -120,6 +121,18 @@ def _is_social_domain(domain: str) -> bool:
 
 
 async def fetch_url(url: str) -> FetchResult:
+    """Fetch a URL safely (SSRF-protected), served from the saved demo cache when demo mode is on."""
+    key = url.strip()
+    cached = demo_cache.get("fetch", key)
+    if cached is not None:
+        return FetchResult(**cached)
+    result = await _fetch_url_live(key)
+    if result.success or result.login_wall:
+        demo_cache.record("fetch", key, result.model_dump())
+    return result
+
+
+async def _fetch_url_live(url: str) -> FetchResult:
     """Fetch a URL safely (SSRF-protected) and extract readable text."""
     url = url.strip()
     is_safe, reason = validate_url_safe(url)

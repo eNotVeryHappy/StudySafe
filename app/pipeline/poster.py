@@ -11,6 +11,7 @@ from typing import Literal
 import httpx
 
 from app.models import ExtractedScholarship, PosterIdentity, PosterType
+from app.pipeline import demo_cache
 
 KNOWN_SOURCES_PATH = Path(__file__).resolve().parent.parent / "data" / "known_sources.json"
 
@@ -81,45 +82,62 @@ async def lookup_rdap_age(domain: str | None, lang: Literal["th", "en"]) -> str:
                 else "โดเมนแพลตฟอร์มโซเชียล (ไม่สามารถดูอายุบัญชีผ่าน RDAP ได้)"
             )
 
-    try:
-        async with httpx.AsyncClient(timeout=5.0, follow_redirects=True) as client:
-            resp = await client.get(f"https://rdap.org/domain/{domain}")
-            if resp.status_code == 404:
-                return (
-                    f"No RDAP registration record found for {domain}"
-                    if lang == "en"
-                    else f"ไม่พบข้อมูลการจดทะเบียนโดเมน {domain} ในระบบ RDAP"
-                )
-            if resp.status_code != 200:
-                return (
-                    f"RDAP lookup returned HTTP {resp.status_code}"
-                    if lang == "en"
-                    else f"ไม่สามารถตรวจสอบอายุโดเมนได้ (HTTP {resp.status_code})"
-                )
-            data = resp.json()
-            for ev in data.get("events", []):
-                if ev.get("eventAction") == "registration" and ev.get("eventDate"):
-                    raw_date = ev["eventDate"]
-                    try:
-                        dt = datetime.fromisoformat(raw_date.replace("Z", "+00:00"))
-                        days = (datetime.now(timezone.utc) - dt).days
-                        years = days // 365
-                        if lang == "en":
-                            return f"Registered {dt.strftime('%Y-%m-%d')} (~{years}y / {days}d ago)"
-                        return f"จดทะเบียนเมื่อ {dt.strftime('%Y-%m-%d')} (~{years} ปี / {days} วัน)"
-                    except ValueError:
-                        return f"Registered {raw_date}"
-            return (
-                "RDAP record found, registration date not listed"
-                if lang == "en"
-                else "พบข้อมูล RDAP แต่ไม่ระบุวันที่จดทะเบียน"
-            )
-    except Exception:
+    rdap = demo_cache.get("rdap", domain)
+    if rdap is None:
+        rdap = await _rdap_registration(domain)
+        if rdap.get("status") != "error":
+            demo_cache.record("rdap", domain, rdap)
+
+    status = rdap.get("status")
+    if status == "error":
         return (
             "Domain age unavailable (RDAP lookup timed out or offline)"
             if lang == "en"
             else "ไม่สามารถตรวจสอบอายุโดเมนได้ในขณะนี้"
         )
+    if status == 404:
+        return (
+            f"No RDAP registration record found for {domain}"
+            if lang == "en"
+            else f"ไม่พบข้อมูลการจดทะเบียนโดเมน {domain} ในระบบ RDAP"
+        )
+    if status != 200:
+        return (
+            f"RDAP lookup returned HTTP {status}"
+            if lang == "en"
+            else f"ไม่สามารถตรวจสอบอายุโดเมนได้ (HTTP {status})"
+        )
+    raw_date = rdap.get("registered")
+    if not raw_date:
+        return (
+            "RDAP record found, registration date not listed"
+            if lang == "en"
+            else "พบข้อมูล RDAP แต่ไม่ระบุวันที่จดทะเบียน"
+        )
+    try:
+        dt = datetime.fromisoformat(raw_date.replace("Z", "+00:00"))
+    except ValueError:
+        return f"Registered {raw_date}"
+    days = (datetime.now(timezone.utc) - dt).days
+    years = days // 365
+    if lang == "en":
+        return f"Registered {dt.strftime('%Y-%m-%d')} (~{years}y / {days}d ago)"
+    return f"จดทะเบียนเมื่อ {dt.strftime('%Y-%m-%d')} (~{years} ปี / {days} วัน)"
+
+
+async def _rdap_registration(domain: str) -> dict:
+    """Ask rdap.org when a domain was registered. Returns {"status": 200|404|<code>|"error", "registered": str|None}."""
+    try:
+        async with httpx.AsyncClient(timeout=5.0, follow_redirects=True) as client:
+            resp = await client.get(f"https://rdap.org/domain/{domain}")
+            if resp.status_code != 200:
+                return {"status": resp.status_code, "registered": None}
+            for ev in resp.json().get("events", []):
+                if ev.get("eventAction") == "registration" and ev.get("eventDate"):
+                    return {"status": 200, "registered": ev["eventDate"]}
+            return {"status": 200, "registered": None}
+    except Exception:
+        return {"status": "error", "registered": None}
 
 
 async def check_url_reputation(url_or_domain: str | None, lang: Literal["th", "en"]) -> str:

@@ -128,7 +128,7 @@ def test_api_endpoints_and_neutral_wording():
         data1 = resp1.json()
         assert data1["header"]["independent_sources_count"] == 0
         assert data1["header"]["coverage_text"] == "0 independent sources found"
-        assert data1["header"]["overall_status"] == "Dangerous"
+        assert data1["header"]["overall_status"] == "warning_signs"
         assert data1["section_b"]["found"] is False
         assert "No official page found" in data1["section_b"]["note"]
         assert data1["section_e"]["aoc_1441"]["hotline"] == "1441"
@@ -188,7 +188,7 @@ def test_api_endpoints_and_neutral_wording():
         data2 = resp2.json()
         assert data2["report_lang"] == "th"
         assert data2["header"]["independent_sources_count"] >= 2
-        assert data2["header"]["overall_status"] == "Safe"
+        assert data2["header"]["overall_status"] == "evidence_found"
         assert "พบแหล่งข้อมูลอิสระ" in data2["header"]["coverage_text"]
         assert data2["section_b"]["found"] is True
         assert len(data2["section_b"]["comparison_rows"]) == 4
@@ -209,7 +209,7 @@ def test_api_endpoints_and_neutral_wording():
             },
         )
         assert resp_unsure.status_code == 200
-        assert resp_unsure.json()["header"]["overall_status"] == "Unsure"
+        assert resp_unsure.json()["header"]["overall_status"] == "not_enough_evidence"
 
     # Demo 5 (Thai OCSC listing) extraction check
     ext5 = asyncio.run(extract_scholarship_info(DEMOS[4]["content_th"]))
