@@ -1,0 +1,484 @@
+{
+  "fetch": {
+    "https://cscuk.fcdo.gov.uk/about-us/scholarships/": {
+      "domain": "cscuk.fcdo.gov.uk",
+      "error": null,
+      "final_url": "https://cscuk.fcdo.gov.uk/about-us/scholarships/",
+      "login_wall": false,
+      "ocr_engine": null,
+      "page_title": "Scholarships - Commonwealth Scholarship Commission in the UK",
+      "raw_text": "Scholarships - Commonwealth Scholarship Commission in the UK\nScholarships and Fellowships\nCurrent Scholars\nRegional networks\nStudent wellbeing\nProgramme Officers\nHandbook, policies and forms\nAlumni\nPersonal and professional resources\nAlumni associations\nCommon Knowledge magazine\nDevelopment in Action webinar series\nAlumni Advisory Panel\nCSC Research Impact Awards\nMentoring Programme\nAlumni Community Engagement Fund\nUpdate your details\nAbout us\nNews\nEvents\nDevelopment Themes\nEvaluation and monitoring\nTime Limited Programmes\nStrategy 2025-28\nPartners\nUK universities\nNational nominating agencies\nNGOs and charitable bodies\nFellowship host organisations\nAcademic Advisers\nFind a scholarship\nSelect Page\nScholarships\nBy supporting innovators and leaders of the future from across the Commonwealth, and by attracting outstanding talent to Britain’s universities, our work combines sustainable development with the UK national interest.\nTo date, over 30,000 people have taken up Commonwealth Scholarships since the first group of 175 Scholars arrived in the UK in 1960. During those six decades the scheme has constantly developed, adapting to the very different world of a 53-nation Commonwealth of 2019.\nCommonwealth Scholarships enable talented and motivated individuals to gain the knowledge and skills required for sustainable development, and are offered to citizens from low and middle income Commonwealth countries. The majority of Scholarships are funded by the UK\nForeign, Commonwealth & Development Office (FCDO\n),\nwith the aim of contributing to the UK’s international development aims and wider overseas interests, supporting excellence in UK higher education, and sustaining the principles of the Commonwealth.\nThe CSC offers:\nCommonwealth PhD Scholarships (for least developed countries and fragile states)\nCommonwealth Split-site Scholarships (for low and middle income countries)\nCommonwealth Master’s Scholarships\nCommonwealth Shared Scholarships\nCommonwealth Distance Learning Scholarships\nCommonwealth PhD Scholarships (for High income countries as defined by the OECD)\nCommonwealth Professional Fellowships\nCopyright Notice\n|\nFinancial Accountability\n|\nContact Us\nPrivacy Policy\n|\nCookie Policy\n|\nAccessibility Statement\n© Commonwealth Scholarship Commission in the UK 2026\nFollow\nFollow\nFollow\nFollow\nFollow\nWe use cookies to enhance your browsing experience and analyse our traffic. By clicking \"Accept All\", you consent to our use of cookies.\nAccept All\nReject\nRead More\nPrivacy & Cookies Policy\nClose\nPrivacy Overview\nThis website uses cookies to improve your experience while you navigate through the website. Out of these cookies, the cookies that are categorized as necessary are stored on your browser as they are essential for the working of basic functionalities of the website. We also use third-party cookies that help us analyze and understand how you use this website. These cookies will be stored in your browser only with your consent. You also have the option to opt-out of these cookies. But opting out of some of these cookies may have an effect on your browsing experience.\nNecessary\nNecessary\nAlways Enabled\nNecessary cookies are absolutely essential for the website to function properly. This category only includes cookies that ensures basic functionalities and security features of the website. These cookies do not store any personal information.\nFunctional\nFunctional\nFunctional cookies help to perform certain functionalities like sharing the content of the website on social media platforms, collect feedbacks, and other third-party features.\nCookie\nDuration\nDescription\nlidc\n1 day\nLinkedIn sets the lidc cookie to facilitate data center selection.\nli_gc\n6 months\nLinkedin set this cookie for storing visitor's consent regarding using cookies for non-essential purposes.\nPerformance\nPerformance\nPerformance cookies are used to understand and analyze the key performance indexes of the website which helps in delivering a better user experience for the visitors.\nAnalytics\nAnalytics\nAnalytical cookies are used to understand how visitors interact with the website. These cookies help provide information on metrics the number of visitors, bounce rate, traffic source, etc.\nCookie\nDuration\nDescription\nCLARITY_ID\nSession\nMicrosoft Clarity - identifies the current session for heatmaps and recordings.\n_clck\n1 year\nMicrosoft Clarity - stores a unique user ID to recognise returning visits.\n_clsk\n1 day\nMicrosoft Clarity - connects multiple page views into a single session.\n_ga\n1 year 1 month 4 days\nGoogle Analytics sets this cookie to calculate visitor, session and campaign data and track site usage for the site's analytics report. The cookie stores information anonymously and assigns a randomly generated number to recognise unique visitors.\n_ga_*\n1 year 1 month 4 days\nGoogle Analytics sets this cookie to store and count page views.\nAdvertisement\nAdvertisement\nAdvertisement cookies are used to provide visitors with relevant ads and marketing campaigns. These cookies track visitors across websites and collect information to provide customized ads.\nCookie\nDuration\nDescription\nbcookie\n1 year\nLinkedIn sets this cookie from LinkedIn share buttons and ad tags to recognize browser IDs.\niutk\n6 months\nIssuu sets this cookie to recognise the user's device and what Issuu documents have been read.\nOthers\nOthers\nOther uncategorized cookies are those that are being analyzed and have not been classified into a category as yet.\nSAVE & ACCEPT\nPowered by",
+      "social_handle": null,
+      "success": true
+    },
+    "https://fasttrack-scholarship-2026.xyz/claim-seat": {
+      "domain": null,
+      "error": "Could not resolve domain 'fasttrack-scholarship-2026.xyz': [Errno 11001] getaddrinfo failed",
+      "final_url": null,
+      "login_wall": false,
+      "ocr_engine": null,
+      "page_title": null,
+      "raw_text": "",
+      "social_handle": null,
+      "success": false
+    },
+    "https://study-uk.britishcouncil.org/th/scholarships-funding/chevening-scholarships": {
+      "domain": "study-uk.britishcouncil.org",
+      "error": "HTTP 403 when fetching study-uk.britishcouncil.org.",
+      "final_url": "https://study-uk.britishcouncil.org/th/scholarships-funding/chevening-scholarships",
+      "login_wall": false,
+      "ocr_engine": null,
+      "page_title": null,
+      "raw_text": "",
+      "social_handle": null,
+      "success": false
+    },
+    "https://www.chevening.org/": {
+      "domain": null,
+      "error": "Request timed out after 10s.",
+      "final_url": null,
+      "login_wall": false,
+      "ocr_engine": null,
+      "page_title": null,
+      "raw_text": "",
+      "social_handle": null,
+      "success": false
+    },
+    "https://www.chevening.org/scholarships/": {
+      "domain": null,
+      "error": "Request timed out after 10s.",
+      "final_url": null,
+      "login_wall": false,
+      "ocr_engine": null,
+      "page_title": null,
+      "raw_text": "",
+      "social_handle": null,
+      "success": false
+    },
+    "https://www.imperial.ac.uk/study/fees-and-funding/scholarships-search/global-future-leaders-scholarship-20272028.php": {
+      "domain": "imperial.ac.uk",
+      "error": null,
+      "final_url": "https://www.imperial.ac.uk/study/fees-and-funding/scholarships-search/global-future-leaders-scholarship-20272028.php",
+      "login_wall": false,
+      "ocr_engine": null,
+      "page_title": "Global Future Leaders Scholarship | Study | Imperial College London",
+      "raw_text": "Global Future Leaders Scholarship | Study | Imperial College London\nSkip to main content\nView accessibility support page\nSearch\nSearch\nMenu\nStudy\nResearch\nFaculties\nNews\nEvents\nAbout\nGet involved\nGiving\nShop Imperial\nSearch\nSearch\nWebsite navigation\nClose\nKey links\nThis section\nSkip to section navigation\nGlobal site navigation\nStudy\nCourse search\nSubjects\nApply\nFees and funding\nStudent life\nVisit\nHelp centre\nRequest info\nInternational students\nLifelong Learning\nSummer schools\nResearch\nFaculties\nFaculty of Engineering\nFaculty of Medicine\nFaculty of Natural Sciences\nImperial Business School\nAdministrative and support services\nNews\nNews\nImperial Stories\nImperial Magazine\nEvents\nWhat's on\nGreat Exhibition Road Festival\nImperial Lates\nGraduation\nAbout\nPresident\nProvost and Deputy President\nCouncil\nImperial Strategy\nLeague tables and rankings\nImperial Global\nSustainable Imperial\nSchool of Convergence Science\nEquality, diversity and inclusion\nGovernance\nCampuses\nOur academics\nJobs at Imperial\nGet involved\nGiving\nSchools outreach\nImperial Global Summer School\nSocietal engagement\nVolunteering and outreach\nWomen at Imperial\nGiving\nShop Imperial\nUser links navigation\nFor staff\nCurrent students\nImperial for business\nFor schools\nAlumni\nHome\nStudy\nnavigation\nCourse search\nSubjects\nApply\nUndergraduate\nApplication process\nHow to choose an undergraduate course\nEntry requirements\nAccepted qualifications\nDeadlines\nPersonal statement\nApplication reference\nTeacher reference guidance\nContextual admissions\nAdmissions tests\nEngineering and Science Admissions Test (ESAT)\nTest of Mathematics for University Admissions (TMUA)\nUniversity Clinical Aptitude Test (UCAT)\nGraduate Medical School Admissions Test (GAMSAT)\nUnderstanding your ESAT and TMUA scores\nInterviews\nOur selection process\nExam results: What next?\nUndergraduate Offer Holders\nNext steps and key dates\nSubmit your offer conditions\nRequest a deferral\nLife on campus\nAccommodation\nFees and funding\nSupporting you at Imperial\nCareers support\nInternational students\nInformation for Higher Education advisers\nUpcoming events\nApplication advice\nVisits\nCounsellor FAQs\nAcademic resources\nAdvisers newsletter\nEntry requirements\nAccepted qualifications\nPostgraduate taught\nEntry requirements\nAccepted qualifications\nApplication process\nEntry requirements\nAccepted qualifications\nHow to choose a postgraduate course\nPersonal statement\nDates and deadlines\nApplication fee\nApplication fee waiver\nApplication reference\nInterviews\nPostgraduate Taught Offer Holders\nNext steps\nSubmit your offer conditions\nRequest a deferral\nLife on campus\nAccommodation\nFees and funding\nSupporting you at Imperial\nCareer support\nInternational students\nDoctoral\nEntry requirements\nAccepted qualifications\nApplication process\nChoose a course\nPhD\nSplit PhD\nProfessional Doctorate\nIntegrated PhD\nPRI scheme\nAdvanced standing\nEntry requirements\nAccepted qualifications\nApplication reference\nFinding a supervisor\nWriting a research proposal\nInterview\nPostgraduate Doctoral Offer Holders\nNext steps\nSubmit your offer conditions\nRequest a deferral\nLife on campus\nAccommodation\nFees and funding\nSupporting you at Imperial\nInternational students\nEnglish language requirements\nEnglish language exemption\nVisiting students\nCourse changes\nContact\nSupport for displaced applicants\nSchool examinations cancelled or disrupted internationally\nFees and funding\nUndergraduate\nTuition fees\nBursaries, grants and scholarships\nImperial Bursary\nSanctuary scholarships\nNHS Bursary for Medicine students\nSearch our scholarships\nPresidential scholarships for students of Black heritage\nExternal scholarships\nLoans\nTuition fee loan\nMaintenance loan\nRepaying your UK government loans\nStudent loans for US students\nStudent loans for Canadian students\nPostgraduate taught\nTuition fees\nGrants and scholarships\nSearch our scholarships\nPresidential scholarships for students of Black heritage\nSanctuary scholarships\nInternational scholarship collaborations\nGREAT - Imperial College London Scholarship\nWomen in STEM Scholarships\nCOLFUTURO & Imperial College London Joint Graduate Loan-Scholarship\nDAAD Scholarships\nExternal scholarships\nCharitable grants and trusts\nLoans\nPostgraduate Master's Loan\nRepaying your loan\nStudent loans for US students\nStudent loans for Canadian students\nDoctoral\nTuition fees\nGrants and scholarships\nSearch our scholarships\nPresident's PhD scholarships\nInternational scholarship collaborations\nGREAT - Imperial College London Scholarship\nWomen in STEM Scholarships\nCOLFUTURO & Imperial College London Joint Graduate Loan-Scholarship\nDAAD Scholarships\nExternal scholarships\nCharitable grants and trusts\nLoans\nPostgraduate Doctoral Loan\nRepaying your loan\nStudent loans for US students\nStudent loans for Canadian students\nTuition fees\nHow to pay\nPayment terms\nSelf-funding students\nSponsored students\nVisiting students\nPayment in instalments\nTuition fee refunds\nPostgraduate application deposits\nRefunds\nStaff tuition fee discount\nGoods and Services Tax (GST)\nFee status\nStudent visa financial requirements\nEquivalent or lower qualifications\nSearch our scholarships\nLiving costs\nContact\nOther funding sources\nImperial Inspires scholarships\nImperial Inspires FAQs\nTerms and Conditions - 2027 Entry\nHow to apply for an Imperial Inspires Scholarship\nStudent life\nReputation and rankings\nCareers and entrepreneurship\nAn Imperial education\nI-Explore\nStudy abroad\nImperial–MIT student exchange\nInternational Research Opportunities Programme\nUndergraduate Research Opportunities Programme\nSocieties, clubs and culture\nAccommodation\nStudying in London\nOur student community\nMy Imperial story\nUndergraduate\nPostgraduate taught\nPostgraduate doctoral\nSupport and wellbeing\nVisit\nUndergraduate\nOpen Days\nSeptember Open Days\nMake the most of your day\nSubject and student life fairs\nSubject Sessions\nTalks\nDepartment drop-in sessions\nTours and visits\nCampus Map\nTeachers and advisers' conference\nIn-person information appointments\nImperial On Tour\nWorld Class Study in London (WCSiL) Conference for Teachers and Counsellors\nConference Schedule\nPostgraduate\nPostgraduate Open Days\nIn-person information appointments\nSummer schools\nSummer schools for high school students\nSummer schools for current undergraduates\nOn-demand talks and tasters\nCampus tours\nSchool groups\nSelf-guided tour\nEvents\nImperial Global Hackathons\nHackathon Hong Kong and Macau\nHigh school students\nPrizes and awards\nUniversity students and young professionals\nPrizes and awards\nJudges and mentors\nForming your team\nRegister your interest\nTeam submission form\nWatch the Hackathon Grand Final\nFAQs\nImperial Hackathon 2025 winners\nSTEMathon India\nImperial STEMathon 2026 registration form\nSTEMathon terms and conditions\nSTEMathon FAQs\nAbout Imperial Global Hackathons\nContact\nHelp centre\nUndergraduate admissions\nPostgraduate admissions\nTuition fees\nFunding and scholarships\nStudent support\nContact\nRequest info\nInternational students\nInformation by region\nAfrica\nCaribbean\nCentral and South America\nEast Asia\nEurope\nMiddle East\nNorth America\nOceania\nRussia and Central Asia\nSouth Asia\nSouth East Asia\nImperial visits you\nAsk us a question\nInternational student support\nPolicy on International Agents\nContact us\nIn this section\nStudy\nStudy\nImperial Home\nStudy\nFees and funding\nSearch our scholarships\nGlobal Future Leaders Scholarship\nScholarship overview\nDegree level\nPostgraduate taught\nValue\n£20,000\nAcademic year\n2027/2028\nTuition fee status\nOverseas\nMode of study\nFull time\nAvailable to\nProspective students\nApplication deadline\nAdditional information\nScholarship page\nbusiness.school@imperial.ac.uk\nAvailable to applicants in the following departments\nBusiness School\nEligibility criteria\nOutstanding candidates from Africa, Middle East and Latin America, with strong leadership potential.\nPlease note:\nThis scholarship is available to new entrants only. Students already studying the course are not eligible.\nCourse specific information\nFull-Time MBA\nMSc Finance\nMSc Financial Technology\nMSc Investment & Wealth Management\nMSc Risk Management & Financial Engineering\nMSc in Management (MiM)\nMSc Economics & Strategy for Business\nMSc Strategic Marketing\nMSc Strategic Marketing (online, part-time)\nMSc AI, Economics & Policy\nMSc Business Analytics & AI\nMSc Climate Change, Management & Finance\nMSc Innovation, Entrepreneurship & Management\nMSc Global Health Management\nApplication process\nAfter submitting your programme application, you will be invited to submit a written assessment for scholarship consideration.\nAdditional information\nThe Global Future Leaders scholarship supports outstanding candidates from underrepresented global regions: Africa, Latin America and the Middle East. It recognises candidates who bring valuable global perspectives, strong leadership potential and the ambition to contribute to their sector, region, Imperial community, and wider society.\nContact\nIf you have any additional questions, please contact us at\nbusiness.school@imperial.ac.uk\n.\nUseful Links\nPopular links\nCanvas\nContact the Service Desk\nJobs\nLibrary services\nOutlook email online\nFaculties\nEngineering\nMedicine\nNatural Sciences\nImperial Business School\nDirectories\nAdmin and support services\nNetworks and Centres\nResearch groups\nSearch all staff\nPartners\nImperial College Academic Health Science Centre\nImperial College Health Partners\nImperial College Healthcare NHS Trust\nImperial Consultants\nCollege Information\nImperial College London\nAddress\nImperial College London\nSouth Kensington Campus\nLondon\nSW7 2AZ\n,\nUK\ntel: +44 (0)20 7589 5111\nFacebook\nX, formerly known as Twitter\nYouTube\nLinkedIn\nInstagram\nTikTok\nBluesky\nSite Information\nSitemap\nAccessibility\nModern slavery statement\nPrivacy notice\nUse of cookies\nReport incorrect content\nLog in\n© 2026 Imperial College London",
+      "social_handle": null,
+      "success": true
+    },
+    "https://www.ocsc.go.th/homepage/": {
+      "domain": "ocsc.go.th",
+      "error": null,
+      "final_url": "https://www.ocsc.go.th/homepage/",
+      "login_wall": false,
+      "ocr_engine": null,
+      "page_title": "หน้าแรก | สำนักงาน ก.พ. (OCSC)",
+      "raw_text": "หน้าแรก | สำนักงาน ก.พ. (OCSC)\nAccessibility Tools\nInvert colors\nMonochrome\nDark contrast\nLight contrast\nLow saturation\nHigh saturation\nHighlight links\nHighlight headings\nScreen reader\nRead mode\nContent scaling\n100\n%\nFont size\n100\n%\nLine height\n100\n%\nLetter spacing\n100\n%\nข้ามไปยังเนื้อหาหลัก\nสำนักงาน ก.พ. (OCSC)\nหน้าแรก\nเกี่ยวกับเรา\nก.พ.\nก.ม.จ.\nก.พ.ค.\nอ.ก.พ.\nเกี่ยวกับสำนักงาน ก.พ.\nรู้จักสำนักงาน ก.พ.\nอำนาจหน้าที่ของสำนักงาน ก.พ.\nเครื่องหมายราชการ/ตราสัญลักษณ์ของสำนักงาน ก.พ.\nรางวัลที่ได้รับ\nเครือข่ายความร่วมมือ\nทำเนียบเลขาธิการ ก.พ.\nคณะผู้บริหารสำนักงาน ก.พ.\nโครงสร้างสำนักงาน ก.พ.\nยุทธศาสตร์ นโยบายและแผนงาน\nวิสัยทัศน์ พันธกิจ ยุทธศาสตร์\nยุทธศาสตร์ 20 ปี สำนักงาน ก.พ.\nยุทธศาสตร์ชาติ และแผนการปฏิรูปประเทศที่เกี่ยวข้องกับสำนักงาน ก.พ.\nยุทธศาสตร์การปรับขนาดกำลังคนภาครัฐ\nการส่งเสริมคุณธรรม จริยธรรม และการต่อต้านการทุจริต สำนักงาน ก.พ.\nการประชุมคณะหัวหน้าส่วนราชการระดับกระทรวงหรือเทียบเท่า\nแผนสำนักงาน ก.พ.\nแผนปฏิบัติราชการประจำปี\nแผนการบริหารและพัฒนาทรัพยากรบุคคลประจำปี\nแผนการส่งเสริมคุณธรรม จริยธรรม ป้องกันการทุจริต\nแผนบริหารจัดการความเสี่ยงการทุจริต\nมาตรการส่งเสริมคุณธรรมและความโปร่งใส\nนโยบายด้านการบริหาร\nNo Gift Policy\nPrivacy Policy\nนโยบายด้าน ICT\nรายงาน/สถิติ\nรายงานสถิติกำลังคนภาครัฐ\nรายงานผลการสำรวจความผูกพันของข้าราชการพลเรือนสามัญ\nรายงานการบริหารทรัพยากรบุคคลของส่วนราชการระดับกรม (Agency Survey)\nรายงานผลการดำเนินการตามนโยบายรัฐบาล\nรายงานสถิติการให้บริการของ สำนักงาน ก.พ.\nรายงานต้นทุนต่อหน่วยผลผลิต\nรายงานประจำปี\nรายงานผลการปฏิบัติงานและการใช้จ่ายงบประมาณ\nรายงานงบการเงิน\nรายงานการวิเคราะห์ผลการจัดซื้อจัดจ้าง\nรายงานสถานภาพการบริหารทรัพยากรบุคคลของข้าราชการพลเรือน\nรายงานผลการบริหารและพัฒนาทรัพยากรบุคคลประจำปีของสำนักงาน ก.พ.\nรายงานการส่งเสริมคุณธรรม จริยธรรม และการต่อต้านการทุจริต สำนักงาน ก.พ.\nดูทั้งหมด>\nบริการของเรา\nสอบภาค ก\nทุนรัฐบาล/ทุนอื่น\nระบบพนักงานราชการ\ne-Learning\nHiPPS\nหลักสูตรการพัฒนา\nค้นหากฎหมาย/หนังสือเวียน\nมาตรฐานกำหนดตำแหน่ง\nประเมินผลการปฏิบัติราชการ/สมรรถนะ\nการรับรองคุณวุฒิ\nคลังความรู้\nระบบสารสนเทศ\nข้อมูลเปิดภาครัฐ\nส่งเสริมจริยธรรม\nวินัยข้าราชการ\nอุทธรณ์/ร้องทุกข์\nหน้าแรก\nเกี่ยวกับเรา\nก.พ.\nก.ม.จ.\nก.พ.ค.\nอ.ก.พ.\nเกี่ยวกับสำนักงาน ก.พ.\nรู้จักสำนักงาน ก.พ.\nอำนาจหน้าที่ของสำนักงาน ก.พ.\nเครื่องหมายราชการ/ตราสัญลักษณ์ของสำนักงาน ก.พ.\nรางวัลที่ได้รับ\nเครือข่ายความร่วมมือ\nทำเนียบเลขาธิการ ก.พ.\nคณะผู้บริหารสำนักงาน ก.พ.\nโครงสร้างสำนักงาน ก.พ.\nยุทธศาสตร์ นโยบายและแผนงาน\nวิสัยทัศน์ พันธกิจ ยุทธศาสตร์\nยุทธศาสตร์ 20 ปี สำนักงาน ก.พ.\nยุทธศาสตร์ชาติ และแผนการปฏิรูปประเทศที่เกี่ยวข้องกับสำนักงาน ก.พ.\nยุทธศาสตร์การปรับขนาดกำลังคนภาครัฐ\nการส่งเสริมคุณธรรม จริยธรรม และการต่อต้านการทุจริต สำนักงาน ก.พ.\nการประชุมคณะหัวหน้าส่วนราชการระดับกระทรวงหรือเทียบเท่า\nแผนสำนักงาน ก.พ.\nแผนปฏิบัติราชการประจำปี\nแผนการบริหารและพัฒนาทรัพยากรบุคคลประจำปี\nแผนการส่งเสริมคุณธรรม จริยธรรม ป้องกันการทุจริต\nแผนบริหารจัดการความเสี่ยงการทุจริต\nมาตรการส่งเสริมคุณธรรมและความโปร่งใส\nนโยบายด้านการบริหาร\nNo Gift Policy\nPrivacy Policy\nนโยบายด้าน ICT\nรายงาน/สถิติ\nรายงานสถิติกำลังคนภาครัฐ\nรายงานผลการสำรวจความผูกพันของข้าราชการพลเรือนสามัญ\nรายงานการบริหารทรัพยากรบุคคลของส่วนราชการระดับกรม (Agency Survey)\nรายงานผลการดำเนินการตามนโยบายรัฐบาล\nรายงานสถิติการให้บริการของ สำนักงาน ก.พ.\nรายงานต้นทุนต่อหน่วยผลผลิต\nรายงานประจำปี\nรายงานผลการปฏิบัติงานและการใช้จ่ายงบประมาณ\nรายงานงบการเงิน\nรายงานการวิเคราะห์ผลการจัดซื้อจัดจ้าง\nรายงานสถานภาพการบริหารทรัพยากรบุคคลของข้าราชการพลเรือน\nรายงานผลการบริหารและพัฒนาทรัพยากรบุคคลประจำปีของสำนักงาน ก.พ.\nรายงานการส่งเสริมคุณธรรม จริยธรรม และการต่อต้านการทุจริต สำนักงาน ก.พ.\nดูทั้งหมด>\nบริการของเรา\nสอบภาค ก\nทุนรัฐบาล/ทุนอื่น\nระบบพนักงานราชการ\ne-Learning\nHiPPS\nหลักสูตรการพัฒนา\nค้นหากฎหมาย/หนังสือเวียน\nมาตรฐานกำหนดตำแหน่ง\nประเมินผลการปฏิบัติราชการ/สมรรถนะ\nการรับรองคุณวุฒิ\nคลังความรู้\nระบบสารสนเทศ\nข้อมูลเปิดภาครัฐ\nส่งเสริมจริยธรรม\nวินัยข้าราชการ\nอุทธรณ์/ร้องทุกข์\n-\nก\nก\n+\nTH\nEN\nติดต่อเรา\nสอบภาค ก\nแนะนำการสอบ ภาค ก\nการสอบภาค ก รอบ Paper&Pencil (ทั่วไป)\nการสอบภาค ก รอบอิเล็กทรอนิกส์ (e-Exam)\nการสอบภาค ก สำหรับส่วนราชการ (พิเศษ)\nข่าวการสอบภาค ก\nหนังสือรับรองผลการสอบภาค ก\nการรับรองคุณวุฒิ\nทุนรัฐบาล/ทุนอื่น\nแนะนำทุนรัฐบาลและทุนอื่น\nทุนสำหรับนักเรียนมัธยมศึกษาตอนปลาย\nทุนสำหรับบุคคลทั่วไประดับปริญญา\nทุนสำหรับบุคลากรภาครัฐ\nการดูแลจัดการศึกษาของนักเรียนทุนรัฐบาล\nเอกสารสำคัญและแบบฟอร์ม\nค่าใช้จ่ายสำหรับนักเรียนทุนรัฐบาล\nสำนักงานผู้ดูแลนักเรียนในต่างประเทศ (สนร.)\nดูทั้งหมด >\nการพัฒนาข้าราชการ\nแนวทางการพัฒนา\nหลักสูตรการพัฒนา\nทุนสำหรับบุคลากรภาครัฐ\ne-Learning\ne-Learning\nคลังกฎหมาย\nหมวดหมู่ตามศักดิ์ของกฎหมาย\nพระราชบัญญัติ\nพระราชกฤษฎีกา\nกฎ ก.พ.\nกฎ ก.พ.ค.\nระเบียบ ก.พ.\nระเบียบ ก.ม.จ.\nระเบียบ ก.พ.ค.\nระเบียบสำนักนายกรัฐมนตรี\nข้อบังคับ ก.พ.\nประกาศ ก.พ.\nประกาศ คพร.\nหนังสือเวียน\nมติคณะรัฐมนตรี\nหมวดหมู่ตามเรื่อง\nตำแหน่ง/มาตรการบริหารกำลังคนภาครัฐ\nสรรหาและเลือกสรร\nรับรองคุณวุฒิ\nคุณสมบัติ/ลักษณะต้องห้ามรับราชการ\nแต่งตั้ง\nเงินเดือน ค่าตอบแทน และคุณภาพชีวิต\nวินัย\nมาตรฐานทางจริยธรรม\nดูทั้งหมด >\nค้นหาคลังกฎหมายทั้งหมด\nคลังความรู้\nพระบรมราโชวาท\nคลังความรู้และสื่อด้านทรัพยากรบุคคล\nคลังความรู้และสื่อมัลติมีเดียทั่วไป\nวารสารข้าราชการ\nบทความ/งานวิจัย\nคู่มือสำหรับประชาชน\nOCSC Knowledge\nค้นหางานราชการ\nร่วมงานกับเรา\nสอบภาค ก\nแนะนำการสอบ ภาค ก\nการสอบภาค ก รอบ Paper&Pencil (ทั่วไป)\nการสอบภาค ก รอบอิเล็กทรอนิกส์ (e-Exam)\nการสอบภาค ก สำหรับส่วนราชการ (พิเศษ)\nข่าวการสอบภาค ก\nหนังสือรับรองผลการสอบภาค ก\nการรับรองคุณวุฒิ\nทุนรัฐบาล/ทุนอื่น\nแนะนำทุนรัฐบาลและทุนอื่น\nทุนสำหรับนักเรียนมัธยมศึกษาตอนปลาย\nทุนสำหรับบุคคลทั่วไประดับปริญญา\nทุนสำหรับบุคลากรภาครัฐ\nการดูแลจัดการศึกษาของนักเรียนทุนรัฐบาล\nเอกสารสำคัญและแบบฟอร์ม\nค่าใช้จ่ายสำหรับนักเรียนทุนรัฐบาล\nสำนักงานผู้ดูแลนักเรียนในต่างประเทศ (สนร.)\nดูทั้งหมด >\nการพัฒนาข้าราชการ\nแนวทางการพัฒนา\nหลักสูตรการพัฒนา\nทุนสำหรับบุคลากรภาครัฐ\ne-Learning\ne-Learning\nคลังกฎหมาย\nหมวดหมู่ตามศักดิ์ของกฎหมาย\nพระราชบัญญัติ\nพระราชกฤษฎีกา\nกฎ ก.พ.\nกฎ ก.พ.ค.\nระเบียบ ก.พ.\nระเบียบ ก.ม.จ.\nระเบียบ ก.พ.ค.\nระเบียบสำนักนายกรัฐมนตรี\nข้อบังคับ ก.พ.\nประกาศ ก.พ.\nประกาศ คพร.\nหนังสือเวียน\nมติคณะรัฐมนตรี\nหมวดหมู่ตามเรื่อง\nตำแหน่ง/มาตรการบริหารกำลังคนภาครัฐ\nสรรหาและเลือกสรร\nรับรองคุณวุฒิ\nคุณสมบัติ/ลักษณะต้องห้ามรับราชการ\nแต่งตั้ง\nเงินเดือน ค่าตอบแทน และคุณภาพชีวิต\nวินัย\nมาตรฐานทางจริยธรรม\nดูทั้งหมด >\nค้นหาคลังกฎหมายทั้งหมด\nคลังความรู้\nพระบรมราโชวาท\nคลังความรู้และสื่อด้านทรัพยากรบุคคล\nคลังความรู้และสื่อมัลติมีเดียทั่วไป\nวารสารข้าราชการ\nบทความ/งานวิจัย\nคู่มือสำหรับประชาชน\nOCSC Knowledge\nค้นหางานราชการ\nร่วมงานกับเรา\nSearch\nท่านต้องการรับบริการในด้านใด?\nท่านต้องการรับบริการในด้านใด?\nเข้าสู่อาชีพราชการ\nการรับราชการ\nการสอบ ภาค ก\nทุนรัฐบาล/ทุนอื่น\nการรับรองคุณวุฒิ\nระเบียบและคลังความรู้\nคลังกฎหมาย\nคลังความรู้และสื่อด้านทรัพยากรบุคคล\nรายงาน/สถิติ\nบทความ/งานวิจัย\nการพัฒนาข้าราชการ\nแนวทางการพัฒนา\nหลักสูตรการพัฒนา\nทุนสำหรับบุคลากรภาครัฐ\ne-Learning\nเรื่องเด่นสำนักงาน ก.พ.\nเรื่องเด่นสำนักงาน ก.พ.\nการประชุมคณะหัวหน้าส่วนราชการระดับกระทรวงหรือเทียบเท่า ครั้งที่ 2/2569\nนายอนุทิน ชาญวีรกูล นายกรัฐมนตรี เป็นประธานการประชุมคณะหัวหน้าส่วนราชการระดับกระทรวงหรือเทียบเท่า ครั้งที่ 2/2569 เมื่อวันศุกร์ที่ 18 กันยายน 2569 ณ ตึกสันติไมตรี ทำเนียบรัฐบาล โดยมีหัวหน้าส่วนราชการระดับกระทรวงหรือเทียบเท่า และผู้แทนเข้าร่วมประชุมจำนวน 43 ท่าน พร้อมด้วยคณะผู้บริหารสำนักเลขาธิการนาย\nข่าว สวพ.\n,\nข่าวกิจกรรม\nสำนักงาน ก.พ. ขอชี้แจงเจตนารมณ์มติคณะรัฐมนตรี 11 สิงหาคม 2569 เรื่อง การทยอยยุบตำแหน่งข้าราชการใน 11 สายงาน เป็นการปรับ “รูปแบบการจ้างงาน” มิใช่การยกเลิก “ภารกิจหรือวิชาชีพ”\nข่าวประชาสัมพันธ์\nOCSC News Update​\nศูนย์ข่าวประชาสัมพันธ์สำนักงาน ก.พ.\nดูข่าวทั้งหมด\nข่าวประชาสัมพันธ์\nข่าวการสอบภาค ก\nข่าวทุนรัฐบาล/ทุนอื่น\nข่าวกิจกรรม\nข่าวจัดซื้อจัดจ้าง\nข่าวรับสมัครงาน\nขั้นตอนการส่งข้อมูลผู้ทุจริตในการสอบเข้ารับราชการให้สำนักงาน ก.พ. เพื่อลงฐานข้อมูลกลาง Blacklist ตามมติคณะรัฐมนตรี เมื่อวันที่ 8 กันยายน 2569\nวันที่เผยแพร่:\n18 ธันวาคม 2569\nประกาศสำนักงาน ก.พ. เรื่อง รับสมัครคัดเลือกบุคคลเพื่อจัดจ้างเป็นลูกจ้างชั่วคราวในตำแหน่งเจ้าพนักงานการเงินและบัญชีของสำนักงาน ก.พ.\n17 ธันวาคม 2569\nสำนักงาน ก.พ. จะเปิดให้ “ลงทะเบียนล่วงหน้า” สำหรับการสมัครสอบภาค ก. ปี 2570 ในวันที่ 1 ธันวาคม 2569 นี้!!\n30 พฤศจิกายน 2569\nแนวทางปฏิบัติตามมติ ก.พ. กรณีคณะกรรมการ ป.ป.ช. ไม่ได้ชี้มูลความผิดทางวินัยฐานทุจริตต่อหน้าที่ราชการ (ว 28/2569)\n30 พฤศจิกายน 2569\nดูข่าวเพิ่มเติม\nสำนักงาน ก.พ. จะเปิดให้ “ลงทะเบียนล่วงหน้า” สำหรับการสมัครสอบภาค ก. ปี 2570 ในวันที่ 1 ธันวาคม 2569 นี้!!\nวันที่เผยแพร่:\n30 พฤศจิกายน 2569\nประกาศสำนักงาน ก.พ. เรื่อง รายชื่อผู้สอบผ่านการวัดความรู้ความสามารถทั่วไป (Paper & Pencil) ประจำปี 2569\n14 กันยายน 2569\nประกาศสำนักงาน ก.พ. เรื่อง รายชื่อผู้สอบผ่านการวัดความรู้ความสามารถทั่วไป สำหรับส่วนราชการต่าง ๆ ประจำปี 2569 (ภาค ก. พิเศษ)\n18 สิงหาคม 2569\nประกาศสำนักงาน ก.พ. เรื่อง รายชื่อผู้สอบผ่านการวัดความรู้ความสามารถทั่วไปด้วยระบบอิเล็กทรอนิกส์ ประจำปี 2569 (รอบสอบที่ 11 – 15)\n15 กรกฎาคม 2569\nดูข่าวเพิ่มเติม\nทุนธนาคารแห่งประเทศไทย (ธปท.) ประจำปี 2570\nวันที่เผยแพร่:\n15 ธันวาคม 2569\nสำนักงาน ก.พ. เปิดรับสมัครทุนรัฐบาลไปศึกษาในสาธารณรัฐประชาชนจีน (ทุน UCAS) ที่จะเปิดโอกาสให้คุณได้ศึกษาต่อในระดับปริญญาเอกใน 15 สาขาวิชา ทางด้านวิทยาศาสตร์และเทคโนโลยี\n10 พฤศจิกายน 2569\nสำนักงาน ก.พ. เปิดรับสมัครทุนรัฐบาลเพื่อดึงดูดผู้มีศักยภาพสูงที่กำลังศึกษาในสถาบันการศึกษาในประเทศ (UIS) ประจำปีงบประมาณ พ.ศ. 2570 จำนวนรวม 14 ทุน\n9 พฤศจิกายน 2569\nสำนักงาน ก.พ. เปิดรับสมัครคัดเลือกบุคคลเพื่อรับทุนบุคคลทั่วไประดับปริญญา ประจำปีงบประมาณ พ.ศ. 2570 จำนวนรวม 132 ทุน\n9 พฤศจิกายน 2569\nดูข่าวเพิ่มเติม\nสำนักงาน ก.พ. จัดโครงการบูรณาการระหว่างหน่วยงานของรัฐและส่งเสริมเครือข่ายความร่วมมือด้านจริยธรรม\nวันที่เผยแพร่:\n11 ธันวาคม 2569\nการฝึกอบรมหลักสูตร Capacity Building in Digital HR and Leadership for Civil Servants from Lao PDR\n9 ธันวาคม 2569\nสำนักงาน ก.พ. เข้าร่วมพิธีเจริญพระพุทธมนต์และทำบุญตักบาตรถวายพระราชกุศล เนื่องในวันคล้ายวันประสูติ สมเด็จพระเจ้าลูกเธอ เจ้าฟ้าพัชรกิติยาภา นเรนทิราเทพยวดี กรมพระราชสาริณีสิริพัชร มหาวัชรราชธิดา\n7 ธันวาคม 2569\nสำนักงาน ก.พ. เข้าร่วมพิธีเจริญพระพุทธมนต์และทำบุญตักบาตรถวายพระราชกุศล เนื่องในวันคล้ายวันพระบรมราชสมภพของพระบาทสมเด็จพระบรมชนกาธิเบศร มหาภูมิพลอดุลยเดชมหาราช บรมนาถบพิตร วันชาติ และวันพ่อแห่งชาติ\n5 ธันวาคม 2569\nดูข่าวเพิ่มเติม\nประกาศจัดซื้อจัดจ้างล่าสุด ติดตามได้ที่ egp.ocsc.go.th\nวันที่เผยแพร่:\n23 กันยายน 2569\nประกาศจัดซื้อจัดจ้างของสำนักงาน ก.พ. ผ่าน URL egp.ocsc.go.th\n23 กันยายน 2569\nเผยแพร่แผนการจัดซื้อจัดจ้าง ประจำปีงบประมาณ พ.ศ. 2570 (ศสส. ครั้งที่ 1/2570)\n28 สิงหาคม 2569\nประกาศผู้ชนะการเสนอราคา ซื้อวัสดุสำนักงานโดยวิธีเฉพาะเจาะจง\n27 สิงหาคม 2569\nดูข่าวเพิ่มเติม\nประกาศสำนักงาน ก.พ. เรื่อง รับสมัครคัดเลือกบุคคลเพื่อจัดจ้างเป็นลูกจ้างชั่วคราวในตำแหน่งเจ้าพนักงานการเงินและบัญชีของสำนักงาน ก.พ.\nวันที่เผยแพร่:\n17 ธันวาคม 2569\nประกาศ ก.พ.ค. เรื่อง การคัดเลือกบุคคลที่อยู่ในบัญชีผู้ได้รับการคัดเลือกเพื่อแต่งตั้งเป็นกรรมการวินิจฉัยอุทธรณ์หรือกรรมการวินิจฉัยร้องทุกข์ พ.ศ. 2567\n6 พฤศจิกายน 2569\nประกาศสำนักงาน ก.พ. เรื่อง การขึ้นบัญชีและการยกเลิกบัญชีผู้ผ่านการเลือกสรรเพื่อจัดจ้างเป็นพนักงานราชการทั่วไป ตำแหน่งนิติกรของสำนักงาน ก.พ.\n22 ตุลาคม 2569\nประกาศสำนักงาน ก.พ. เรื่อง การขึ้นบัญชีและการยกเลิกบัญชีผู้ได้รับการคัดเลือกในตำแหน่งนิติกรปฏิบัติการของสำนักงาน ก.พ.\n19 ตุลาคม 2569\nดูข่าวเพิ่มเติม\nแนะนำสำนักงาน ก.พ.\n“สำนักงานคณะกรรมการข้าราชการพลเรือน หรือเรียกโดยย่อว่า สำนักงาน ก.พ. เป็นองค์กรกลางด้านการบริหารทรัพยากรบุคคลในราชการพลเรือน ทำหน้าที่ส่งเสริมการพัฒนาข้าราชการและบุคลากรภาครัฐให้มีคุณภาพชีวิตและการทำงานที่ดี และพัฒนาระบบการบริหารกำลังคนในราชการให้เป็นกลไกการขับเคลื่อนยุทธศาสตร์ชาติอย่างมีประสิทธิภาพ ผดุงไว้ซึ่งระบบคุณธรรมในราชการพลเรือน”\nTop Online Casinos bieten Spielern eine erstklassige Glücksspielerfahrung mit einer Vielzahl von Spielen, großzügigen Boni und einem hervorragenden Kundenservice. Diese Casinos zeichnen sich durch ihre erstklassige Spielauswahl aus, die von Spielautomaten und Tischspielen bis hin zu Live-Dealer-Spielen reicht. Sie arbeiten mit den besten Softwareanbietern der Branche zusammen, um hochwertige Spiele mit beeindruckender Grafik und reibungsloser Gameplay-Erfahrung anzubieten.\nDarüber hinaus locken Top Online Casinos ihre Spieler mit großzügigen Boni und Promotionen. Neue Spieler werden oft mit Willkommensboni belohnt, die Freispiele oder zusätzliches Bonusgeld für ihre ersten Einzahlungen bieten. Darüber hinaus bieten diese Casinos regelmäßig Aktionen und Belohnungen für treue Spieler an, um ihre Loyalität zu würdigen und sie dazu zu ermutigen, weiterhin zu spielen.\nEin weiterer wichtiger Aspekt von\nTop Casino Online\nist ein zuverlässiger und professioneller Kundenservice. Diese Casinos bieten ihren Spielern einen effizienten Support rund um die Uhr über verschiedene Kommunikationskanäle wie Live-Chat, E-Mail oder Telefon. Spieler können sich darauf verlassen, dass ihre Fragen und Anliegen schnell und kompetent bearbeitet werden.\nInsgesamt bieten Top Online Casinos eine sichere, faire und unterhaltsame Spielumgebung für Spieler aller Erfahrungsstufen. Sie sind lizenziert und reguliert, um faire Spielpraktiken und den Schutz der Spielerdaten zu gewährleisten. Spieler können sich darauf verlassen, dass sie in diesen Casinos eine erstklassige Glücksspielerfahrung genießen können.\nแนะนำสำนักงาน ก.พ.\n“สำนักงานคณะกรรมการข้าราชการพลเรือน หรือเรียกโดยย่อว่า สำนักงาน ก.พ. เป็นองค์กรกลางด้านการบริหารทรัพยากรบุคคลในราชการพลเรือน ทำหน้าที่ส่งเสริมการพัฒนาข้าราชการและบุคลากรภาครัฐให้มีคุณภาพชีวิตและการทำงานที่ดี และพัฒนาระบบการบริหารกำลังคนในราชการให้เป็นกลไกการขับเคลื่อนยุทธศาสตร์ชาติอย่างมีประสิทธิภาพ ผดุงไว้ซึ่งระบบคุณธรรมในราชการพลเรือน”\nปฏิทินกิจกรรม\nดูทั้งหมด\n1 ธันวาคม 2569\n2026-12-01 “ลงทะเบียนล่วงหน้า” สำหรับการสมัครสอบภาค ก. ปี 2570\nhttps://job3.ocsc.go.th\n14 พฤศจิกายน 2569\n2026-11-14 𝗢𝗖𝗦𝗖 𝗜𝗻𝘁𝗲𝗿𝗻𝗮𝘁𝗶𝗼𝗻𝗮𝗹 𝗘𝗱𝘂𝗰𝗮𝘁𝗶𝗼𝗻 𝗘𝘅𝗽𝗼 𝟮𝟬𝟮𝟲\nพารากอน ฮอลล์\n15 กันยายน 2569\n2026-09-15 ประกาศรายชื่อผู้สอบผ่านการวัดความรู้ความสามารถทั่วไป (Paper & Pencil) ประจำปี 2569\nที่เว็บไซต์ https://job3.ocsc.go.th\n3 กันยายน 2569\n2026-09-03 งาน “Future-Ready Civil Service HR: Growing Together, Performing Better”\nอาคารอิมแพ็ค ฟอรั่ม เมืองทองธานี\nข้อมูลสถิติกำลังคนภาครัฐปีงบประมาณ 2568\nข้อมูลสถิติกำลังคนภาครัฐปีงบประมาณ 2568\nข้าราชการพลเรือนสามัญ\nO Jogo do Tigre –\nTiger Fortune\nSlot é uma emocionante máquina de caça-níqueis que oferece aos jogadores a chance de experimentar a emoção de caçar o tigre da fortuna. Este jogo cativante transporta os jogadores para o coração da selva, onde encontram uma paisagem deslumbrante e símbolos inspirados na natureza, como tigres, pandas e pássaros exóticos.\nCom gráficos impressionantes e efeitos sonoros imersivos, o Jogo do Tigre – Fortune Tiger Slot proporciona uma experiência de jogo envolvente que mantém os jogadores entretidos por horas a fio. Além disso, o jogo oferece uma variedade de recursos emocionantes, como rodadas de bônus, multiplicadores e símbolos selvagens, que aumentam as chances de ganhar grandes prêmios.\nUma das características mais emocionantes do Jogo do Tigre – Fortune Tiger Slot é a possibilidade de acionar o jackpot progressivo, que oferece a chance de ganhar um prêmio incrível que pode mudar a vida do jogador. Com cada giro, os jogadores têm a chance de se aproximar do jackpot, criando uma sensação de antecipação e excitação.\nAlém disso, o\njogodotigre.io\n– Fortune Tiger Slot é fácil de jogar, tornando-o adequado para jogadores de todos os níveis de experiência. Com controles simples e uma interface intuitiva, os jogadores podem começar a girar os rolos e desfrutar da diversão imediatamente.\nEm resumo, o Jogo do Tigre – Fortune Tiger Slot é uma escolha excelente para ",
+      "social_handle": null,
+      "success": true
+    },
+    "https://www.ocsc.go.th/scholarships/degree-scholarships/": {
+      "domain": "ocsc.go.th",
+      "error": null,
+      "final_url": "https://www.ocsc.go.th/scholarships/degree-scholarships/",
+      "login_wall": false,
+      "ocr_engine": null,
+      "page_title": "ทุนสำหรับบุคคลทั่วไประดับปริญญา | สำนักงาน ก.พ. (OCSC)",
+      "raw_text": "ทุนสำหรับบุคคลทั่วไประดับปริญญา | สำนักงาน ก.พ. (OCSC)\nAccessibility Tools\nInvert colors\nMonochrome\nDark contrast\nLight contrast\nLow saturation\nHigh saturation\nHighlight links\nHighlight headings\nScreen reader\nRead mode\nContent scaling\n100\n%\nFont size\n100\n%\nLine height\n100\n%\nLetter spacing\n100\n%\nข้ามไปยังเนื้อหาหลัก\nสำนักงาน ก.พ. (OCSC)\nหน้าแรก\nเกี่ยวกับเรา\nก.พ.\nก.ม.จ.\nก.พ.ค.\nอ.ก.พ.\nเกี่ยวกับสำนักงาน ก.พ.\nรู้จักสำนักงาน ก.พ.\nอำนาจหน้าที่ของสำนักงาน ก.พ.\nเครื่องหมายราชการ/ตราสัญลักษณ์ของสำนักงาน ก.พ.\nรางวัลที่ได้รับ\nเครือข่ายความร่วมมือ\nทำเนียบเลขาธิการ ก.พ.\nคณะผู้บริหารสำนักงาน ก.พ.\nโครงสร้างสำนักงาน ก.พ.\nยุทธศาสตร์ นโยบายและแผนงาน\nวิสัยทัศน์ พันธกิจ ยุทธศาสตร์\nยุทธศาสตร์ 20 ปี สำนักงาน ก.พ.\nยุทธศาสตร์ชาติ และแผนการปฏิรูปประเทศที่เกี่ยวข้องกับสำนักงาน ก.พ.\nยุทธศาสตร์การปรับขนาดกำลังคนภาครัฐ\nการส่งเสริมคุณธรรม จริยธรรม และการต่อต้านการทุจริต สำนักงาน ก.พ.\nการประชุมคณะหัวหน้าส่วนราชการระดับกระทรวงหรือเทียบเท่า\nแผนสำนักงาน ก.พ.\nแผนปฏิบัติราชการประจำปี\nแผนการบริหารและพัฒนาทรัพยากรบุคคลประจำปี\nแผนการส่งเสริมคุณธรรม จริยธรรม ป้องกันการทุจริต\nแผนบริหารจัดการความเสี่ยงการทุจริต\nมาตรการส่งเสริมคุณธรรมและความโปร่งใส\nนโยบายด้านการบริหาร\nNo Gift Policy\nPrivacy Policy\nนโยบายด้าน ICT\nรายงาน/สถิติ\nรายงานสถิติกำลังคนภาครัฐ\nรายงานผลการสำรวจความผูกพันของข้าราชการพลเรือนสามัญ\nรายงานการบริหารทรัพยากรบุคคลของส่วนราชการระดับกรม (Agency Survey)\nรายงานผลการดำเนินการตามนโยบายรัฐบาล\nรายงานสถิติการให้บริการของ สำนักงาน ก.พ.\nรายงานต้นทุนต่อหน่วยผลผลิต\nรายงานประจำปี\nรายงานผลการปฏิบัติงานและการใช้จ่ายงบประมาณ\nรายงานงบการเงิน\nรายงานการวิเคราะห์ผลการจัดซื้อจัดจ้าง\nรายงานสถานภาพการบริหารทรัพยากรบุคคลของข้าราชการพลเรือน\nรายงานผลการบริหารและพัฒนาทรัพยากรบุคคลประจำปีของสำนักงาน ก.พ.\nรายงานการส่งเสริมคุณธรรม จริยธรรม และการต่อต้านการทุจริต สำนักงาน ก.พ.\nดูทั้งหมด>\nบริการของเรา\nสอบภาค ก\nทุนรัฐบาล/ทุนอื่น\nระบบพนักงานราชการ\ne-Learning\nHiPPS\nหลักสูตรการพัฒนา\nค้นหากฎหมาย/หนังสือเวียน\nมาตรฐานกำหนดตำแหน่ง\nประเมินผลการปฏิบัติราชการ/สมรรถนะ\nการรับรองคุณวุฒิ\nคลังความรู้\nระบบสารสนเทศ\nข้อมูลเปิดภาครัฐ\nส่งเสริมจริยธรรม\nวินัยข้าราชการ\nอุทธรณ์/ร้องทุกข์\nหน้าแรก\nเกี่ยวกับเรา\nก.พ.\nก.ม.จ.\nก.พ.ค.\nอ.ก.พ.\nเกี่ยวกับสำนักงาน ก.พ.\nรู้จักสำนักงาน ก.พ.\nอำนาจหน้าที่ของสำนักงาน ก.พ.\nเครื่องหมายราชการ/ตราสัญลักษณ์ของสำนักงาน ก.พ.\nรางวัลที่ได้รับ\nเครือข่ายความร่วมมือ\nทำเนียบเลขาธิการ ก.พ.\nคณะผู้บริหารสำนักงาน ก.พ.\nโครงสร้างสำนักงาน ก.พ.\nยุทธศาสตร์ นโยบายและแผนงาน\nวิสัยทัศน์ พันธกิจ ยุทธศาสตร์\nยุทธศาสตร์ 20 ปี สำนักงาน ก.พ.\nยุทธศาสตร์ชาติ และแผนการปฏิรูปประเทศที่เกี่ยวข้องกับสำนักงาน ก.พ.\nยุทธศาสตร์การปรับขนาดกำลังคนภาครัฐ\nการส่งเสริมคุณธรรม จริยธรรม และการต่อต้านการทุจริต สำนักงาน ก.พ.\nการประชุมคณะหัวหน้าส่วนราชการระดับกระทรวงหรือเทียบเท่า\nแผนสำนักงาน ก.พ.\nแผนปฏิบัติราชการประจำปี\nแผนการบริหารและพัฒนาทรัพยากรบุคคลประจำปี\nแผนการส่งเสริมคุณธรรม จริยธรรม ป้องกันการทุจริต\nแผนบริหารจัดการความเสี่ยงการทุจริต\nมาตรการส่งเสริมคุณธรรมและความโปร่งใส\nนโยบายด้านการบริหาร\nNo Gift Policy\nPrivacy Policy\nนโยบายด้าน ICT\nรายงาน/สถิติ\nรายงานสถิติกำลังคนภาครัฐ\nรายงานผลการสำรวจความผูกพันของข้าราชการพลเรือนสามัญ\nรายงานการบริหารทรัพยากรบุคคลของส่วนราชการระดับกรม (Agency Survey)\nรายงานผลการดำเนินการตามนโยบายรัฐบาล\nรายงานสถิติการให้บริการของ สำนักงาน ก.พ.\nรายงานต้นทุนต่อหน่วยผลผลิต\nรายงานประจำปี\nรายงานผลการปฏิบัติงานและการใช้จ่ายงบประมาณ\nรายงานงบการเงิน\nรายงานการวิเคราะห์ผลการจัดซื้อจัดจ้าง\nรายงานสถานภาพการบริหารทรัพยากรบุคคลของข้าราชการพลเรือน\nรายงานผลการบริหารและพัฒนาทรัพยากรบุคคลประจำปีของสำนักงาน ก.พ.\nรายงานการส่งเสริมคุณธรรม จริยธรรม และการต่อต้านการทุจริต สำนักงาน ก.พ.\nดูทั้งหมด>\nบริการของเรา\nสอบภาค ก\nทุนรัฐบาล/ทุนอื่น\nระบบพนักงานราชการ\ne-Learning\nHiPPS\nหลักสูตรการพัฒนา\nค้นหากฎหมาย/หนังสือเวียน\nมาตรฐานกำหนดตำแหน่ง\nประเมินผลการปฏิบัติราชการ/สมรรถนะ\nการรับรองคุณวุฒิ\nคลังความรู้\nระบบสารสนเทศ\nข้อมูลเปิดภาครัฐ\nส่งเสริมจริยธรรม\nวินัยข้าราชการ\nอุทธรณ์/ร้องทุกข์\n-\nก\nก\n+\nTH\nEN\nติดต่อเรา\nสอบภาค ก\nแนะนำการสอบ ภาค ก\nการสอบภาค ก รอบ Paper&Pencil (ทั่วไป)\nการสอบภาค ก รอบอิเล็กทรอนิกส์ (e-Exam)\nการสอบภาค ก สำหรับส่วนราชการ (พิเศษ)\nข่าวการสอบภาค ก\nหนังสือรับรองผลการสอบภาค ก\nการรับรองคุณวุฒิ\nทุนรัฐบาล/ทุนอื่น\nแนะนำทุนรัฐบาลและทุนอื่น\nทุนสำหรับนักเรียนมัธยมศึกษาตอนปลาย\nทุนสำหรับบุคคลทั่วไประดับปริญญา\nทุนสำหรับบุคลากรภาครัฐ\nการดูแลจัดการศึกษาของนักเรียนทุนรัฐบาล\nเอกสารสำคัญและแบบฟอร์ม\nค่าใช้จ่ายสำหรับนักเรียนทุนรัฐบาล\nสำนักงานผู้ดูแลนักเรียนในต่างประเทศ (สนร.)\nดูทั้งหมด >\nการพัฒนาข้าราชการ\nแนวทางการพัฒนา\nหลักสูตรการพัฒนา\nทุนสำหรับบุคลากรภาครัฐ\ne-Learning\ne-Learning\nคลังกฎหมาย\nหมวดหมู่ตามศักดิ์ของกฎหมาย\nพระราชบัญญัติ\nพระราชกฤษฎีกา\nกฎ ก.พ.\nกฎ ก.พ.ค.\nระเบียบ ก.พ.\nระเบียบ ก.ม.จ.\nระเบียบ ก.พ.ค.\nระเบียบสำนักนายกรัฐมนตรี\nข้อบังคับ ก.พ.\nประกาศ ก.พ.\nประกาศ คพร.\nหนังสือเวียน\nมติคณะรัฐมนตรี\nหมวดหมู่ตามเรื่อง\nตำแหน่ง/มาตรการบริหารกำลังคนภาครัฐ\nสรรหาและเลือกสรร\nรับรองคุณวุฒิ\nคุณสมบัติ/ลักษณะต้องห้ามรับราชการ\nแต่งตั้ง\nเงินเดือน ค่าตอบแทน และคุณภาพชีวิต\nวินัย\nมาตรฐานทางจริยธรรม\nดูทั้งหมด >\nค้นหาคลังกฎหมายทั้งหมด\nคลังความรู้\nพระบรมราโชวาท\nคลังความรู้และสื่อด้านทรัพยากรบุคคล\nคลังความรู้และสื่อมัลติมีเดียทั่วไป\nวารสารข้าราชการ\nบทความ/งานวิจัย\nคู่มือสำหรับประชาชน\nOCSC Knowledge\nค้นหางานราชการ\nร่วมงานกับเรา\nสอบภาค ก\nแนะนำการสอบ ภาค ก\nการสอบภาค ก รอบ Paper&Pencil (ทั่วไป)\nการสอบภาค ก รอบอิเล็กทรอนิกส์ (e-Exam)\nการสอบภาค ก สำหรับส่วนราชการ (พิเศษ)\nข่าวการสอบภาค ก\nหนังสือรับรองผลการสอบภาค ก\nการรับรองคุณวุฒิ\nทุนรัฐบาล/ทุนอื่น\nแนะนำทุนรัฐบาลและทุนอื่น\nทุนสำหรับนักเรียนมัธยมศึกษาตอนปลาย\nทุนสำหรับบุคคลทั่วไประดับปริญญา\nทุนสำหรับบุคลากรภาครัฐ\nการดูแลจัดการศึกษาของนักเรียนทุนรัฐบาล\nเอกสารสำคัญและแบบฟอร์ม\nค่าใช้จ่ายสำหรับนักเรียนทุนรัฐบาล\nสำนักงานผู้ดูแลนักเรียนในต่างประเทศ (สนร.)\nดูทั้งหมด >\nการพัฒนาข้าราชการ\nแนวทางการพัฒนา\nหลักสูตรการพัฒนา\nทุนสำหรับบุคลากรภาครัฐ\ne-Learning\ne-Learning\nคลังกฎหมาย\nหมวดหมู่ตามศักดิ์ของกฎหมาย\nพระราชบัญญัติ\nพระราชกฤษฎีกา\nกฎ ก.พ.\nกฎ ก.พ.ค.\nระเบียบ ก.พ.\nระเบียบ ก.ม.จ.\nระเบียบ ก.พ.ค.\nระเบียบสำนักนายกรัฐมนตรี\nข้อบังคับ ก.พ.\nประกาศ ก.พ.\nประกาศ คพร.\nหนังสือเวียน\nมติคณะรัฐมนตรี\nหมวดหมู่ตามเรื่อง\nตำแหน่ง/มาตรการบริหารกำลังคนภาครัฐ\nสรรหาและเลือกสรร\nรับรองคุณวุฒิ\nคุณสมบัติ/ลักษณะต้องห้ามรับราชการ\nแต่งตั้ง\nเงินเดือน ค่าตอบแทน และคุณภาพชีวิต\nวินัย\nมาตรฐานทางจริยธรรม\nดูทั้งหมด >\nค้นหาคลังกฎหมายทั้งหมด\nคลังความรู้\nพระบรมราโชวาท\nคลังความรู้และสื่อด้านทรัพยากรบุคคล\nคลังความรู้และสื่อมัลติมีเดียทั่วไป\nวารสารข้าราชการ\nบทความ/งานวิจัย\nคู่มือสำหรับประชาชน\nOCSC Knowledge\nค้นหางานราชการ\nร่วมงานกับเรา\nSearch\nหน้าแรก\nทุนรัฐบาล/ทุนอื่น\nทุนสำหรับบุคคลทั่วไประดับปริญญา\nเมนูที่เกี่ยวข้อง\nแนะนำทุนรัฐบาลและทุนอื่น\nทุนสำหรับนักเรียนมัธยมศึกษาตอนปลาย\nทุนสำหรับบุคคลทั่วไประดับปริญญา\nทุนสำหรับบุคลากรภาครัฐ\nทุนศึกษา\nทุนฝึกอบรม\nประเภทบริหาร\nประเภทอำนวยการ\nประเภทวิชาการ\nการดูแลจัดการศึกษาของนักเรียนทุนรัฐบาล\nเอกสารสำคัญและแบบฟอร์ม\nค่าใช้จ่ายสำหรับนักเรียนทุนรัฐบาล\nสำนักงานผู้ดูแลนักเรียนในต่างประเทศ (สนร.)\nสถิตินักเรียนทุนรัฐบาล\nกฎหมายที่เกี่ยวข้องกับทุนรัฐบาล/การจัดการการศึกษา\nทุนเล่าเรียนหลวง/ทุนรัฐบาล\nการคัดเลือกผู้รับทุนรัฐบาล\nการปฏิบัติราชการชดใช้ทุน/การเปลี่ยนหน่วยงานชดใช้ทุน\nอื่น ๆ\nข่าวทุนรัฐบาล/ทุนอื่น\nสื่อประชาสัมพันธ์ทุนรัฐบาล/ทุนอื่น\nคำถามที่พบบ่อย\nทุนรัฐบาล\nแนะนำทุนรัฐบาลและทุนอื่น\nทุนสำหรับนักเรียนมัธยมศึกษาตอนปลาย\nทุนสำหรับบุคคลทั่วไประดับปริญญา\nทุนสำหรับบุคลากรภาครัฐ\nทุนศึกษา\nทุนฝึกอบรม\nประเภทบริหาร\nประเภทอำนวยการ\nประเภทวิชาการ\nการดูแลจัดการศึกษาของนักเรียนทุนรัฐบาล\nเอกสารสำคัญและแบบฟอร์ม\nค่าใช้จ่ายสำหรับนักเรียนทุนรัฐบาล\nสำนักงานผู้ดูแลนักเรียนในต่างประเทศ (สนร.)\nสถิตินักเรียนทุนรัฐบาล\nกฎหมายที่เกี่ยวข้องกับทุนรัฐบาล/การจัดการการศึกษา\nทุนเล่าเรียนหลวง/ทุนรัฐบาล\nการคัดเลือกผู้รับทุนรัฐบาล\nการปฏิบัติราชการชดใช้ทุน/การเปลี่ยนหน่วยงานชดใช้ทุน\nอื่น ๆ\nข่าวทุนรัฐบาล/ทุนอื่น\nสื่อประชาสัมพันธ์ทุนรัฐบาล/ทุนอื่น\nคำถามที่พบบ่อย\nทุนสำหรับบุคคลทั่วไประดับปริญญา\nข้อมูลภาพรวมทุนสำหรับบุคคลทั่วไประดับปริญญา\nทุนรัฐบาลประจำปีงบประมาณ พ.ศ. 2570 ประกอบด้วย\nทุนสำหรับบุคคลทั่วไประดับปริญญา ที่จัดสรรโดยสำนักงาน ก.พ. ประกอบด้วย\nทุนรัฐบาลเพื่อดึงดูดผู้มีศักยภาพสูงที่กำลังศึกษาในสถาบันการศึกษาในประเทศ (UIS) : ทุนศึกษาระดับปริญญาตรีปีสุดท้าย และปริญญาโท จำนวน 14 ทุน\nทุนรัฐบาลสำหรับบุคคลทั่วไประดับปริญญา ตามความต้องการส่วนราชการ หรือหน่วยงานของรัฐ (บรรจุก่อนไปศึกษา) : ศึกษาต่อระดับปริญญาโท หรือระดับปริญญาเอก รวมจำนวน 50 ทุน\nทุนรัฐบาลสำหรับบุคคลทั่วไประดับปริญญา ตามความต้องการส่วนราชการ หรือหน่วยงานของรัฐ (บรรจุก่อนไปศึกษา) : ศึกษาต่อระดับปริญญาโท หรือระดับปริญญาเอก (ส่วนภูมิภาค) จำนวน 1 ทุน\nทุนรัฐบาลไปศึกษาในสาธารณรัฐประชาชนจีน (UCAS) : ศึกษาต่อระดับปริญญาเอกสายวิทยาศาสตร์ จำนวน 5 ทุน\nทุนสำหรับผู้ที่มีสถาบันการศึกษาที่มีความโดดเด่นในต่างประเทศตอบรับให้เข้าศึกษา : ศึกษาต่อระดับปริญญาโท จำนวน 10 ทุน (ขณะนี้เปิดรับสมัครรอบที่ 1 จำนวน 3 ทุน)\n2. ทุนรัฐบาลสำหรับบุคคลทั่วไประดับปริญญา ทางด้านวิทยาศาสตร์และเทคโนโลยี ตามความ ต้องการของกระทรวงการอุดมศึกษา วิทยาศาสตร์ วิจัยและนวัตกรรม : ศึกษาต่อระดับปริญญาโท-เอก หรือระดับปริญญาเอก รวมจำนวน 81 ทุน\nทำความรู้จักส่วนราชการต่าง ๆ —\nClick Link\nประกาศที่เกี่ยวข้อง\nจัดเรียงตาม\nเผยแพร่ล่าสุด\nตัวอักษร (ก-ฮ, A-Z)\nจำนวนผู้เข้าชม\nกลุ่มเป้าหมาย\nนักศึกษาปริญญาตรีที่กำลังจะศึกษาในชั้นปีสุดท้าย\nนักศึกษาปริญญาตรีชั้นปีสุดท้าย\nบุคคลทั่วไป วุฒิระดับปริญญาตรี\nบุคคลทั่วไป วุฒิระดับปริญญาโท\nระดับทุนที่ให้ไปศึกษา\nป.ตรี\nป.โท\nป.เอก\nสถานะการเปิดรับ\nเปิดรับสมัคร\nปิดรับสมัครแล้ว\nล้างค่า\nใช้ตัวกรอง\nท่านคิดว่าข้อมูลหน้าเว็บไซต์นี้เป็นประโยชน์หรือไม่\nใช่\nไม่\nขอบคุณสำหรับความคิดเห็นของท่าน\nร่วมเป็นส่วนหนึ่งในการพัฒนาเว็บไซต์ของเรา ด้วยการเสนอความคิดเห็นเพิ่มเติม\nเสนอความคิดเห็นเพิ่มเติม\nเว็บไซต์ที่เกี่ยวข้อง\nกองทุนบำเหน็จบำนาญข้าราชการ\nศูนย์รวมข้อมูลเพื่อติดต่อราชการ\nฐานข้อมูลหน่วยงานภาครัฐ\nสหกรณ์ออมทรัพย์ สำนักงาน ก.พ.\nช่องทางแจ้งเรื่องร้องเรียน สำนักงาน ป.ป.ช.\nช่องทางแจ้งเรื่องร้องเรียน สำนักงาน ป.ป.ท.\nสำนักงานคณะกรรมการข้าราชการพลเรือน (สำนักงาน ก.พ.)\n47/111 ถ. ติวานนท์ ต.ตลาดขวัญ อ.เมืองฯ จ.นนทบุรี 11000\nโทรศัพท์: 0 2547 1000 โทรสาร: 0 2547 1398\nอีเมล:\n[email protected]\n(สารบรรณ)\nติดต่อสำนักงาน ก.พ.\nคำถามที่พบบ่อย\nแผนผังเว็บไซต์\nข้อตกลงและเงื่อนไขการใช้งานเว็บไซต์\nการคุ้มครองข้อมูลส่วนบุคคล\nการรักษาความมั่นคงปลอดภัยของเว็บไซต์\nนโยบายการใช้คุกกี้\nระบบภายในสำนักงาน ก.พ. (login)\nแบบสำรวจความพึงพอใจต่อการให้บริการ\nเนื้อหาทั้งหมดบนเว็บไซต์นี้จัดทำขึ้นเพื่อวัตถุประสงค์ในการให้ข้อมูลและเพื่อการศึกษาเท่านั้น สำนักงาน ก.พ. มิได้ให้การรับรองและขอปฏิเสธต่อความรับผิดใด ๆ ในเว็บไซต์นี้\nเว็บไซต์นี้ออกแบบและพัฒนาภายใต้มาตรฐานเว็บไซต์ภาครัฐ 3.0 (Government Website Standard) และได้รับการรองรับมาตรฐาน WCAG 2.1\n© สงวนลิขสิทธิ์ 2567 สำนักงานคณะกรรมการข้าราชการพลเรือน\nX\nSearch\nเมนู\nหน้าแรก\nสอบภาค ก\nทุนรัฐบาล/ทุนอื่น\nการพัฒนาข้าราชการ\ne-Learning\nคลังกฎหมาย\nคลังความรู้\nค้นหางานราชการ\nร่วมงานกับเรา\nเมนู\nเกี่ยวกับเรา\nยุทธศาสตร์ นโยบายและแผนงาน\nบริการของเรา\nติดต่อเรา\nTH\nEN\nSkip to content",
+      "social_handle": null,
+      "success": true
+    },
+    "https://www.studyinjapan.go.jp/en/planning/scholarship/": {
+      "domain": "studyinjapan.go.jp",
+      "error": null,
+      "final_url": "https://www.studyinjapan.go.jp/en/planning/scholarships/",
+      "login_wall": false,
+      "ocr_engine": null,
+      "page_title": "Scholarships｜Study in Japan Official Website",
+      "raw_text": "Scholarships｜Study in Japan Official Website\nGovernment-approved information site\nEnglish\n日本語\nEnglish\n简体中文\n繁體中文\n한국어\nภาษาไทย\nTiếng Việt\nBahasa Indonesia\nМонгол\nFrançais\nEspañol\nالعربية\nReasons to Choose Japan\nReasons to Choose Japan\nJapan's Attractions\nWhy Study in Japan?\nLife in Japan by Specific Areas\nStudent Stories\nPlanning to Study in Japan\nPlanning to Study in Japan\nJapanese Educational System\nTypes of Schools\nFlowchart\nExaminations\nAcademic Fees\nScholarships\nImmigration and Students Visas\nUseful materials\nLife in Japan\nLife in Japan\nLiving Costs and Expenses\nAccommodation\nInsurance\nStatus of Residence\nFinding Municipal Support\nJobs & Careers in Japan\nJobs & Careers in Japan\nPart-Time Work\nInternships\nEmployment in Japan\nChanging Status of Residence\nNetwork\nNetwork\nAbout Alumni Associations\nList of Alumni Associations\nFeatured Alumni Associations\nASEAN Council of Japan Alumni (ASCOJA)\nEvents\nFAQ\nContact Us\nPlanning to Study in Japan\nScholarships\nHOME\nPlanning to Study in Japan\nScholarships\nOverview of Scholarships in Japan\nJapanese Government (MEXT) Scholarship\nJapan Student Services Organization (JASSO) Scholarships\nOther Scholarships\nReasons to Choose Japan\nJapan's Attractions\nWhy Study in Japan?\nLife in Japan by Specific Areas\nStudent Stories\nPlanning to Study in Japan\nJapanese Educational System\nTypes of Schools\nFlowchart\nExaminations\nAcademic Fees\nScholarships\nImmigration and Students Visas\nUseful materials\nLife in Japan\nLiving Costs and Expenses\nAccommodation\nInsurance\nStatus of Residence\nFinding Municipal Support\nJobs & Careers in Japan\nPart-Time Work\nInternships\nEmployment in Japan\nChanging Status of Residence\nNetwork\nAbout Alumni Associations\nList of Alumni Associations\nFeatured Alumni Associations\nASEAN Council of Japan Alumni (ASCOJA)\nAbout site\nAbout JASSO\nSupport Programs for International Students by JASSO\nPrivacy policy\nWebsite Policy\nNews\nEvents\nFAQ\nStatistics\nContact Us\nLinks\nCopyright © JASSO. All rights reserved.\nWe use cookies to provide you with better services on our website. Please clink on \"Agree\" to agree and proceed. For more information and cookie settings, please click on “See Details”.\nAgree\nSee Details",
+      "social_handle": null,
+      "success": true
+    },
+    "https://www.studyinjapan.go.jp/en/planning/scholarships/": {
+      "domain": "studyinjapan.go.jp",
+      "error": null,
+      "final_url": "https://www.studyinjapan.go.jp/en/planning/scholarships/",
+      "login_wall": false,
+      "ocr_engine": null,
+      "page_title": "Scholarships｜Study in Japan Official Website",
+      "raw_text": "Scholarships｜Study in Japan Official Website\nGovernment-approved information site\nEnglish\n日本語\nEnglish\n简体中文\n繁體中文\n한국어\nภาษาไทย\nTiếng Việt\nBahasa Indonesia\nМонгол\nFrançais\nEspañol\nالعربية\nReasons to Choose Japan\nReasons to Choose Japan\nJapan's Attractions\nWhy Study in Japan?\nLife in Japan by Specific Areas\nStudent Stories\nPlanning to Study in Japan\nPlanning to Study in Japan\nJapanese Educational System\nTypes of Schools\nFlowchart\nExaminations\nAcademic Fees\nScholarships\nImmigration and Students Visas\nUseful materials\nLife in Japan\nLife in Japan\nLiving Costs and Expenses\nAccommodation\nInsurance\nStatus of Residence\nFinding Municipal Support\nJobs & Careers in Japan\nJobs & Careers in Japan\nPart-Time Work\nInternships\nEmployment in Japan\nChanging Status of Residence\nNetwork\nNetwork\nAbout Alumni Associations\nList of Alumni Associations\nFeatured Alumni Associations\nASEAN Council of Japan Alumni (ASCOJA)\nEvents\nFAQ\nContact Us\nPlanning to Study in Japan\nScholarships\nHOME\nPlanning to Study in Japan\nScholarships\nOverview of Scholarships in Japan\nJapanese Government (MEXT) Scholarship\nJapan Student Services Organization (JASSO) Scholarships\nOther Scholarships\nReasons to Choose Japan\nJapan's Attractions\nWhy Study in Japan?\nLife in Japan by Specific Areas\nStudent Stories\nPlanning to Study in Japan\nJapanese Educational System\nTypes of Schools\nFlowchart\nExaminations\nAcademic Fees\nScholarships\nImmigration and Students Visas\nUseful materials\nLife in Japan\nLiving Costs and Expenses\nAccommodation\nInsurance\nStatus of Residence\nFinding Municipal Support\nJobs & Careers in Japan\nPart-Time Work\nInternships\nEmployment in Japan\nChanging Status of Residence\nNetwork\nAbout Alumni Associations\nList of Alumni Associations\nFeatured Alumni Associations\nASEAN Council of Japan Alumni (ASCOJA)\nAbout site\nAbout JASSO\nSupport Programs for International Students by JASSO\nPrivacy policy\nWebsite Policy\nNews\nEvents\nFAQ\nStatistics\nContact Us\nLinks\nCopyright © JASSO. All rights reserved.\nWe use cookies to provide you with better services on our website. Please clink on \"Agree\" to agree and proceed. For more information and cookie settings, please click on “See Details”.\nAgree\nSee Details",
+      "social_handle": null,
+      "success": true
+    },
+    "https://www.studyinjapan.go.jp/en/planning/scholarships/mext-scholarships/": {
+      "domain": "studyinjapan.go.jp",
+      "error": null,
+      "final_url": "https://www.studyinjapan.go.jp/en/planning/scholarships/mext-scholarships/",
+      "login_wall": false,
+      "ocr_engine": null,
+      "page_title": "Japanese Government (MEXT) Scholarship｜Study in Japan Official Website",
+      "raw_text": "Japanese Government (MEXT) Scholarship｜Study in Japan Official Website\nGovernment-approved information site\nEnglish\n日本語\nEnglish\n简体中文\n繁體中文\n한국어\nภาษาไทย\nTiếng Việt\nBahasa Indonesia\nМонгол\nFrançais\nEspañol\nالعربية\nReasons to Choose Japan\nReasons to Choose Japan\nJapan's Attractions\nWhy Study in Japan?\nLife in Japan by Specific Areas\nStudent Stories\nPlanning to Study in Japan\nPlanning to Study in Japan\nJapanese Educational System\nTypes of Schools\nFlowchart\nExaminations\nAcademic Fees\nScholarships\nImmigration and Students Visas\nUseful materials\nLife in Japan\nLife in Japan\nLiving Costs and Expenses\nAccommodation\nInsurance\nStatus of Residence\nFinding Municipal Support\nJobs & Careers in Japan\nJobs & Careers in Japan\nPart-Time Work\nInternships\nEmployment in Japan\nChanging Status of Residence\nNetwork\nNetwork\nAbout Alumni Associations\nList of Alumni Associations\nFeatured Alumni Associations\nASEAN Council of Japan Alumni (ASCOJA)\nEvents\nFAQ\nContact Us\nPlanning to Study in Japan\nScholarships\nHOME\nPlanning to Study in Japan\nScholarships\nJapanese Government (MEXT) Scholarship\nTable of contents\nTypes\nTypes and Their Status\nEligibility\nExaminations Required for Embassy Recommendation\nApplication Process\n1. Embassy recommendation\n2. University recommendation\nJapanese Government (MEXT) Scholarship Applicant Qualifying Examinations - Subject Test Questions\nJapanese Government (MEXT) Scholarship\nTypes\nAs seen in the chart below, there are seven types of the Japanese Government (Monbukagakusho) Scholarship program. They are Research students, Teacher training students, Undergraduate students, Japanese studies students, college of technology students, Specialized training college students, and Young Leaders Program (YLP) students.\nThose who wish to study abroad are required to apply in one of two ways: embassy recommendation or university recommendation. Please see the application selection process for details.\nWith regard to application qualifications and procedures, in addition to the actual contents, there are also cases when detailed requirements are established. Because of this, be sure to confirm the latest edition of the application guidelines. If the application qualifications differ from the application guidelines, the contents of the guidelines should be followed.\nTypes and Their Status\nResearch students\nTeacher training students\nUndergraduate students\nJapanese studies students\nCollege of technology students\nSpecialized training college students\nYoung leaders program (YLP) students (*2)\nEmbassy recommendation\nYes\nYes\nYes\nYes\nYes\nYes\nNo\nUniversity recommendation (*1)\nYes\nNo\nYes\nYes\nYes (Recommendation by College of technology)\nNo\nNo\nLevel of studies\nGraduate school level\nUndergraduate level\nGraduate school level\nDuration\n[Embassy Recommendation]\nIrregular course: within 2 years\nRegular course: standard school year (when necessary, 6 months preliminary education will be added)\n[University Recommendation]\nDuration depends on each school's quota (Up to a standard school year)\nWithin 1 year and 6 months including Japanese language education\n[Embassy Recommendation]\n5 years including Japanese language training (7 years for medicine, dentistry, pharmacy and veterinary science)\n[University Recommendation]\nUp to a standard school year (Normally, there is no preliminary education)\nOne academic year\n4 years including Japanese language training (4 years and 6 months for merchant marine studies)\n3 years including Japanese language training\n1 year\nPreliminary training of Japanese etc.(*3)\n6 months\n(Only those who need this training)\n1 year(ABK College, Osaka University)\nNone\n1 year\n(JASSO Tokyo Japanese Language Education Center)\n1 year\n(Bunka Institute of Language, JASSO Osaka Japanese Language Education Center)\nNone\nField of study\nMajor in field of specialty at a graduate school etc.\nTeacher training at a University\nUndergraduate education\nSpecial training in Japanese language or Japanese culture\nTransfer to the third year of College of technology\nSpecialized courses\nMaster course at a graduate school\nScholarship\n¥143,000～145,000 per month\n¥117,000 per month\n￥242,000 per month\nTuition\nExempted\nTravel allowance\nRound-trip travel expenses (airfare) provided\n∗1 Not all universities maintain their own recommendation quotas.\n∗2 Recommendations from official overseas recommending organizations\n∗3 The institutions offering \"Preliminary training of Japanese etc.\" may change.\nEligibility\nResearch students\nYou must be under 35 years of age and be eligible for admission to a master's program or a doctoral program (first or second stage) at a Japanese graduate school.\nTeacher training students\nYou must be under 35 years of age and a graduate of a college or teacher training college. You must have at least five years of active experience as a teacher in a primary, secondary, or teacher training college in your home country. (Please note that college and university teachers currently in active service are not considered for this scholarship).\nUndergraduate students\nYou must be under 25 years of age and have completed 12 years of school education or have completed courses in a school comparable to a Japanese high school (includes prospective graduates).\nJapanese studies students\nYou must be between 18 and 29 years old. You must be enrolled as an undergraduate student in a faculty or school related to Japanese language or Japanese culture in a university outside Japan at the time of coming to Japan and must remain enrolled in the home institution when you return to your home country.\nCollege of technology students\nYou must be under 25 years of age and have completed education for 11 or more years (includes prospective graduates).\nSpecialized training college students\nYou must be under 25 years of age and have completed 12 years of schooling or have completed school education comparable to a Japanese high school (includes prospective graduates).\nYoung Leaders Program (YLP) students\nYou must be under 40 years of age (in principle), and university or college graduates who have practical work experience, young public administrators, etc. who are expected to play active role in Asia and other countries.\nExaminations Required for Embassy Recommendation\nResearch students\nJapanese and English\nTeacher training students\nJapanese and English\nUndergraduate students\nJapanese, English, mathematics, science\n(*Only science faculty examinees are required to choose two out of the following three subjects: chemistry, physics, or biology)\nJapanese studies students\nJapanese\nCollege of technology students\nJapanese, English, mathematics, and physics or chemistry\nSpecialized training college students\nJapanese, English, and mathematics\nApplication Process\nThere are two ways to apply for a Japanese Government Scholarship: by applying to the Ministry of Education, Culture, Sports, Science and Technology (MEXT) with a recommendation from a Japanese embassy or other Japanese diplomatic mission in your country, or by applying to the MEXT with a recommendation from a Japanese university.\n1. Embassy recommendation\nIn this type of scholarship, scholarship recipients are recruited and initially screened by a Japanese embassy (or consulate general, depending on the country).\nSome application requirements are more detailed than those listed here, so please check with the Japanese embassy or other Japanese diplomatic mission in your country.\nThe type and field of application may vary from country to country. Please check with the Japanese embassy or other Japanese diplomatic mission in your country to see if there are any openings in the type and field you wish to apply for.\nIn addition, all required documents and interviews will be conducted by the Japanese embassy or other diplomatic mission abroad in your country.\n2. University recommendation\nUniversity recommendation is a scheme in which Japanese universities etc. recruit scholarship candidates based on their student-exchange agreements with schools overseas.\nAfter a screening of candidates, universities recommend them to Japanese Ministry of Education, Culture, Sports, Science and Technology (MEXT) as potential recipients. Programs offered within this scheme are Research students, Undergraduate students, Japanese and Japanese culture students, as well as College of Technology.\nMEXT scholarship recipients recommended by university usually arrive in Japan in September or October, but some arrive in late March or early April.\nFor university recommendations, not all universities in Japan are able to recommend international students.\nOnly a select number of universities approved by the MEXT can make recommendations to the MEXT, and only those universities that are judged to be outstanding and deserving of the scholarship can make recommendations to the MEXT.\nTherefore, if you are interested in applying for a scholarship with a recommendation from a university, you need to check first whether the school you are interested in has a recommendation quota.\nApplication requirements and academic standards vary depending on the accepting university.\nIn addition, the scholarship period and eligibility may vary depending on the type of recommendation framework a university has, so please check with the university you wish to enroll in for details.\nJapanese Government (MEXT) Scholarship Applicant Qualifying Examinations - Subject Test Questions\nWe have posted past test questions as samples.\nProceed to search for scholarship and tuition reduction and exemption programs\nReasons to Choose Japan\nJapan's Attractions\nWhy Study in Japan?\nLife in Japan by Specific Areas\nStudent Stories\nPlanning to Study in Japan\nJapanese Educational System\nTypes of Schools\nFlowchart\nExaminations\nAcademic Fees\nScholarships\nImmigration and Students Visas\nUseful materials\nLife in Japan\nLiving Costs and Expenses\nAccommodation\nInsurance\nStatus of Residence\nFinding Municipal Support\nJobs & Careers in Japan\nPart-Time Work\nInternships\nEmployment in Japan\nChanging Status of Residence\nNetwork\nAbout Alumni Associations\nList of Alumni Associations\nFeatured Alumni Associations\nASEAN Council of Japan Alumni (ASCOJA)\nAbout site\nAbout JASSO\nSupport Programs for International Students by JASSO\nPrivacy policy\nWebsite Policy\nNews\nEvents\nFAQ\nStatistics\nContact Us\nLinks\nCopyright © JASSO. All rights reserved.\nWe use cookies to provide you with better services on our website. Please clink on \"Agree\" to agree and proceed. For more information and cookie settings, please click on “See Details”.\nAgree\nSee Details",
+      "social_handle": null,
+      "success": true
+    },
+    "https://www.th.emb-japan.go.jp/itpr_th/jis_study.html": {
+      "domain": "th.emb-japan.go.jp",
+      "error": "HTTP 403 when fetching th.emb-japan.go.jp.",
+      "final_url": "https://www.th.emb-japan.go.jp/itpr_th/jis_study.html",
+      "login_wall": false,
+      "ocr_engine": null,
+      "page_title": null,
+      "raw_text": "",
+      "social_handle": null,
+      "success": false
+    }
+  },
+  "rdap": {
+    "chevening-apply.com": {
+      "registered": null,
+      "status": 404
+    },
+    "dek-d.com": {
+      "registered": "1999-11-25T12:21:11Z",
+      "status": 200
+    },
+    "global-edu-fasttrack-2026.xyz": {
+      "registered": null,
+      "status": 404
+    },
+    "scholarship.in.th": {
+      "registered": "2026-05-21T08:36:45.000Z",
+      "status": 200
+    },
+    "studyinjapan.go.jp": {
+      "registered": null,
+      "status": 404
+    }
+  },
+  "search": {
+    "\"Chevening Scholarships 2026/2027 — UK Government Global\" UK Foreign, Commonwealth and Development Office (FCDO) official scholarship": [
+      {
+        "body": "Sep 1, 2023 · This page provides information about the UK’s 3 main international scholarship programmes funded by the Foreign, Commonwealth & Development Office (FCDO).",
+        "href": "https://www.gov.uk/guidance/foreign-commonwealth-development-office-international-scholarship-programmes",
+        "title": "Foreign, Commonwealth & Development Office international ..."
+      },
+      {
+        "body": "Since 1983, Chevening has brought over 60,000 exceptional professionals from around the world to study in the UK through scholarships and fellowships funded by the UK Government. This unique opportunity has helped to elevate careers, transform communities, shift and deepen perspectives, and build intercontinental bridges.",
+        "href": "https://www.chevening.org/",
+        "title": "Chevening"
+      },
+      {
+        "body": "Feb 26, 2026 · The Chevening Scholarship 2026 2027 is a fully funded UK government scholarship for outstanding international professionals and future leaders. Offered by the UK Foreign, Commonwealth and Development Office, it funds a one-year taught master's degree at a UK university. This guide covers everything you need to know: official eligibility requirements, what the scholarship covers, key dates ...",
+        "href": "https://pathlins.com/scholarships/chevening-scholarship-2026-2027-full-requirements-benefits-and-step-by-step-application-guide",
+        "title": "Chevening Scholarship 2026 2027: Requirements &Benefits ..."
+      },
+      {
+        "body": "Nov 11, 2026 · Chevening Scholarship 2026/2027 application guide Introduction The Chevening Scholarship 2026/2027 cycle continues to attract thousands of ambitious professionals who want to pursue a master’s degree in the United Kingdom while building a global leadership network. Chevening is the United Kingdom government’s international awards scheme, supported by the Foreign, Commonwealth and ...",
+        "href": "https://nextdeadlines.com/chevening-scholarship-2026-2027-guide/",
+        "title": "Chevening Scholarship 2026/2027 Guide | Apply for UK Study"
+      },
+      {
+        "body": "What are Chevening Scholarships? Funded by the Foreign, Commonwealth and Development Office and partner organisations, Chevening Scholarships are awarded to individuals with demonstrable leadership potential and strong academic backgrounds. The scholarships offer full financial support to study for any eligible master’s degree at any UK ...",
+        "href": "https://study-uk.britishcouncil.org/scholarships-funding/chevening-scholarships",
+        "title": "Chevening Scholarships | Study UK"
+      },
+      {
+        "body": "Nov 1, 2026 · The UK Chevening Scholarship 2026-2027 is the British Government’s flagship global awards program, funded by the Foreign, Commonwealth & Development Office (FCDO) and partner organizations. Aimed at emerging global leaders, this prestigious award offers international students the opportunity to pursue a one-year fully funded Master’s degree at any accredited university across the United ...",
+        "href": "https://scholarshipspath.com/scholarship-list/chevening-scholarship-2027-2/",
+        "title": "Chevening Scholarship 2026-2027 UK (Fully Funded ..."
+      }
+    ],
+    "\"Chevening Scholarships 2026/2027 — UK Government fully\" Chevening (UK FCDO) official scholarship": [
+      {
+        "body": "Chevening Scholarships enable outstanding emerging leaders from all over the world to pursue one-year master’s degrees in the UK. If you have the passion and influence to solve pressing local, national, or global challenges, we strongly encourage you to apply. Chevening Scholarships are fully-funded, leaving you free to focus on achieving your professional goals and maximising the experience ...",
+        "href": "https://www.chevening.org/scholarships/",
+        "title": "Chevening Scholarships"
+      },
+      {
+        "body": "Chevening Scholarship Programme has a separate website See full list on gov.uk Guidance and regulation Foreign, Commonwealth & Development Office international scholarship programmes GuidanceSee all guidance and regulation News and communications Celebrating Chevening at 40 in Nigeria Press releaseBritish High Commission Sends Eight Future Leaders of Sierra Leone to Study in the UK Press releaseSee all news and communications Policy papers and consultations Independent public body review of FCDO funded scholarship schemes: UK government response Policy paperSee all policy papers and consultations See full list on gov.uk Chevening Scholarships offers fully funded master's degrees in the UK. Learn more about one of the UK's most prestigious scholarships. Jun 20, 2026 · Chevening Scholarships by UK Government (FCDO) (2026): who is eligible, what it covers (Full tuition fees for a one-year UK Master's, Monthly living stipend, Return economy airfare to the UK), application deadlines and how to apply — checked against the official source and date-verified. Nov 11, 2026 · Planning your Chevening Scholarship 2026/2027 application? Get eligibility, documents, interview tips, and the official application steps here. Nov 1, 2026 · The UK Chevening Scholarship 2026-2027 is the British Government’s flagship global awards program, funded by the Foreign, Commonwealth & Development Office (FCDO) and partner organizations. Aimed at emerging global leaders, this prestigious award offers international students the opportunity to pursue a one-year fully funded Master’s degree at any accredited university across the United ... Feb 26, 2026 · The Chevening Scholarship 2026 2027 is a fully funded UK government scholarship for outstanding international professionals and future leaders. Offered by the UK Foreign, Commonwealth and Development Office, it funds a one-year taught master's degree at a UK university. This guide covers everything you need to know: official eligibility requirements, what the scholarship covers, key dates ...",
+        "href": "https://www.gov.uk/government/organisations/chevening-foundation",
+        "title": "Chevening Scholarship Programme - GOV.UKChevening Scholarships | Study UKChevening Scholarships 2026 — Fully Funded, Deadline Nov 2026 ...Chevening Scholarship 2026/2027 Guide | Apply for UK StudyChevening Scholarship 2026-2027 UK (Fully Funded ...Chevening Scholarship 2026 2027: Requirements &Benefits ..."
+      },
+      {
+        "body": "Chevening Scholarships offers fully funded master's degrees in the UK. Learn more about one of the UK's most prestigious scholarships.",
+        "href": "https://study-uk.britishcouncil.org/scholarships-funding/chevening-scholarships",
+        "title": "Chevening Scholarships | Study UK"
+      },
+      {
+        "body": "Jun 20, 2026 · Chevening Scholarships by UK Government (FCDO) (2026): who is eligible, what it covers (Full tuition fees for a one-year UK Master's, Monthly living stipend, Return economy airfare to the UK), application deadlines and how to apply — checked against the official source and date-verified.",
+        "href": "https://officialrequirements.com/scholarships/chevening-scholarship",
+        "title": "Chevening Scholarships 2026 — Fully Funded, Deadline Nov 2026 ..."
+      },
+      {
+        "body": "Nov 11, 2026 · Planning your Chevening Scholarship 2026/2027 application? Get eligibility, documents, interview tips, and the official application steps here.",
+        "href": "https://nextdeadlines.com/chevening-scholarship-2026-2027-guide/",
+        "title": "Chevening Scholarship 2026/2027 Guide | Apply for UK Study"
+      },
+      {
+        "body": "Nov 1, 2026 · The UK Chevening Scholarship 2026-2027 is the British Government’s flagship global awards program, funded by the Foreign, Commonwealth & Development Office (FCDO) and partner organizations. Aimed at emerging global leaders, this prestigious award offers international students the opportunity to pursue a one-year fully funded Master’s degree at any accredited university across the United ...",
+        "href": "https://scholarshipspath.com/scholarship-list/chevening-scholarship-2027-2/",
+        "title": "Chevening Scholarship 2026-2027 UK (Fully Funded ..."
+      }
+    ],
+    "\"Global Future Leaders Fast-Track Scholarship 2026 (UK\" Global Edu FastTrack official scholarship": [],
+    "\"Scholarships｜Study in Japan Official Website\" MEXT official scholarship": [],
+    "\"ทุน Global Future Leaders Fast-Track Scholarship 2026\" Global Edu FastTrack official scholarship": [
+      {
+        "body": "After submitting your programme application, you will be invited to submit a written assessment for scholarship consideration. The Global Future Leaders scholarship supports outstanding candidates from underrepresented global regions: Africa, Latin America and the Middle East.",
+        "href": "https://www.imperial.ac.uk/study/fees-and-funding/scholarships-search/global-future-leaders-scholarship-20272028.php",
+        "title": "Global Future Leaders Scholarship | Study | Imperial College ..."
+      },
+      {
+        "body": "Apply for the Global Future Leaders Scholarship USA for Master degrees! Deadline: May 30, 2026. Secure your future with this amazing opportunity.",
+        "href": "https://www.topuniversities.com/scholarships/global-future-leaders-scholarship-usa",
+        "title": "Global Future Leaders Scholarship USA: Eligibility, Dates ..."
+      },
+      {
+        "body": "It recognises candidates who bring valuable global perspectives, strong leadership potential and the ambition to contribute to their sector, region, Imperial community, and wider society.",
+        "href": "https://scholarpal.io/scholarships/global-future-leaders-scholarship",
+        "title": "Global Future Leaders Scholarship | ScholarPal"
+      },
+      {
+        "body": "Jan 31, 2026 · Find eligibility details, deadlines, award amounts, how to apply, and more!",
+        "href": "https://ymgrad.com/scholarship/future-global-leaders-fellowship",
+        "title": "Future Global Leaders Fellowship - Scholarship Deadline ..."
+      },
+      {
+        "body": "The KNB Scholarship aims to strengthen people-to-people relations between Indonesia and partner countries while developing future global leaders through higher education.",
+        "href": "https://pmb.uii.ac.id/international/scholarships/",
+        "title": "Scholarships - Penerimaan Mahasiswa Baru UII"
+      },
+      {
+        "body": "All qualifying applications to Curtin are automatically assessed for the Curtin Global Future Leaders Scholarship. Global Admissions will assess each application accordingly and issue a supplementary letter, along with a Letter of Offer, to confirm whether the applicant has been successful.",
+        "href": "https://scholarships.curtin.edu.au/Scholarship/?id=7557",
+        "title": "Scholarship details | Curtin University, Perth, Australia"
+      }
+    ],
+    "\"ประกาศรับสมัครทุนรัฐบาลไทย (ทุน ก.พ. / OCSC) ประจำปีงบประมาณ 2569\" สำนักงานคณะกรรมการข้าราชการพลเรือน (สำนักงาน ก.พ. / OCSC) official scholarship": [
+      {
+        "body": "2 days ago · สำนักงาน ก.พ. ขอชี้แจงเจตนารมณ์มติคณะรัฐมนตรี 11 สิงหาคม 2569 เรื่อง การทยอยยุบตำแหน่งข้าราชการใน 11 สายงาน เป็นการปรับ “รูปแบบ ...",
+        "href": "https://www.ocsc.go.th/homepage/",
+        "title": "หน้าแรก | สำนักงาน ก.พ. (OCSC)"
+      },
+      {
+        "body": "การคัดเลือกผู้รับทุนรัฐบาล ดูคลังกฎหมายการคัดเลือกผู้รับทุนรัฐบาลในหมวดหมู่ทุนรัฐบาลทั้งหมด https://www.ocsc.go.th/laws/laws-topic/scholarship/selectionscholars ...",
+        "href": "https://www.ocsc.go.th/laws/laws-topic/scholarship/",
+        "title": "ทุนรัฐบาล | สำนักงาน ก.พ. (OCSC)"
+      },
+      {
+        "body": "1 day ago · สำนักงาน ก.พ. | The Office of the Civil Service Commission (OCSC) เข้าสู่เว็บไซต์ ร่วมลงนามถวายสัตย์ปฏิญาณฯ ประกาศสำนักงาน ก.พ. เรื่อง รับสมัครคัดเลือกบุคคลเพื่อจัดจ้างเป็นลูกจ้างชั่วคราวในตำแหน่งเจ้าพนักงานการเงินและบัญชีของสำนักงาน ก.พ. วันที่ ... ประกาศสำนักงาน ก.พ. เรื่อง รับสมัครสอบแข่งขันเพื่อรับทุนรัฐบาลตามความต้องการของส่วนราชการ หรือหน่วยงานของรัฐ ประจำปีงบประมาณ พ.ศ. 2570 (ทุน ... คณะกรรมการข้าราชการพลเรือน หรือ ก.พ. คือ คณะกรรมการที่ ...",
+        "href": "https://www.facebook.com/ocsc.go.th/",
+        "title": "สำนักงาน ก.พ. | Nonthaburi - Facebookถวายพระพร | สำนักงาน ก.พ. (OCSC)ระเบียบ ก.พ. | สำนักงาน ก.พ. (OCSC)รับสมัครสอบแข่งขันเพื่อรับทุนรัฐบาลฯ (ทุนบุคคลทั่วไประดับ ...ก.พ. | สำนักงาน ก.พ. (OCSC)"
+      },
+      {
+        "body": "ประกาศสำนักงาน ก.พ. เรื่อง รับสมัครคัดเลือกบุคคลเพื่อจัดจ้างเป็นลูกจ้างชั่วคราวในตำแหน่งเจ้าพนักงานการเงินและบัญชีของสำนักงาน ก.พ. วันที่ ...",
+        "href": "https://www.ocsc.go.th/laws/laws-order/csc-regulations/",
+        "title": "ระเบียบ ก.พ. | สำนักงาน ก.พ. (OCSC)"
+      },
+      {
+        "body": "ประกาศสำนักงาน ก.พ. เรื่อง รับสมัครสอบแข่งขันเพื่อรับทุนรัฐบาลตามความต้องการของส่วนราชการ หรือหน่วยงานของรัฐ ประจำปีงบประมาณ พ.ศ. 2570 (ทุน ...",
+        "href": "https://scholar.ocsc.go.th/SCHOLARRegisterWeb/",
+        "title": "รับสมัครสอบแข่งขันเพื่อรับทุนรัฐบาลฯ (ทุนบุคคลทั่วไประดับ ..."
+      },
+      {
+        "body": "คณะกรรมการข้าราชการพลเรือน หรือ ก.พ. คือ คณะกรรมการที่ ...",
+        "href": "https://www.ocsc.go.th/about-us/csc/",
+        "title": "ก.พ. | สำนักงาน ก.พ. (OCSC)"
+      }
+    ],
+    "\"เปิดรับสมัครทุน Chevening Scholarships 2026/2027 ทุนรัฐบาลสหราชอาณาจักร ปริญญาโทเต็มจำนวน\" Chevening (UK FCDO) official scholarship": [],
+    "\"เปิดรับสมัครทุน Chevening Scholarships 2026/2027 โดยรัฐบาลสหราชอาณาจักร\" Foreign, Commonwealth and Development Office (FCDO) สหราชอาณาจักร official scholarship": [
+      {
+        "body": "Chevening Scholarships enable outstanding emerging leaders from all over the world to pursue one-year master’s degrees in the UK. If you have the passion and influence to solve pressing local, national, or global challenges, we strongly encourage you to apply. Chevening Scholarships are fully-funded, leaving you free to focus on achieving your professional goals and maximising the experience ...",
+        "href": "https://www.chevening.org/scholarships/",
+        "title": "Chevening Scholarships"
+      },
+      {
+        "body": "All Chevening applicants must submit their education documents, references, and one unconditional UK university offer. The deadlines for these required documents are in the Chevening application timeline. If you are conditionally selected for a Chevening Scholarship, it is essential that you submit these documents in order to remain in the process. See full list on chevening.org You will receive email updates about your application status at each step of the selection process. You can also check your status on the online application system. Log in using your registration details. Take a look at the Chevening application timeline and our FAQsfor a better understanding of the upcoming stages of the selection process. See full list on chevening.org Due to the large number of applications received each year, we are unable to provide individual application status updates or feedback to unsuccessful applicants. Please do not contact your British embassy or high commission with application enquiries. See full list on chevening.org Since 1983, Chevening has brought over 60,000 exceptional professionals from around the world to study in the UK through scholarships and fellowships funded by the UK Government. This unique opportunity has helped to elevate careers, transform communities, shift and deepen perspectives, and build intercontinental bridges. This timeline is for applicants applying for a Chevening Scholarship only. Application timelines for Chevening Fellowships vary. Apply for a Chevening Scholarship or Fellowship Award Find awards in your country or territory Use the below to find the awards available in your country/territory. Begin by selecting your country of citizenship. You can then refine your search depending on if you are applying for a scholarship or a fellowship. Chevening Scholarships are the UK government’s global scholarships programme. Established in 1983, these scholarships support study at UK universities - mostly one-year Masters’ degrees - for ... A series of exclusive events and opportunities designed to enhance your experience in the UK. This includes a welcome event at the Foreign, Commonwealth and Development Office (FCDO) to kick-start your journey.",
+        "href": "https://www.chevening.org/scholarship/thailand/",
+        "title": "Thailand (Chevening Scholarship) | CheveningCheveningApplication timeline - CheveningApply | CheveningChevening Scholarship Programme - GOV.UKChevening ASEAN Scholarship"
+      },
+      {
+        "body": "Since 1983, Chevening has brought over 60,000 exceptional professionals from around the world to study in the UK through scholarships and fellowships funded by the UK Government. This unique opportunity has helped to elevate careers, transform communities, shift and deepen perspectives, and build intercontinental bridges.",
+        "href": "https://www.chevening.org/",
+        "title": "Chevening"
+      },
+      {
+        "body": "This timeline is for applicants applying for a Chevening Scholarship only. Application timelines for Chevening Fellowships vary.",
+        "href": "https://www.chevening.org/scholarships/application-timeline/",
+        "title": "Application timeline - Chevening"
+      },
+      {
+        "body": "Apply for a Chevening Scholarship or Fellowship Award Find awards in your country or territory Use the below to find the awards available in your country/territory. Begin by selecting your country of citizenship. You can then refine your search depending on if you are applying for a scholarship or a fellowship.",
+        "href": "https://www.chevening.org/apply/",
+        "title": "Apply | Chevening"
+      },
+      {
+        "body": "Chevening Scholarships are the UK government’s global scholarships programme. Established in 1983, these scholarships support study at UK universities - mostly one-year Masters’ degrees - for ...",
+        "href": "https://www.gov.uk/government/organisations/chevening-foundation",
+        "title": "Chevening Scholarship Programme - GOV.UK"
+      }
+    ],
+    "Chevening (UK FCDO) scholarship ทุนการศึกษา": [
+      {
+        "body": "ในบรรดาทุนการศึกษาของสหราชอาณาจักรทั้งหมดที่มีให้สำหรับนักศึกษาต่างชาติ Chevening เป็นหนึ่งในทุนที่มีชื่อเสียงและมีผู้ชิงทุนมากที่สุด.",
+        "href": "https://study-uk.britishcouncil.org/th/scholarships-funding/chevening-scholarships",
+        "title": "ทุน Chevening | Study UK"
+      },
+      {
+        "body": "Chevening Scholarships enable outstanding emerging leaders from all over the world to pursue one-year master’s degrees in the UK. If you have the passion and influence to solve pressing local, national, or global challenges, we strongly encourage you to apply.",
+        "href": "https://www.chevening.org/scholarships/",
+        "title": "Chevening Scholarships"
+      },
+      {
+        "body": "Sep 9, 2026 · ทุนการศึกษาชีฟนิ่ง (Chevening Scholarship) เป็น ทุนการศึกษาเต็มจำนวนสำหรับการศึกษาต่อในระดับปริญญาโท ณ มหาวิทยาลัยในสหราชอาณาจักร โดยมีผู้ได้รับทุนจากทั่วโลก แล้วกว่า 60,000 คน จากกว่า 160 ประเทศ และจากประเทศไทยมากกว่า 700 คน.",
+        "href": "https://ird.oou.cmu.ac.th/th/th-uk-chevening-scholarships-2027-2028-2/",
+        "title": "ทุนการศึกษาเต็มจำนวน! UK CHEVENING SCHOLARSHIPS 2027-2028 ..."
+      },
+      {
+        "body": "Sep 3, 2026 · ทุนการศึกษาชีฟนิ่ง (UK CHEVENING SCHOLARSHIPS) ปีการศึกษา 2027-2028 จากรัฐบาลสหราชอาณาจักร | คณะวิจิตรศิลป์ มช. มีวัตถุประสงค์เพื่อสนับสนุนผู้ที่มีศักยภาพในการเป็นผู้นำจากทั่วโลกให้ได้รับโอกาสทางการศึกษาและนำความรู้และประสบการณ์กลับไปสร้างประโยชน์และพัฒนาประเทศของตน.",
+        "href": "https://www.finearts.cmu.ac.th/blog/chevening2728/",
+        "title": "ทุนการศึกษาชีฟนิ่ง (UK CHEVENING SCHOLARSHIPS) ปีการศึกษา ..."
+      },
+      {
+        "body": "Sep 3, 2026 · ศึกษารายละเอียดเกี่ยวกับทุนการศึกษาเพิ่มเติมได้ที่ www.chevening.org และสามารถสมัครรับทุนการศึกษา ได้ที่ www.chevening.org/scholarship/thailand/",
+        "href": "https://www.finearts.cmu.ac.th/research/2026/09/03/chevening2728/",
+        "title": "ทุนการศึกษาชีฟนิ่ง (UK CHEVENING SCHOLARSHIPS) ปีการศึกษา ..."
+      },
+      {
+        "body": "Sep 25, 2025 · รัฐบาลสหราชอาณาจักร กำลังเปิดรับสมัครคัดเลือกบุคคลเพื่อรับทุนการศึกษา Chevening ประจำปีการศึกษา พ.ศ. 2569/2570 (UK Chevening Scholarships 2026/2027) ซึ่งเป็น ...",
+        "href": "https://www.obec.go.th/th/8297",
+        "title": "ทุนการศึกษา Chevening จากรัฐบาลสหราชอาณาจักร ประจำปีการศึกษา ..."
+      }
+    ],
+    "Foreign, Commonwealth and Development Office (FCDO) สหราชอาณาจักร scholarship ทุนการศึกษา": [
+      {
+        "body": "Sep 1, 2023 · This page provides information about the UK’s 3 main international scholarship programmes funded by the Foreign, Commonwealth & Development Office (FCDO).",
+        "href": "https://www.gov.uk/guidance/foreign-commonwealth-development-office-international-scholarship-programmes",
+        "title": "Foreign, Commonwealth & Development Office international ..."
+      },
+      {
+        "body": "The majority of Scholarships are funded by the UK Foreign, Commonwealth & Development Office (FCDO), with the aim of contributing to the UK’s international development aims and wider...",
+        "href": "https://cscuk.fcdo.gov.uk/about-us/scholarships/",
+        "title": "Scholarships - Commonwealth Scholarship Commission in the UK"
+      },
+      {
+        "body": "The majority of Scholarships are funded by the UK Foreign, Commonwealth & Development Office (FCDO), with the aim of contributing to the UK’s international development aims and wider...",
+        "href": "https://cscuk.fcdo.gov.uk/about-us/scholarships-and-fellowships/",
+        "title": "Scholarships and Fellowships - Commonwealth Scholarship ..."
+      },
+      {
+        "body": "The Commonwealth Scholarships scheme is aimed at students from across the Commonwealth who would not otherwise be able to afford to study in the UK. By funding postgraduate studies in a range of different study formats, the scheme helps to support future innovators and leaders.",
+        "href": "https://study-uk.britishcouncil.org/th/scholarships-funding/commonwealth-scholarships",
+        "title": "ทุน Commonwealth | Study UK"
+      },
+      {
+        "body": "มีทุนการศึกษามากมายสำหรับนักเรียนต่างชาติที่ต้องการศึกษาในสหราชอาณาจักร โดยมีตั้งแต่ทุนบางส่วน เช่น การชำระค่าเล่า ...",
+        "href": "https://study-uk.britishcouncil.org/th/scholarships-funding",
+        "title": "ทุนการศึกษา | Study UK"
+      },
+      {
+        "body": "The Foreign, Commonwealth and Development Office (FCDO) ประชาสัมพันธ์โครงการทุนรัฐบาลสหราชอาณาจักร Chevening Scholarship ซึ่งเป็นทุนการศึกษาแบบเต็มจำนวนเพื่อศึกษาต่อใน ...",
+        "href": "https://inter.edu.cmu.ac.th/news/5264-5frr1bir0d8i4bt77ad3",
+        "title": "ทุนรัฐบาลสหราชอาณาจักร Chevening Scholarship 2024"
+      }
+    ],
+    "Global Edu FastTrack scholarship ทุนการศึกษา": [
+      {
+        "body": "This search includes scholarships from the Global Education Office, schools and colleges at ASU and nationwide scholarships outside of ASU.",
+        "href": "/go/v1/Ac4CunBc-XiDayc7yAHVgK4GE0AlyH57ALbA-dJMgHLTIZjV4XrP-W--547FdtFARxJBhjCqupZzMkM-h9yLpnvNm2WEvUmX0TjmmDHeSYYNbsfW4xp2IbSuD_zrNUwi-nGJ1wL8cjoLGFkLpwJmATsLpsaf058o_Y3jffwOOg4oRUoyGogkav4IIhAfDlCpsYbXJ-qxuev53Fj8mQ4",
+        "title": "Scholarship search | Global Education Office | ASU"
+      },
+      {
+        "body": "ASU Obama Scholars have an outstanding opportunity to use their scholarship to participate on a Global Education program.",
+        "href": "/go/v1/Ac4CunBc-XiDayc7yAHVgK4GE0AlyH57ALbA-dJMgdMvQoUVRXrfxyOvc4m1hNQU0yxlfQxohf95tRQltqynkTQWslYEwaZ2ocNyytepavGNvijJM2YOdJw8ul3E7NbDlVV5pqV3Wv5uHTyliOnkdqKnq5uIYwUyuehGQYcwz2R8gXV2fpslt5pXciSt1ekx9fJUNXFSeXMF-wZWPA3YOMxHvchKeJ0E",
+        "title": "Scholarships and Financial Aid | Global Education Office | ASU"
+      },
+      {
+        "body": "July 29, 2026 - Up to $100,000 in scholarships available for Indian students at top universities in Australia, UK, USA & more.",
+        "href": "/go/v1/Ac4CunBc-XiDayc7yAHVgK4GE0AlyH57ALbA-dJMgmI_5a841AWe0r2LUZTXvwUBEF8ww4bCI59GG5r6nCjE0XElfnTqb-iZHrgMkeA9DI7ZONbajYMA9kEpbstVOyAelOfBJ-ky8CNbC-wlQbo4M_VihKLy1QW_OLu2Bx_xgm9nAqd9lubXQrB2RcZ0WYJ8l8Y1TjAN3lhl9HriHMtePjYH",
+        "title": "Scholarship Opportunities | Global Edu"
+      },
+      {
+        "body": "March 27, 2025 - …เรียนจบได้วุฒิจากมหาวิทยาลัยชั้นนำในอังกฤษ อเมริกา ฝรั่งเศส และออสเตรเลีย มีทุนการศึกษาและโอกาสฝึกงานจริง!",
+        "href": "/go/v1/Ac4CunBc-XiDayc7yAHVgK4GE0AlyH57ALbA-dJMhNioZyaLkX7o2AMGpK6jAIC4j9IKqQp9hrCEOzWx2tbFgUSNoDcCz7a3sQXean7NPH7SUgZfnh-Hc010X2DHzpblHFlJi8C0wVRfRIOQmiYXP9Gf3y2x1ZvBMtaPG709kFs6cT7_bJ0qrEyS3cvSfjJDjGIawrx5UYNurpuh4NOrSfE97poJ",
+        "title": "เรียนต่อปริญญาตรีที่สิงคโปร์ ได้วุฒิจาก Top University - Paradigm-edu"
+      },
+      {
+        "body": "January 23, 2026 - นักศึกษาใหม่หรือนักศึกษาปัจจุบันในหลักสูตรปริญญาตรีสามารถสมัครเข้าร่วมทุนการศึกษา SIM Global Education Scholarship…",
+        "href": "/go/v1/Ac4CunBc-XiDayc7yAHVgK4GE0AlyH57ALbA-dJMhahKP-Ed_199-s1qpK47aVVWMoqsTcBo4Lf3J1KkX1SgR4K9lrRflkV4oshq6IsXWqm1JGOIkq1_Ngf8-3gdUjrOzRu2YJo_HJXsutojGxjQEbVmRcx8X8MAnHIURGaekuqy-_d1aYSPP3XkMlKN8gXMSVKM48Kdh_SfsbNKD6omCHBXi7PeAosXXzwbMAqJcMyhX8EWqKboTMUYRmfRN3KMQxtGxZHxvhRZJ4CY3JD8Mj01Cg",
+        "title": "ทุนการศึกษาหลักสูตรประกาศนียบัตรการศึกษาระดับโลกของ SIM (SIM Global Education Diploma Scholarship) - Learning Curve"
+      },
+      {
+        "body": "Global Education scholarships assist students with costs of attending Ohio State approved academic programming abroad.",
+        "href": "/go/v1/Ac4CunBc-XiDayc7yAHVgK4GE0AlyH57ALbA-dJMhx1tK9E2Q7RMZbr2N1owNS8NLaavfgZDcel7LzfF_Mhglktx6HTXORMy6KpU1AXfsOaPCwdZ9mBilztHOULU5nECCYT7yCDlayktc-cDv2fH0xrDOMpHJsQRmA4Y8vOwixFPDjGdOIIka8wtOBq-YOEUeNjFX_0FKw3ks1mGDcArIdPPTOhWz1tmz55ZQ1fGPiadpNTc_EXqaMdjw4WgIW7MazI8XROj4j9LaVRUkWuiaxDDPjqBpcq0eGNm2J2JppOi-KAcwk6ABDycDg",
+        "title": "Global Education Funding | College of Arts and Sciences"
+      }
+    ],
+    "MEXT scholarship ทุนการศึกษา": [
+      {
+        "body": "Sep 3, 2026 · สถานเอกอัครราชทูตญี่ปุ่นประจำประเทศไทย เปิดรับสมัครและคัดเลือกผู้สมัครชาวไทยเป็นประจำทุกปี เพื่อรับทุนการศึกษาของรัฐบาลญี่ปุ่นไปศึกษาที่สถาบันการศึกษาญี่ปุ่น โดยมีทุนทั้งหมด 7 ประเภท ดังต่อไปนี้.",
+        "href": "https://www.th.emb-japan.go.jp/itpr_th/jis_study.html",
+        "title": "ข้อมูลทุนรัฐบาลญี่ปุ่น (Monbukagakusho:MEXT)"
+      },
+      {
+        "body": "ผู้ที่ต้องการศึกษาต่อต่างประเทศจะสมัครได้สองวิธี : การเสนอชื่อโดยสถานเอกอัครราชทูตญี่ปุ่น หรือการเสนอชื่อโดยมหาวิทยาลัย สำหรับรายละเอียด โปรดอ้างอิงจากขั้นตอนการรับสมัครและคัดเลือก.",
+        "href": "https://www.studyinjapan.go.jp/th/planning/scholarships/mext-scholarships/",
+        "title": "ทุนรัฐบาลญี่ปุ่น (Monbukagakusho: MEXT)｜เว็บไซต์อย่างเป็น ..."
+      },
+      {
+        "body": "May 27, 2026 · ผู้สนใจสมัครรับทุนการศึกษาประเภททุนนักศึกษาวิจัย (Research Students) กรุณาศึกษารายละเอียดและดาวน์โหลดเอกสารใบสมัครจากด้านล่างนี้",
+        "href": "https://www.th.emb-japan.go.jp/itpr_th/research.html",
+        "title": "ประเภททุนนักศึกษาวิจัย (Research Students) | สถาน ..."
+      },
+      {
+        "body": "ทุนการศึกษา ทุนรัฐบาลญี่ปุ่น (Monbukagakusho: MEXT) ข้อสอบคัดเลือกนักศึกษาชาวต่างชาติทุนรัฐบาล - ข้อสอบระดับปริญญาตรี",
+        "href": "https://www.studyinjapan.go.jp/th/planning/scholarships/mext-scholarships/examination.html",
+        "title": "การวางแผนศึกษาต่อที่ญี่ปุ่น"
+      },
+      {
+        "body": "Overall information for scholarships for study in Japan is available at the following pages. The Information Center for International Education offers information regarding study in Japan and abroad to promote student exchange at higher education level between Japan and various countries overseas.",
+        "href": "https://www.mext.go.jp/en/policy/education/highered/title02/detail02/sdetail02/1373897.htm",
+        "title": "MEXT : STUDY in JAPAN"
+      },
+      {
+        "body": "APPLICATION GUIDELINES JAPANESE GOVERNMENT (MEXT) SCHOLARSHIP FOR 2026 (JAPANESE STUDIES STUDENTS) The Ministry of Education, Culture, Sports, Science and Technology (MEXT) of Japan offers scholarships to international students who wish to study for a period of one year at designated Japanese universities as Japanese Studies Students in order to deepen their understanding of the Japanese ...",
+        "href": "https://www.mext.go.jp/content/20251222-mxt-kotokoku01-000046488_02.pdf",
+        "title": "APPLICATION GUIDELINES JAPANESE GOVERNMENT (MEXT) SCHOLARSHIP ..."
+      }
+    ],
+    "UK Foreign, Commonwealth and Development Office (FCDO) scholarship ทุนการศึกษา": [
+      {
+        "body": "Sep 1, 2023 · This page provides information about the UK’s 3 main international scholarship programmes funded by the Foreign, Commonwealth & Development Office (FCDO).",
+        "href": "https://www.gov.uk/guidance/foreign-commonwealth-development-office-international-scholarship-programmes",
+        "title": "Foreign, Commonwealth & Development Office international ..."
+      },
+      {
+        "body": "The majority of Scholarships are funded by the UK Foreign, Commonwealth & Development Office (FCDO), with the aim of contributing to the UK’s international development aims and wider...",
+        "href": "https://cscuk.fcdo.gov.uk/about-us/scholarships/",
+        "title": "Scholarships - Commonwealth Scholarship Commission in the UK"
+      },
+      {
+        "body": "The majority of Scholarships are funded by the UK Foreign, Commonwealth & Development Office (FCDO), with the aim of contributing to the UK’s international development aims and wider...",
+        "href": "https://cscuk.fcdo.gov.uk/about-us/scholarships-and-fellowships/",
+        "title": "Scholarships and Fellowships - Commonwealth Scholarship ..."
+      },
+      {
+        "body": "The Commonwealth Scholarships scheme is aimed at students from across the Commonwealth who would not otherwise be able to afford to study in the UK. By funding postgraduate studies in a range of different study formats, the scheme helps to support future innovators and leaders.",
+        "href": "https://study-uk.britishcouncil.org/th/scholarships-funding/commonwealth-scholarships",
+        "title": "ทุน Commonwealth | Study UK"
+      },
+      {
+        "body": "ค้นหาข้อมูลได้ที่ เว็บไซต์ของ UK Council for International Student Affairs, UKCISA เพื่อดูข้อมูลเพิ่มเติมเกี่ยวกับทุนการศึกษาในระดับสูงกว่าปริญญาตรีและเงื่อนไขการรับสมัคร. UKCISA เป็นหน่วยงานที่ปรึกษาระดับชาติของสหราชอาณาจักรที่ให้บริการเกี่ยวกับสวัสดิการของนักศึกษาต่างชาติ.",
+        "href": "https://study-uk.britishcouncil.org/th/scholarships-funding",
+        "title": "ทุนการศึกษา | Study UK"
+      },
+      {
+        "body": "Funded by the Foreign, Commonwealth and Development Office, and partner organisations, we offer exceptional future leaders the opportunity to further their education in the UK, so that they can drive impact in areas of shared priority for the UK and their home countries.",
+        "href": "https://www.chevening.org/scholarship/thailand/",
+        "title": "Thailand (Chevening Scholarship) | Chevening"
+      }
+    ],
+    "สำนักงานคณะกรรมการข้าราชการพลเรือน (สำนักงาน ก.พ. / OCSC) scholarship ทุนการศึกษา": []
+  }
+}

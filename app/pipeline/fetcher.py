@@ -127,8 +127,8 @@ async def fetch_url(url: str) -> FetchResult:
     if cached is not None:
         return FetchResult(**cached)
     result = await _fetch_url_live(key)
-    if result.success or result.login_wall:
-        demo_cache.record("fetch", key, result.model_dump())
+    # Failures are saved too, so an offline replay does not wait for a timeout.
+    demo_cache.record("fetch", key, result.model_dump())
     return result
 
 

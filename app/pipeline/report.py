@@ -117,8 +117,8 @@ def _determine_overall_status(
         official = ", ".join(section_b.official_domains[:3]) or "-"
         return _out(
             "not_enough_evidence",
-            f"The scholarship exists, but this post's apply link is not on the official site ({official}). Apply only through the official site.",
-            f"ทุนนี้มีอยู่จริง แต่ลิงก์สมัครในโพสต์นี้ไม่ใช่เว็บทางการ ({official}) ให้สมัครผ่านเว็บทางการเท่านั้น",
+            f"This post uses a known scholarship name, but its apply link is not on the official site ({official}). Apply only through the official site.",
+            f"โพสต์นี้ใช้ชื่อทุนที่มีอยู่จริง แต่ลิงก์สมัครไม่ใช่เว็บทางการ ({official}) ให้สมัครผ่านเว็บทางการเท่านั้น",
         )
 
     return _out(
