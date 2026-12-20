@@ -13,9 +13,9 @@ from fastapi.testclient import TestClient
 from app.main import app
 from app.models import FetchResult
 from app.pipeline.extractor import detect_language, extract_scholarship_info
-from app.pipeline.fetcher import _extract_page_image, validate_url_safe
+from app.pipeline.fetcher import _extract_page_image, _extract_page_links, validate_url_safe
 from app.pipeline.poster import classify_poster
-from app.pipeline.searcher import classify_source_type, is_independent_source
+from app.pipeline.searcher import classify_source_type, find_official_apply_url, is_independent_source
 
 DEMOS_PATH = Path(__file__).resolve().parent.parent / "app" / "data" / "demo_posts.json"
 with DEMOS_PATH.open("r", encoding="utf-8") as fh:
@@ -42,6 +42,18 @@ def test_extract_page_image_rejects_non_web_urls():
     assert _extract_page_image(soup, "https://www.chevening.org/scholarships/") == (None, None)
 
 
+def test_extract_page_links_keeps_likely_apply_links():
+    from bs4 import BeautifulSoup
+
+    soup = BeautifulSoup(
+        '<a href="/apply/">Apply now</a><a href="/about/">About us</a>',
+        "html.parser",
+    )
+    assert _extract_page_links(soup, "https://www.chevening.org/scholarships/") == [
+        {"url": "https://www.chevening.org/apply/", "label": "Apply now"}
+    ]
+
+
 def test_source_image_proxy_rejects_unverified_sources_without_fetching():
     client = TestClient(app)
     response = client.get(
@@ -52,6 +64,16 @@ def test_source_image_proxy_rejects_unverified_sources_without_fetching():
         },
     )
     assert response.status_code == 404
+
+
+def test_official_apply_url_requires_verified_domain():
+    links = [
+        {"url": "https://apply.chevening.org/start", "label": "Apply now"},
+        {"url": "https://chevening-apply.example/start", "label": "Apply now"},
+    ]
+    assert find_official_apply_url(links, ["chevening.org"]) == "https://apply.chevening.org/start"
+    assert find_official_apply_url([], ["chevening.org"], "https://chevening.org/scholarships/") is None
+    assert find_official_apply_url([], ["chevening.org"], "https://chevening.org/apply/") == "https://chevening.org/apply/"
 
 
 def test_ssrf_blocks_private_loopback_and_schemes():

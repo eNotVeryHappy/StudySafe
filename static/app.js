@@ -26,7 +26,7 @@
       dropzonePrompt: "เลือกไฟล์ ลากมาวางที่นี่ หรือกด Ctrl+V / ⌘V เพื่อวางภาพหน้าจอ",
       clearFile: "ล้างภาพ",
       reportButton: "รายงานผล / ส่งหลักฐาน",
-      applicationTitle: "ช่องทางสมัครจากโพสต์",
+      officialSourceButton: "สมัครบนเว็บไซต์ทางการของทุน",
       sourceImageTitle: "ภาพจากหน้าเว็บไซต์ทุนที่ยืนยันโดเมนแล้ว",
       sourceImageNote: "ใช้เพื่อประกอบบริบทเท่านั้น ไม่ได้ยืนยันข้อเสนอทุนนี้",
       sourceImageLink: "ดูหน้าแหล่งข้อมูล",
@@ -44,7 +44,6 @@
       call1441: "โทร 1441 สายด่วนแจ้งกลโกงออนไลน์",
       whatNext: "ต้องทำอะไรต่อ",
       seeEvidence: "ดูหลักฐาน",
-      officialSourceButton: "เปิดหน้าเว็บทุนทางการ",
       secA: "ใครเป็นคนโพสต์",
       lblPosterName: "ชื่อผู้โพสต์ / เพจ",
       lblPosterDomain: "เว็บ / บัญชี",
@@ -79,7 +78,7 @@
       dropzonePrompt: "Choose an image, drop it here, or press Ctrl+V / ⌘V to paste a screenshot.",
       clearFile: "Clear image",
       reportButton: "Report this result / submit evidence",
-      applicationTitle: "Application links from the post",
+      officialSourceButton: "Apply on official scholarship site",
       sourceImageTitle: "Image from the verified official scholarship page",
       sourceImageNote: "Context only; this image does not verify the scholarship offer.",
       sourceImageLink: "View source page",
@@ -97,7 +96,6 @@
       call1441: "Call 1441 scam hotline",
       whatNext: "What to do next",
       seeEvidence: "See the evidence",
-      officialSourceButton: "Open official scholarship page",
       secA: "Who posted this",
       lblPosterName: "Poster / page name",
       lblPosterDomain: "Website / account",
@@ -155,7 +153,6 @@
     "th-post": "thPost",
     "th-official": "thOfficial",
     "report-top-button": "reportButton",
-    "application-title": "applicationTitle",
     "source-image-title": "sourceImageTitle",
     "source-image-note": "sourceImageNote",
     "source-image-link": "sourceImageLink",
@@ -493,14 +490,6 @@
       imageCard.classList.add("hidden");
     }
 
-    const appLinks = el("application-links");
-    appLinks.innerHTML = "";
-    // Links pasted in the post are offered only when independent evidence was found.
-    // A link from a risky or unconfirmed post must never be one click away.
-    const applications =
-      data.header.overall_status === "evidence_found" ? data.section_e.application_links || [] : [];
-    el("application-actions").classList.toggle("hidden", applications.length === 0);
-    applications.forEach((item) => appLinks.appendChild(link(item.url, item.label || item.url, "inline-flex min-h-11 items-center rounded-lg border border-[#6B79A8] px-4 text-sm font-medium text-[#233D91] underline")));
     const evidenceQuery = new URLSearchParams({
       lang: data.report_lang,
       scholarship: data.header.scholarship_name || "",
@@ -591,7 +580,12 @@
       meta: `${data.header.scholarship_name} · ${data.header.coverage_text} · ${data.header.date_checked}`,
       eyebrow: s.eyebrowPost,
       detailsTarget: "report-container",
-      officialUrl: data.section_b.found && data.section_b.verified_source ? data.section_b.url : null,
+      officialUrl:
+        data.header.overall_status === "evidence_found" &&
+        data.section_b.found &&
+        data.section_b.verified_source
+          ? data.section_b.official_apply_url
+          : null,
       lang: data.report_lang,
     });
   }

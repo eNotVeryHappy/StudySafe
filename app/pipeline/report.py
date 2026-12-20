@@ -1,7 +1,6 @@
 from __future__ import annotations
 
 from datetime import datetime, timezone
-import re
 from typing import Literal
 from urllib.parse import urlparse
 
@@ -247,21 +246,6 @@ def build_report(
             "alt": section_b.page_image_alt or section_b.title or "Image from the official scholarship page",
         }
 
-    # These URLs come from the untrusted post. Keep them separate from official
-    # sources and label them clearly so users can verify before applying.
-    application_links: list[dict[str, str]] = []
-    application_candidates = re.findall(r"https://[^\s<>\]\[\)\}\"']+", extracted.how_to_apply or "")
-    seen_applications: set[str] = set()
-    for url in application_candidates:
-        url = url.rstrip(".,;:")
-        parsed = urlparse(url)
-        if parsed.scheme == "https" and parsed.netloc and url not in seen_applications:
-            application_links.append({
-                "label": "Application link from the post" if lang == "en" else "ลิงก์สมัครที่ระบุในโพสต์",
-                "url": url,
-            })
-            seen_applications.add(url)
-
     aoc_1441 = (
         {
             "title": "Thailand Anti-Online Scam Operation Center (AOC 1441)",
@@ -303,7 +287,6 @@ def build_report(
         section_d=section_d,
         section_e=SectionE(
             official_links=official_links[:5],
-            application_links=application_links[:5],
             source_image=source_image,
             aoc_1441=aoc_1441,
             guidance=guidance,

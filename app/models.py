@@ -38,6 +38,7 @@ class FetchResult(BaseModel):
     ocr_engine: str | None = None
     page_image_url: str | None = None
     page_image_alt: str | None = None
+    page_links: list[dict[str, str]] = Field(default_factory=list)
 
 
 class ExtractedScholarship(BaseModel):
@@ -98,6 +99,7 @@ class OfficialSourceResult(BaseModel):
     official_domains: list[str] = Field(default_factory=list)
     page_image_url: str | None = None
     page_image_alt: str | None = None
+    official_apply_url: str | None = None
 
 
 OverallStatus = Literal["evidence_found", "not_enough_evidence", "warning_signs"]
@@ -120,7 +122,6 @@ class ReportHeader(BaseModel):
 
 class SectionE(BaseModel):
     official_links: list[dict[str, str]] = Field(default_factory=list)
-    application_links: list[dict[str, str]] = Field(default_factory=list)
     source_image: dict[str, str] | None = None
     aoc_1441: dict[str, str] = Field(default_factory=dict)
     guidance: list[str] = Field(default_factory=list)

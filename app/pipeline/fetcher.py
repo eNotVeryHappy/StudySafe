@@ -145,6 +145,32 @@ def _extract_page_image(soup: BeautifulSoup, page_url: str) -> tuple[str | None,
     return image_url, image_alt
 
 
+_APPLY_LINK_RE = re.compile(
+    r"(?:\bapply\b|\bapplication\b|\bapplications\b|สมัคร|ยื่นสมัคร|ใบสมัคร)",
+    re.IGNORECASE,
+)
+
+
+def _extract_page_links(soup: BeautifulSoup, page_url: str) -> list[dict[str, str]]:
+    """Collect likely application links from a page; callers still validate the destination domain."""
+    links: list[dict[str, str]] = []
+    seen: set[str] = set()
+    for anchor in soup.find_all("a", href=True):
+        href = urljoin(page_url, str(anchor["href"]).strip())
+        parsed = urlparse(href)
+        if parsed.scheme not in ("http", "https") or not parsed.hostname or href in seen:
+            continue
+        label = " ".join(anchor.get_text(" ", strip=True).split())
+        context = f"{label} {parsed.path}"
+        if not _APPLY_LINK_RE.search(context):
+            continue
+        seen.add(href)
+        links.append({"url": href, "label": label[:160] or parsed.path[:160]})
+        if len(links) >= 100:
+            break
+    return links
+
+
 async def fetch_url(url: str) -> FetchResult:
     """Fetch a URL safely (SSRF-protected), served from the saved demo cache when demo mode is on."""
     key = url.strip()
@@ -224,6 +250,7 @@ async def _fetch_url_live(url: str) -> FetchResult:
 
             title = soup.title.string.strip() if soup.title and soup.title.string else None
             page_image_url, page_image_alt = _extract_page_image(soup, current_url)
+            page_links = _extract_page_links(soup, current_url)
 
             for tag in soup(["script", "style", "noscript", "svg"]):
                 tag.decompose()
@@ -257,6 +284,7 @@ async def _fetch_url_live(url: str) -> FetchResult:
                 social_handle=social_handle,
                 page_image_url=page_image_url,
                 page_image_alt=page_image_alt,
+                page_links=page_links,
             )
 
     except httpx.TimeoutException:

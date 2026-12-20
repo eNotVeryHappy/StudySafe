@@ -31,6 +31,7 @@ CHEVENING_FETCH = FetchResult(
     final_url="https://www.chevening.org/apply/",
     page_image_url="https://www.chevening.org/media/scholars.webp",
     page_image_alt="Chevening scholars",
+    page_links=[{"url": "https://www.chevening.org/apply/", "label": "Apply now"}],
 )
 
 
@@ -87,6 +88,8 @@ def test_demo2_real_aggregator_post_still_gets_evidence_found():
     assert data["section_b"]["verified_source"] is True
     assert data["section_b"]["url"] == "https://www.chevening.org/apply/"
     assert data["section_b"]["apply_channel_matches"] is True
+    assert data["section_b"]["official_apply_url"] == "https://www.chevening.org/apply/"
+    assert "application_links" not in data["section_e"]
     assert data["header"]["overall_status"] == "evidence_found"
     assert data["header"]["overall_status_label"] == "Evidence found"
     assert data["section_e"]["source_image"] == {

@@ -171,6 +171,50 @@ def apply_channel_matches(apply_domains: list[str], official_domains: list[str])
     return all(any(_domain_matches(a, o) for o in official_domains) for a in apply_domains)
 
 
+def find_official_apply_url(
+    page_links: list[dict[str, str]],
+    official_domains: list[str],
+    source_url: str | None = None,
+) -> str | None:
+    """Choose a likely apply link only when its HTTPS destination stays on an official domain."""
+    candidates: list[tuple[int, str]] = []
+    if source_url:
+        source = urlparse(source_url)
+        source_domain = extract_domain(source_url)
+        if (
+            source.scheme == "https"
+            and source_domain
+            and any(_domain_matches(source_domain, domain) for domain in official_domains)
+            and re.search(r"(?:^|/)(?:apply(?:-now)?|applications?)(?:/|$)", source.path, re.IGNORECASE)
+        ):
+            candidates.append((4, source_url))
+
+    for item in page_links:
+        url = item.get("url", "").strip()
+        parsed = urlparse(url)
+        domain = extract_domain(url)
+        if parsed.scheme != "https" or not domain:
+            continue
+        if not any(_domain_matches(domain, official_domain) for official_domain in official_domains):
+            continue
+
+        label = item.get("label", "").casefold()
+        path = parsed.path.casefold()
+        if re.search(r"\bapply(?:\s+now)?\b|สมัคร(?:เลย)?|ยื่นสมัคร", label):
+            score = 3
+        elif re.search(r"(?:^|/)apply(?:-now)?(?:/|$)|สมัคร|ยื่นสมัคร", path):
+            score = 2
+        elif re.search(r"\bapplications?\b|ใบสมัคร", label) or re.search(
+            r"(?:^|/)applications?(?:/|$)", path
+        ):
+            score = 1
+        else:
+            continue
+        candidates.append((score, url))
+
+    return max(candidates, default=(0, None), key=lambda candidate: candidate[0])[1]
+
+
 _GENERIC_WORDS = {
     "scholarship", "scholarships", "programme", "program", "official", "fully", "funded", "master's",
     "masters", "degree", "university", "government", "study", "abroad", "apply", "application",
@@ -303,11 +347,10 @@ async def search_independent_sources(
             )
         )
 
-    official_domains = official_domains_for(extracted, official_candidates[0][0] if official_candidates else None)
-    apply_matches = apply_channel_matches(extracted.apply_domains, official_domains)
-
     # Build Section B
     if not official_candidates:
+        official_domains = official_domains_for(extracted, None)
+        apply_matches = apply_channel_matches(extracted.apply_domains, official_domains)
         section_b = OfficialSourceResult(
             found=False,
             confidence_score=0,
@@ -332,6 +375,8 @@ async def search_independent_sources(
         (candidate for candidate in official_candidates if candidate[3]),
         official_candidates[0],
     )
+    official_domains = official_domains_for(extracted, off_url)
+    apply_matches = apply_channel_matches(extracted.apply_domains, official_domains)
     fetch_res = await fetch_url(off_url)
 
     field_labels = {
@@ -415,5 +460,10 @@ async def search_independent_sources(
         official_domains=official_domains,
         page_image_url=fetch_res.page_image_url if verified else None,
         page_image_alt=fetch_res.page_image_alt if verified else None,
+        official_apply_url=(
+            find_official_apply_url(fetch_res.page_links, official_domains, off_url)
+            if verified
+            else None
+        ),
     )
     return section_b, track_record[:6]
