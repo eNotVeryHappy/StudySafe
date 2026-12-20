@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Report Evidence — StudySafe</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-[#F4F6FC] text-[#17213C] min-h-screen">
+  <header class="bg-[#FFFFFF] border-b border-[#D8DEEF]">
+    <div class="max-w-2xl mx-auto px-4 py-4 flex items-center justify-between gap-4">
+      <div>
+        <h1 id="page-title" class="text-lg font-bold">Report or submit evidence</h1>
+        <p id="page-subtitle" class="text-xs text-[#56627F]">Send a correction or supporting evidence for review.</p>
+      </div>
+      <a id="back-link" href="/" class="text-sm text-[#162768] hover:underline">Back to StudySafe</a>
+    </div>
+  </header>
+  <main class="max-w-2xl mx-auto px-4 py-6">
+    <form id="report-form" class="bg-[#FFFFFF] rounded-xl border border-[#D8DEEF] shadow-sm p-5 space-y-4">
+      <div class="rounded-lg border border-[#CBD3E8] bg-[#E9EDF8] p-3 text-sm">
+        <p id="review-note">All submissions are pending review. Agency evidence does not automatically add a verified source.</p>
+      </div>
+      <div>
+        <label id="role-label" for="submission-role" class="block text-sm font-medium mb-1">I am submitting as</label>
+        <select id="submission-role" class="w-full rounded-lg border border-[#CBD3E8] bg-white px-3 py-2 text-sm">
+          <option id="public-option" value="public">Public user</option>
+          <option id="agency-option" value="agency">Scholarship agency / provider</option>
+        </select>
+      </div>
+      <div>
+        <label id="scholarship-label" for="scholarship-name" class="block text-sm font-medium mb-1">Scholarship or report title</label>
+        <input id="scholarship-name" required maxlength="180" class="w-full rounded-lg border border-[#CBD3E8] bg-white px-3 py-2 text-sm" />
+      </div>
+      <div>
+        <label id="source-label" for="source-url" class="block text-sm font-medium mb-1">Related official source link (optional)</label>
+        <input id="source-url" type="url" placeholder="https://..." class="w-full rounded-lg border border-[#CBD3E8] bg-white px-3 py-2 text-sm" />
+      </div>
+      <div>
+        <label id="organization-label" for="organization-name" class="block text-sm font-medium mb-1">Agency / organization name (optional)</label>
+        <input id="organization-name" maxlength="200" class="w-full rounded-lg border border-[#CBD3E8] bg-white px-3 py-2 text-sm" />
+      </div>
+      <div>
+        <label id="contact-label" for="contact-email" class="block text-sm font-medium mb-1">Contact email (optional)</label>
+        <input id="contact-email" type="email" maxlength="200" class="w-full rounded-lg border border-[#CBD3E8] bg-white px-3 py-2 text-sm" />
+      </div>
+      <div>
+        <label id="message-label" for="message" class="block text-sm font-medium mb-1">What should we review?</label>
+        <textarea id="message" required minlength="10" maxlength="5000" rows="5" class="w-full rounded-lg border border-[#CBD3E8] bg-white px-3 py-2 text-sm"></textarea>
+      </div>
+      <div>
+        <label id="images-label" for="evidence-images" class="block text-sm font-medium mb-1">Attach evidence images (up to 4, 5 MB each)</label>
+        <input id="evidence-images" type="file" accept="image/png,image/jpeg,image/webp" multiple class="block w-full text-sm text-[#56627F]" />
+        <p id="file-list" class="mt-1 text-xs text-[#56627F]"></p>
+      </div>
+      <div class="flex flex-wrap items-center gap-3">
+        <button id="submit-button" type="submit" class="px-4 py-2 rounded-lg bg-[#162768] hover:bg-[#0E1949] text-[#FFFFFF] text-sm font-medium">Submit for review</button>
+        <span id="submit-status" role="status" class="text-sm text-[#56627F]"></span>
+      </div>
+    </form>
+  </main>
+  <script src="/static/report.js"></script>
+</body>
+</html>

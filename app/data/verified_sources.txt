@@ -1,0 +1,25 @@
+# Curated primary scholarship and provider domains, one hostname per line.
+# Add a domain only after confirming that it is controlled by the named provider.
+chevening.org
+fulbrightonline.org
+fulbrightthai.org
+cies.org
+eca.state.gov
+daad.de
+daad.or.th
+funding-guide.de
+studyinjapan.go.jp
+mext.go.jp
+th.emb-japan.go.jp
+erasmus-plus.ec.europa.eu
+ec.europa.eu
+ocsc.go.th
+ipst.ac.th
+dpst.ipst.ac.th
+mhesi.go.th
+dfat.gov.au
+australiaawards.gov.au
+gatescambridge.org
+knight-hennessy.stanford.edu
+britishcouncil.org
+britishcouncil.or.th

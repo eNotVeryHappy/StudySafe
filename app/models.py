@@ -67,6 +67,7 @@ class SourceComparisonRow(BaseModel):
     field: str
     post_says: str
     official_says: str
+    status: Literal["match", "mismatch", "post_missing", "source_missing", "needs_review"] = "source_missing"
 
 
 class TrackRecordItem(BaseModel):
@@ -82,6 +83,9 @@ class OfficialSourceResult(BaseModel):
     url: str | None = None
     title: str | None = None
     source_type: SourceType | None = None
+    verified_source: bool = False
+    confidence_score: int = 0
+    confidence_reason: str = ""
     comparison_rows: list[SourceComparisonRow] = Field(default_factory=list)
     note: str = ""
 
@@ -93,6 +97,9 @@ class ReportHeader(BaseModel):
     date_checked: str
     independent_sources_count: int
     coverage_text: str
+    source_confidence: int
+    source_confidence_reason: str
+    missing_fields: list[str] = Field(default_factory=list)
     overall_status: Literal["Safe", "Unsure", "Dangerous"]
     overall_status_label: str
     overall_status_reason: str
@@ -100,6 +107,7 @@ class ReportHeader(BaseModel):
 
 class SectionE(BaseModel):
     official_links: list[dict[str, str]] = Field(default_factory=list)
+    application_links: list[dict[str, str]] = Field(default_factory=list)
     aoc_1441: dict[str, str] = Field(default_factory=dict)
     guidance: list[str] = Field(default_factory=list)
 

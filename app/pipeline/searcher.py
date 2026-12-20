@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import asyncio
+import re
 from typing import Literal
 from urllib.parse import urlparse
 
@@ -15,7 +16,7 @@ from app.models import (
 )
 from app.pipeline.extractor import _rule_based_extract
 from app.pipeline.fetcher import extract_domain, fetch_url
-from app.pipeline.poster import _domain_matches, load_known_sources
+from app.pipeline.poster import _domain_matches, load_known_sources, load_verified_sources
 
 SOURCE_TYPE_LABELS: dict[SourceType, dict[str, str]] = {
     "official_site": {"en": "Official Site", "th": "เว็บไซต์ทางการ"},
@@ -28,6 +29,29 @@ SOURCE_TYPE_LABELS: dict[SourceType, dict[str, str]] = {
 
 GOV_TLDS = (".go.th", ".gov", ".gov.uk", ".go.jp", ".gov.au", ".gov.sg", ".go.kr")
 UNI_TLDS = (".ac.th", ".edu", ".ac.uk", ".ac.jp", ".edu.au", ".edu.sg", ".edu.my", ".ac.kr", ".edu.cn", ".edu.tw")
+
+
+def _comparison_status(post_value: str, source_value: str, not_specified: set[str], not_found: str) -> str:
+    if post_value.strip().lower() in {value.lower() for value in not_specified}:
+        return "post_missing"
+    if source_value == not_found:
+        return "source_missing"
+
+    def normalize(value: str) -> str:
+        return re.sub(r"[^\w฿$£€]+", " ", value.casefold()).strip()
+
+    post = normalize(post_value)
+    source = normalize(source_value)
+    post_has_thai = bool(re.search(r"[\u0e00-\u0e7f]", post_value))
+    source_has_thai = bool(re.search(r"[\u0e00-\u0e7f]", source_value))
+    if post_has_thai != source_has_thai:
+        return "needs_review"
+    if post == source or post in source or source in post:
+        return "match"
+    post_tokens = set(post.split())
+    source_tokens = set(source.split())
+    similarity = len(post_tokens & source_tokens) / max(1, len(post_tokens | source_tokens))
+    return "match" if similarity >= 0.72 else "mismatch"
 
 
 def is_independent_source(
@@ -99,6 +123,11 @@ def classify_source_type(url: str) -> SourceType | None:
     return None
 
 
+def is_verified_source(url: str) -> bool:
+    domain = extract_domain(url)
+    return bool(domain) and any(_domain_matches(domain, trusted) for trusted in load_verified_sources())
+
+
 def _ddgs_search_sync(query: str, max_results: int = 6) -> list[dict]:
     try:
         with DDGS() as ddgs:
@@ -148,7 +177,7 @@ async def search_independent_sources(
                 )
 
     seen_urls: set[str] = set()
-    official_candidate: tuple[str, str, SourceType] | None = None
+    official_candidates: list[tuple[str, str, SourceType, bool]] = []
     track_record: list[TrackRecordItem] = []
 
     for item in raw_results:
@@ -166,8 +195,8 @@ async def search_independent_sources(
         if stype is None:
             continue
 
-        if official_candidate is None and stype in ("official_site", "government", "university", "foundation"):
-            official_candidate = (url, title, stype)
+        if stype in ("official_site", "government", "university", "foundation"):
+            official_candidates.append((url, title, stype, is_verified_source(url)))
 
         track_record.append(
             TrackRecordItem(
@@ -180,9 +209,15 @@ async def search_independent_sources(
         )
 
     # Build Section B
-    if official_candidate is None:
+    if not official_candidates:
         section_b = OfficialSourceResult(
             found=False,
+            confidence_score=0,
+            confidence_reason=(
+                "No official source candidate was found."
+                if lang == "en"
+                else "ไม่พบแหล่งข้อมูลทางการที่ตรงกัน"
+            ),
             note=(
                 "No official page found for this scholarship or provider in independent sources."
                 if lang == "en"
@@ -191,7 +226,12 @@ async def search_independent_sources(
         )
         return section_b, track_record[:6]
 
-    off_url, off_title, off_type = official_candidate
+    # Prefer a domain in the curated list. If none appears in search results,
+    # retain a recognized official-looking candidate and score it lower.
+    off_url, off_title, off_type, verified = next(
+        (candidate for candidate in official_candidates if candidate[3]),
+        official_candidates[0],
+    )
     fetch_res = await fetch_url(off_url)
 
     field_labels = {
@@ -208,32 +248,28 @@ async def search_independent_sources(
         def _pick(val: str) -> str:
             return not_found_str if val in not_specified_vals else val
 
+        comparison_pairs = [
+            ("deadline", extracted.deadline, off_ext.deadline),
+            ("amount", extracted.amount, off_ext.amount),
+            ("eligibility", extracted.eligibility, off_ext.eligibility),
+            ("fees", extracted.fees, off_ext.fees),
+        ]
         comparison_rows = [
             SourceComparisonRow(
-                field=field_labels["deadline"],
-                post_says=extracted.deadline,
-                official_says=_pick(off_ext.deadline),
-            ),
-            SourceComparisonRow(
-                field=field_labels["amount"],
-                post_says=extracted.amount,
-                official_says=_pick(off_ext.amount),
-            ),
-            SourceComparisonRow(
-                field=field_labels["eligibility"],
-                post_says=extracted.eligibility,
-                official_says=_pick(off_ext.eligibility),
-            ),
-            SourceComparisonRow(
-                field=field_labels["fees"],
-                post_says=extracted.fees,
-                official_says=_pick(off_ext.fees),
-            ),
+                field=field_labels[key],
+                post_says=post_value,
+                official_says=_pick(source_value),
+                status=_comparison_status(post_value, _pick(source_value), not_specified_vals, not_found_str),
+            )
+            for key, post_value, source_value in comparison_pairs
         ]
+        details_found = sum(row.status == "match" for row in comparison_rows)
+        details_differ = sum(row.status == "mismatch" for row in comparison_rows)
+        details_review = sum(row.status in ("post_missing", "source_missing", "needs_review") for row in comparison_rows)
         note = (
-            f"Matched official source ({urlparse(off_url).hostname})."
+            f"{'Verified ' if verified else 'Unlisted '}source ({urlparse(off_url).hostname}); {details_found}/4 key details found."
             if lang == "en"
-            else f"พบหน้าเว็บไซต์ทางการ ({urlparse(off_url).hostname})"
+            else f"{'แหล่งที่ยืนยันแล้ว' if verified else 'แหล่งที่ยังไม่อยู่ในรายการ'} ({urlparse(off_url).hostname}); พบข้อมูลสำคัญ {details_found}/4 รายการ"
         )
     else:
         unavailable = (
@@ -247,13 +283,32 @@ async def search_independent_sources(
             SourceComparisonRow(field=field_labels["eligibility"], post_says=extracted.eligibility, official_says=unavailable),
             SourceComparisonRow(field=field_labels["fees"], post_says=extracted.fees, official_says=unavailable),
         ]
+        details_found = 0
+        details_differ = 0
+        details_review = 4
         note = unavailable
+
+    confidence_score = (40 if verified else 15) + (20 if fetch_res.success and fetch_res.raw_text else 0)
+    confidence_score = max(0, min(100, confidence_score + 10 * details_found - 10 * details_differ))
+    confidence_reason = (
+        f"{'Listed verified domain' if verified else 'Domain not in verified list'}; "
+        f"page {'readable' if fetch_res.success and fetch_res.raw_text else 'not readable'}; "
+        f"{details_found} match, {details_differ} differ, and {details_review} need review. This is an evidence score, not a probability."
+        if lang == "en"
+        else f"{'โดเมนอยู่ในรายการแหล่งที่ยืนยันแล้ว' if verified else 'โดเมนไม่อยู่ในรายการแหล่งที่ยืนยัน'}; "
+        f"{'อ่านหน้าเว็บได้' if fetch_res.success and fetch_res.raw_text else 'อ่านหน้าเว็บไม่ได้'}; "
+        f"ข้อมูลตรงกัน {details_found} รายการ ไม่ตรงกัน {details_differ} รายการ และต้องตรวจเพิ่ม {details_review} รายการ คะแนนนี้ไม่ใช่ความน่าจะเป็น"
+    )
+    note = f"{note} {confidence_reason}"
 
     section_b = OfficialSourceResult(
         found=True,
         url=off_url,
         title=fetch_res.page_title or off_title,
         source_type=off_type,
+        verified_source=verified,
+        confidence_score=confidence_score,
+        confidence_reason=confidence_reason,
         comparison_rows=comparison_rows,
         note=note,
     )

@@ -1,14 +1,20 @@
 from __future__ import annotations
 
 import base64
+import io
 import json
+import os
+import sqlite3
 from pathlib import Path
 from typing import Literal
+from urllib.parse import urlparse
+from uuid import uuid4
 
 from dotenv import load_dotenv
 from fastapi import FastAPI, File, Form, HTTPException, UploadFile
 from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
+from PIL import Image
 
 from app.models import CheckRequest, EvidenceReport, FetchResult
 from app.pipeline.extractor import extract_scholarship_info
@@ -22,6 +28,10 @@ load_dotenv()
 BASE_DIR = Path(__file__).resolve().parent.parent
 STATIC_DIR = BASE_DIR / "static"
 DEMOS_PATH = Path(__file__).resolve().parent / "data" / "demo_posts.json"
+SUBMISSIONS_DB_PATH = Path(os.getenv("SUBMISSIONS_DB_PATH", str(Path(__file__).resolve().parent / "data" / "submissions.sqlite3")))
+MAX_EVIDENCE_FILES = 4
+MAX_EVIDENCE_BYTES = 5 * 1024 * 1024
+ALLOWED_EVIDENCE_TYPES = {"image/png", "image/jpeg", "image/webp"}
 
 app = FastAPI(
     title="StudySafe",
@@ -57,6 +67,11 @@ async def run_pipeline(
 @app.get("/")
 async def index() -> FileResponse:
     return FileResponse(STATIC_DIR / "index.html")
+
+
+@app.get("/report")
+async def report_page() -> FileResponse:
+    return FileResponse(STATIC_DIR / "report.html")
 
 
 @app.get("/health")
@@ -140,3 +155,107 @@ async def check_screenshot_upload(
         input_checked=f"Screenshot: {file.filename or 'upload'} ({ocr_res.ocr_engine or 'OCR'})",
         lang_pref=lang,
     )
+
+
+def _submission_db() -> sqlite3.Connection:
+    SUBMISSIONS_DB_PATH.parent.mkdir(parents=True, exist_ok=True)
+    connection = sqlite3.connect(SUBMISSIONS_DB_PATH)
+    connection.execute("PRAGMA foreign_keys = ON")
+    connection.execute(
+        """CREATE TABLE IF NOT EXISTS submissions (
+            id TEXT PRIMARY KEY,
+            submission_type TEXT NOT NULL CHECK (submission_type IN ('public', 'agency')),
+            scholarship_name TEXT NOT NULL,
+            source_url TEXT,
+            organization_name TEXT,
+            contact_email TEXT,
+            message TEXT NOT NULL,
+            status TEXT NOT NULL DEFAULT 'pending_review' CHECK (status = 'pending_review'),
+            created_at TEXT NOT NULL
+        )"""
+    )
+    connection.execute(
+        """CREATE TABLE IF NOT EXISTS submission_evidence (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            submission_id TEXT NOT NULL REFERENCES submissions(id) ON DELETE CASCADE,
+            filename TEXT NOT NULL,
+            content_type TEXT NOT NULL,
+            content BLOB NOT NULL
+        )"""
+    )
+    return connection
+
+
+@app.post("/api/submissions")
+async def submit_report_evidence(
+    submission_type: Literal["public", "agency"] = Form(...),
+    scholarship_name: str = Form(...),
+    message: str = Form(...),
+    source_url: str = Form(""),
+    organization_name: str = Form(""),
+    contact_email: str = Form(""),
+    evidence: list[UploadFile] | None = File(default=None),
+) -> dict[str, str]:
+    scholarship_name = scholarship_name.strip()
+    message = message.strip()
+    source_url = source_url.strip()
+    organization_name = organization_name.strip()
+    contact_email = contact_email.strip()
+    if not scholarship_name or len(scholarship_name) > 180:
+        raise HTTPException(status_code=400, detail="Scholarship name is required and must be at most 180 characters.")
+    if len(message) < 10 or len(message) > 5000:
+        raise HTTPException(status_code=400, detail="Please provide 10 to 5000 characters describing the evidence.")
+    if len(organization_name) > 200 or len(contact_email) > 200:
+        raise HTTPException(status_code=400, detail="Organization name and contact email must be at most 200 characters.")
+    if submission_type == "agency" and not organization_name:
+        raise HTTPException(status_code=400, detail="Agency submissions must include an organization name.")
+    if source_url:
+        parsed = urlparse(source_url)
+        if parsed.scheme not in ("http", "https") or not parsed.hostname:
+            raise HTTPException(status_code=400, detail="Source URL must be an http or https link.")
+
+    files = evidence or []
+    if len(files) > MAX_EVIDENCE_FILES:
+        raise HTTPException(status_code=400, detail=f"Attach at most {MAX_EVIDENCE_FILES} images.")
+    stored_files: list[tuple[str, str, bytes]] = []
+    for upload in files:
+        content_type = (upload.content_type or "").lower()
+        if content_type not in ALLOWED_EVIDENCE_TYPES:
+            raise HTTPException(status_code=400, detail="Evidence must be a PNG, JPG, or WEBP image.")
+        data = await upload.read(MAX_EVIDENCE_BYTES + 1)
+        if not data or len(data) > MAX_EVIDENCE_BYTES:
+            raise HTTPException(status_code=400, detail="Each evidence image must be between 1 byte and 5 MB.")
+        try:
+            with Image.open(io.BytesIO(data)) as image:
+                if image.width * image.height > 25_000_000:
+                    raise HTTPException(status_code=400, detail="Evidence images must be 25 megapixels or smaller.")
+                image.verify()
+        except HTTPException:
+            raise
+        except Exception as exc:
+            raise HTTPException(status_code=400, detail="An attached file is not a valid image.") from exc
+        stored_files.append((Path(upload.filename or "evidence-image").name[:200], content_type, data))
+
+    submission_id = uuid4().hex
+    try:
+        connection = _submission_db()
+        try:
+            with connection:
+                connection.execute(
+                    "INSERT INTO submissions (id, submission_type, scholarship_name, source_url, organization_name, contact_email, message, created_at) VALUES (?, ?, ?, ?, ?, ?, ?, datetime('now'))",
+                    (submission_id, submission_type, scholarship_name, source_url or None, organization_name or None, contact_email or None, message),
+                )
+                connection.executemany(
+                    "INSERT INTO submission_evidence (submission_id, filename, content_type, content) VALUES (?, ?, ?, ?)",
+                    [(submission_id, filename, content_type, data) for filename, content_type, data in stored_files],
+                )
+        finally:
+            connection.close()
+    except sqlite3.Error as exc:
+        raise HTTPException(status_code=503, detail="Could not save the submission. Please try again later.") from exc
+
+    return {
+        "id": submission_id,
+        "status": "pending_review",
+        "message": "Submission received and pending review. It does not automatically verify a source.",
+    }

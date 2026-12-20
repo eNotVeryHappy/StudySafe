@@ -13,12 +13,23 @@ import httpx
 from app.models import ExtractedScholarship, PosterIdentity, PosterType
 
 KNOWN_SOURCES_PATH = Path(__file__).resolve().parent.parent / "data" / "known_sources.json"
+VERIFIED_SOURCES_PATH = Path(__file__).resolve().parent.parent / "data" / "verified_sources.txt"
 
 
 @lru_cache(maxsize=1)
 def load_known_sources() -> dict:
     with KNOWN_SOURCES_PATH.open("r", encoding="utf-8") as fh:
         return json.load(fh)
+
+
+@lru_cache(maxsize=1)
+def load_verified_sources() -> tuple[str, ...]:
+    with VERIFIED_SOURCES_PATH.open("r", encoding="utf-8") as fh:
+        return tuple(
+            line.strip().lower()
+            for line in fh
+            if line.strip() and not line.lstrip().startswith("#")
+        )
 
 
 def _domain_matches(domain: str, target: str) -> bool:

@@ -1,7 +1,9 @@
 from __future__ import annotations
 
 from datetime import datetime, timezone
+import re
 from typing import Literal
+from urllib.parse import urlparse
 
 from app.models import (
     EvidenceReport,
@@ -86,7 +88,26 @@ def _determine_overall_status(
         )
         return "Dangerous", label, reason
 
-    if (section_b.found or (section_a.poster_type == "official_provider" and independent_count >= 1)) and len(flags) == 0:
+    comparison_statuses = [row.status for row in section_b.comparison_rows]
+    if "mismatch" in comparison_statuses:
+        label = "Unsure" if lang == "en" else "ไม่แน่ใจ (Unsure)"
+        reason = (
+            "Some details differ between the post and the official page. Check the highlighted fields before acting."
+            if lang == "en"
+            else "รายละเอียดบางรายการไม่ตรงกันระหว่างโพสต์กับหน้าเว็บทางการ ควรตรวจสอบหัวข้อที่ระบุให้ชัดเจนก่อนดำเนินการ"
+        )
+        return "Unsure", label, reason
+
+    missing_input = any(
+        value in ("Not specified", "ไม่ระบุในโพสต์")
+        for value in (extracted.name, extracted.provider, extracted.deadline, extracted.amount, extracted.eligibility, extracted.fees)
+    )
+    enough_comparison = bool(comparison_statuses) and all(status == "match" for status in comparison_statuses)
+    if (
+        ((section_b.found and enough_comparison) or (section_a.poster_type == "official_provider" and independent_count >= 1))
+        and not missing_input
+        and len(flags) == 0
+    ):
         label = "Safe" if lang == "en" else "ปลอดภัย (Safe)"
         reason = (
             "Matched independent official source(s) with no upfront-fee, guarantee, private-chat, or early-ID indicators."
@@ -102,6 +123,25 @@ def _determine_overall_status(
         else "ข้อมูลจากแหล่งอิสระยังไม่เพียงพอหรือไม่ชัดเจน ควรตรวจสอบกับเว็บไซต์ทางการของผู้ให้ทุนโดยตรง"
     )
     return "Unsure", label, reason
+
+
+def _missing_fields(extracted: ExtractedScholarship, lang: Literal["th", "en"]) -> list[str]:
+    fields = (
+        ("Scholarship name", extracted.name),
+        ("Provider", extracted.provider),
+        ("Deadline", extracted.deadline),
+        ("Amount", extracted.amount),
+        ("Eligibility", extracted.eligibility),
+        ("Fees", extracted.fees),
+    ) if lang == "en" else (
+        ("ชื่อทุน", extracted.name),
+        ("ผู้ให้ทุน", extracted.provider),
+        ("วันหมดเขต", extracted.deadline),
+        ("มูลค่าทุน", extracted.amount),
+        ("คุณสมบัติ", extracted.eligibility),
+        ("ค่าธรรมเนียม", extracted.fees),
+    )
+    return [label for label, value in fields if value in ("Not specified", "ไม่ระบุในโพสต์")]
 
 
 def build_report(
@@ -139,12 +179,28 @@ def build_report(
         date_checked=datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC"),
         independent_sources_count=count,
         coverage_text=coverage_text,
+        source_confidence=section_b.confidence_score,
+        source_confidence_reason=section_b.confidence_reason,
+        missing_fields=_missing_fields(extracted, lang),
         overall_status=overall_status,
         overall_status_label=overall_label,
         overall_status_reason=overall_reason,
     )
 
     section_d = _build_observations(extracted, section_b, lang)
+    for row in section_b.comparison_rows:
+        if row.status == "mismatch":
+            section_d.append(
+                f"{row.field}: the post and official page differ. Confirm this detail directly."
+                if lang == "en"
+                else f"{row.field}: ข้อมูลในโพสต์และหน้าเว็บทางการไม่ตรงกัน โปรดยืนยันรายละเอียดนี้โดยตรง"
+            )
+    if header.missing_fields:
+        section_d.append(
+            "More information is needed from the post: " + ", ".join(header.missing_fields) + "."
+            if lang == "en"
+            else "ข้อมูลจากโพสต์ที่ยังต้องการ: " + ", ".join(header.missing_fields) + ""
+        )
 
     # Section E official links
     official_links: list[dict[str, str]] = []
@@ -169,6 +225,21 @@ def build_report(
                 }
             )
             seen_e.add(item.url)
+
+    # These URLs come from the untrusted post. Keep them separate from official
+    # sources and label them clearly so users can verify before applying.
+    application_links: list[dict[str, str]] = []
+    application_candidates = re.findall(r"https://[^\s<>\]\[\)\}\"']+", extracted.how_to_apply or "")
+    seen_applications: set[str] = set()
+    for url in application_candidates:
+        url = url.rstrip(".,;:")
+        parsed = urlparse(url)
+        if parsed.scheme == "https" and parsed.netloc and url not in seen_applications:
+            application_links.append({
+                "label": "Application link from the post" if lang == "en" else "ลิงก์สมัครที่ระบุในโพสต์",
+                "url": url,
+            })
+            seen_applications.add(url)
 
     aoc_1441 = (
         {
@@ -211,6 +282,7 @@ def build_report(
         section_d=section_d,
         section_e=SectionE(
             official_links=official_links[:5],
+            application_links=application_links[:5],
             aoc_1441=aoc_1441,
             guidance=guidance,
         ),

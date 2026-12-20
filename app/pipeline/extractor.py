@@ -171,8 +171,11 @@ def _rule_based_extract(text: str, fetch_result: FetchResult | None = None) -> E
     )
 
 
-async def _llm_extract(text: str, lang: Literal["th", "en"]) -> dict | None:
-    """Optional structured extraction via Gemini or OpenAI when API keys are configured."""
+async def _llm_extract(
+    text: str,
+    lang: Literal["th", "en"],
+) -> dict | None:
+    """Try Gemini for structured extraction, then let local rules handle failures."""
     prompt = (
         "Extract scholarship post fields into strict JSON with keys: "
         "name, provider, poster_name, deadline, amount, eligibility, how_to_apply, fees. "
@@ -196,25 +199,6 @@ async def _llm_extract(text: str, lang: Literal["th", "en"]) -> dict | None:
                 if resp.status_code == 200:
                     data = resp.json()
                     raw = data["candidates"][0]["content"]["parts"][0]["text"]
-                    return json.loads(raw)
-        except Exception:
-            pass
-
-    openai_key = os.getenv("OPENAI_API_KEY", "").strip()
-    if openai_key:
-        try:
-            async with httpx.AsyncClient(timeout=15.0) as client:
-                resp = await client.post(
-                    "https://api.openai.com/v1/chat/completions",
-                    headers={"Authorization": f"Bearer {openai_key}"},
-                    json={
-                        "model": "gpt-4o-mini",
-                        "response_format": {"type": "json_object"},
-                        "messages": [{"role": "user", "content": prompt}],
-                    },
-                )
-                if resp.status_code == 200:
-                    raw = resp.json()["choices"][0]["message"]["content"]
                     return json.loads(raw)
         except Exception:
             pass

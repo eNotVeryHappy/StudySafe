@@ -188,10 +188,13 @@ def test_api_endpoints_and_neutral_wording():
         data2 = resp2.json()
         assert data2["report_lang"] == "th"
         assert data2["header"]["independent_sources_count"] >= 2
-        assert data2["header"]["overall_status"] == "Safe"
+        # The post is Thai and the fetched official page is English. The tool
+        # now asks for human review instead of treating cross-language fields as exact matches.
+        assert data2["header"]["overall_status"] == "Unsure"
         assert "พบแหล่งข้อมูลอิสระ" in data2["header"]["coverage_text"]
         assert data2["section_b"]["found"] is True
         assert len(data2["section_b"]["comparison_rows"]) == 4
+        assert {row["status"] for row in data2["section_b"]["comparison_rows"]} == {"needs_review"}
         assert len(data2["section_c"]) >= 2
         assert data2["section_a"]["poster_type"] == "known_agency_or_aggregator"
 
