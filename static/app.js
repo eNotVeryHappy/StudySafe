@@ -5,6 +5,7 @@
   let activeTab = "text";
   let demosData = [];
   let demoMode = false;
+  let checkRequestController = null;
 
   const I18N = {
     th: {
@@ -42,6 +43,7 @@
       call1441: "โทร 1441 สายด่วนแจ้งกลโกงออนไลน์",
       whatNext: "ต้องทำอะไรต่อ",
       seeEvidence: "ดูหลักฐาน",
+      officialSourceButton: "เปิดหน้าเว็บทุนทางการ",
       secA: "ใครเป็นคนโพสต์",
       lblPosterName: "ชื่อผู้โพสต์ / เพจ",
       lblPosterDomain: "เว็บ / บัญชี",
@@ -93,6 +95,7 @@
       call1441: "Call 1441 scam hotline",
       whatNext: "What to do next",
       seeEvidence: "See the evidence",
+      officialSourceButton: "Open official scholarship page",
       secA: "Who posted this",
       lblPosterName: "Poster / page name",
       lblPosterDomain: "Website / account",
@@ -243,6 +246,25 @@
   function runDemo(index) {
     const demo = demosData[index];
     if (!demo) return;
+    if (checkRequestController) {
+      checkRequestController.abort();
+      checkRequestController = null;
+    }
+    el("btn-submit").disabled = false;
+    stopProgress(false);
+    hideError();
+    el("result-card").classList.add("hidden");
+    el("result-actions").replaceChildren();
+    el("report-container").classList.add("hidden");
+    el("source-image-card").classList.add("hidden");
+    el("source-image").src = "";
+    el("source-image-link").href = "#";
+    el("report-top-button").href = "/report";
+    el("input-text").value = "";
+    el("input-url").value = "";
+    clearScreenshotFile();
+    el("demo-menu").classList.add("hidden");
+    el("btn-demo-toggle").setAttribute("aria-expanded", "false");
     if (demo.input_type === "url") {
       switchTab("url");
       el("input-url").value = demo.url || "";
@@ -368,7 +390,7 @@
   }
 
   // ---------- Result card ----------
-  function showResultCard({ status, label, reason, meta, eyebrow, detailsTarget, lang }) {
+  function showResultCard({ status, label, reason, meta, eyebrow, detailsTarget, officialUrl, lang }) {
     const s = I18N[lang] || t();
     const card = el("result-card");
     const style = STATUS_STYLE[status] || STATUS_STYLE.not_enough_evidence;
@@ -400,6 +422,16 @@
       }
     });
     actions.appendChild(next);
+
+    if (officialUrl) {
+      const officialLink = document.createElement("a");
+      officialLink.href = officialUrl;
+      officialLink.target = "_blank";
+      officialLink.rel = "noopener noreferrer";
+      officialLink.className = "inline-flex items-center justify-center min-h-11 px-4 rounded-lg bg-[#D4AF37] text-[#14213D] hover:bg-[#C5A12F] font-semibold focus:outline-2 focus:outline-offset-2 focus:outline-[#14213D]";
+      officialLink.textContent = s.officialSourceButton;
+      actions.appendChild(officialLink);
+    }
 
     card.classList.remove("hidden");
     card.scrollIntoView({ behavior: scrollBehavior(), block: "start" });
@@ -554,6 +586,7 @@
       meta: `${data.header.scholarship_name} · ${data.header.coverage_text} · ${data.header.date_checked}`,
       eyebrow: s.eyebrowPost,
       detailsTarget: "report-container",
+      officialUrl: data.section_b.found && data.section_b.verified_source ? data.section_b.url : null,
       lang: data.report_lang,
     });
   }
@@ -573,18 +606,21 @@
 
     btn.disabled = true;
     startProgress();
+    const requestController = new AbortController();
+    checkRequestController = requestController;
     try {
       if (tab === "screenshot") {
         const fd = new FormData();
         fd.append("file", el("input-file").files[0]);
         fd.append("lang", uiLang);
-        resp = await fetch("/api/check/upload", { method: "POST", body: fd });
+        resp = await fetch("/api/check/upload", { method: "POST", body: fd, signal: requestController.signal });
       } else {
         const content = el(`input-${tab}`).value.trim();
         resp = await fetch("/api/check", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({ input_type: tab, content, lang: uiLang }),
+          signal: requestController.signal,
         });
       }
 
@@ -598,10 +634,15 @@
       stopProgress(true);
       renderPostReport(payload);
     } catch (err) {
-      showError(`${s.errNetwork} (${err.message})`);
+      if (err.name !== "AbortError" && checkRequestController === requestController) {
+        showError(`${s.errNetwork} (${err.message})`);
+      }
     } finally {
-      if (!ok) stopProgress(false);
-      btn.disabled = false;
+      if (checkRequestController === requestController) {
+        if (!ok) stopProgress(false);
+        btn.disabled = false;
+        checkRequestController = null;
+      }
     }
   }
 

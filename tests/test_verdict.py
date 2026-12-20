@@ -84,6 +84,8 @@ def test_free_to_apply_does_not_hide_a_deposit_demand():
 
 def test_demo2_real_aggregator_post_still_gets_evidence_found():
     data = _check(DEMOS[1]["content_en"], CHEVENING_RESULTS)
+    assert data["section_b"]["verified_source"] is True
+    assert data["section_b"]["url"] == "https://www.chevening.org/apply/"
     assert data["section_b"]["apply_channel_matches"] is True
     assert data["header"]["overall_status"] == "evidence_found"
     assert data["header"]["overall_status_label"] == "Evidence found"
