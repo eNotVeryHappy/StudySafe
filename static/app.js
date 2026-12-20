@@ -159,7 +159,7 @@
       btn.setAttribute("aria-pressed", on ? "true" : "false");
       btn.className =
         "lang-btn min-h-11 min-w-11 px-3 text-sm font-medium rounded-md " +
-        (on ? "bg-[#4A3F35] text-[#FFFDF9]" : "text-[#3E352E] hover:bg-[#EDE4D7]");
+        (on ? "bg-[#233D91] text-[#FFFFFF]" : "text-[#1F2D5C] hover:bg-[#E1E8F7]");
     });
 
     updateSubmitLabel();
@@ -180,7 +180,7 @@
       btn.tabIndex = on ? 0 : -1;
       btn.className =
         "tab-btn min-h-11 px-2 text-sm font-medium rounded-md " +
-        (on ? "bg-[#FFFDF9] text-[#2C2520] shadow-sm ring-1 ring-[#8C7B6B]" : "text-[#3E352E] hover:bg-[#EDE4D7]");
+        (on ? "bg-[#FFFFFF] text-[#14213D] shadow-sm ring-1 ring-[#6B79A8]" : "text-[#1F2D5C] hover:bg-[#E1E8F7]");
       el(`panel-${name}`).classList.toggle("hidden", !on);
       if (on && focus) btn.focus();
     });
@@ -209,7 +209,7 @@
     demosData.forEach((demo, i) => {
       const b = document.createElement("button");
       b.type = "button";
-      b.className = "min-h-11 px-3 text-sm font-medium rounded-lg border border-[#8C7B6B] bg-[#F5EFE6] hover:bg-[#EDE4D7] text-[#2C2520]";
+      b.className = "min-h-11 px-4 text-sm font-medium rounded-full border border-[#6B79A8] bg-[#EEF2FB] hover:bg-[#E1E8F7] text-[#14213D]";
       b.textContent = uiLang === "en" ? demo.label_en : demo.label_th;
       b.title = uiLang === "en" ? demo.description_en : demo.description_th;
       b.addEventListener("click", () => runDemo(i));
@@ -257,9 +257,9 @@
         li.className =
           "pl-6 relative before:absolute before:left-0 " +
           (i < idx
-            ? "before:content-['✓'] text-[#2C2520]"
+            ? "before:content-['✓'] text-[#14213D]"
             : i === idx
-              ? "before:content-['●'] font-semibold text-[#2C2520]"
+              ? "before:content-['●'] font-semibold text-[#14213D]"
               : "before:content-['○']");
       });
     };
@@ -333,13 +333,13 @@
     a.href = url;
     a.target = "_blank";
     a.rel = "noopener noreferrer";
-    a.className = cls || "text-[#7C5C3E] underline font-medium break-all";
+    a.className = cls || "text-[#233D91] underline font-medium break-all";
     a.textContent = text;
     return a;
   }
   function emptyNote(container, text) {
     const p = document.createElement("p");
-    p.className = "text-[#6B5E53]";
+    p.className = "text-[#4A5578]";
     p.textContent = text;
     container.appendChild(p);
   }
@@ -405,18 +405,18 @@
     if (!data.section_c || data.section_c.length === 0) emptyNote(cList, s.secCEmpty);
     (data.section_c || []).forEach((item) => {
       const card = document.createElement("div");
-      card.className = "p-3 rounded-lg border border-[#E8E0D5] bg-[#F5EFE6] space-y-1";
+      card.className = "p-3 rounded-lg border border-[#DCE3F2] bg-[#EEF2FB] space-y-1";
       const top = document.createElement("div");
       top.className = "flex flex-wrap items-center justify-between gap-2";
-      top.appendChild(link(item.url, item.title, "font-medium text-[#7C5C3E] underline"));
+      top.appendChild(link(item.url, item.title, "font-medium text-[#233D91] underline"));
       const badge = document.createElement("span");
-      badge.className = "px-2 py-0.5 text-sm font-medium rounded bg-[#E8E0D5] text-[#2C2520]";
+      badge.className = "px-2 py-0.5 text-sm font-medium rounded bg-[#DCE3F2] text-[#14213D]";
       badge.textContent = item.source_type_label || item.source_type;
       top.appendChild(badge);
       card.appendChild(top);
       if (item.snippet) {
         const snip = document.createElement("p");
-        snip.className = "text-sm text-[#3E352E]";
+        snip.className = "text-sm text-[#1F2D5C]";
         snip.textContent = item.snippet;
         card.appendChild(snip);
       }
