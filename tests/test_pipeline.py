@@ -74,6 +74,20 @@ def test_official_apply_url_requires_verified_domain():
     assert find_official_apply_url(links, ["chevening.org"]) == "https://apply.chevening.org/start"
     assert find_official_apply_url([], ["chevening.org"], "https://chevening.org/scholarships/") is None
     assert find_official_apply_url([], ["chevening.org"], "https://chevening.org/apply/") == "https://chevening.org/apply/"
+    assert find_official_apply_url(
+        [],
+        ["chevening.org"],
+        "https://chevening.org/scholarships/",
+        "Apply at https://www.chevening.org/apply/",
+        ["https://www.chevening.org/apply/"],
+    ) == "https://www.chevening.org/apply/"
+    assert find_official_apply_url(
+        [],
+        ["chevening.org"],
+        "https://chevening.org/scholarships/",
+        "Apply at https://chevening-apply.example/",
+        ["https://chevening-apply.example/"],
+    ) is None
 
 
 def test_ssrf_blocks_private_loopback_and_schemes():

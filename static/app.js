@@ -26,7 +26,7 @@
       dropzonePrompt: "เลือกไฟล์ ลากมาวางที่นี่ หรือกด Ctrl+V / ⌘V เพื่อวางภาพหน้าจอ",
       clearFile: "ล้างภาพ",
       reportButton: "รายงานผล / ส่งหลักฐาน",
-      officialSourceButton: "สมัครบนเว็บไซต์ทางการของทุน",
+      officialSourceButton: "เปิดหน้าสมัครทางการ",
       sourceImageTitle: "ภาพจากหน้าเว็บไซต์ทุนที่ยืนยันโดเมนแล้ว",
       sourceImageNote: "ใช้เพื่อประกอบบริบทเท่านั้น ไม่ได้ยืนยันข้อเสนอทุนนี้",
       sourceImageLink: "ดูหน้าแหล่งข้อมูล",
@@ -78,7 +78,7 @@
       dropzonePrompt: "Choose an image, drop it here, or press Ctrl+V / ⌘V to paste a screenshot.",
       clearFile: "Clear image",
       reportButton: "Report this result / submit evidence",
-      officialSourceButton: "Apply on official scholarship site",
+      officialSourceButton: "Open official application",
       sourceImageTitle: "Image from the verified official scholarship page",
       sourceImageNote: "Context only; this image does not verify the scholarship offer.",
       sourceImageLink: "View source page",
@@ -235,7 +235,10 @@
       const b = document.createElement("button");
       b.type = "button";
       b.className = "min-h-11 px-4 text-sm font-medium rounded-full border border-[#6B79A8] bg-[#EEF2FB] hover:bg-[#E1E8F7] text-[#14213D]";
-      b.textContent = uiLang === "en" ? demo.label_en : demo.label_th;
+      const label = uiLang === "en" ? demo.label_en : demo.label_th;
+      b.textContent = uiLang === "en"
+        ? label.replace(/^Demo \d+/, `Demo ${i + 1}`)
+        : label.replace(/^ตัวอย่างที่ \d+/, `ตัวอย่างที่ ${i + 1}`);
       b.title = uiLang === "en" ? demo.description_en : demo.description_th;
       b.addEventListener("click", () => runDemo(i));
       menu.appendChild(b);

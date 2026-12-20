@@ -175,6 +175,8 @@ def find_official_apply_url(
     page_links: list[dict[str, str]],
     official_domains: list[str],
     source_url: str | None = None,
+    post_how_to_apply: str | None = None,
+    post_urls: list[str] | None = None,
 ) -> str | None:
     """Choose a likely apply link only when its HTTPS destination stays on an official domain."""
     candidates: list[tuple[int, str]] = []
@@ -188,6 +190,20 @@ def find_official_apply_url(
             and re.search(r"(?:^|/)(?:apply(?:-now)?|applications?)(?:/|$)", source.path, re.IGNORECASE)
         ):
             candidates.append((4, source_url))
+
+    source_post_urls = {url.rstrip(".,;:") for url in (post_urls or [])}
+    for url in re.findall(r"https?://[^\s<>\]\[\)\}\"']+", post_how_to_apply or ""):
+        url = url.rstrip(".,;:")
+        if url not in source_post_urls:
+            continue
+        parsed = urlparse(url)
+        domain = extract_domain(url)
+        if (
+            parsed.scheme == "https"
+            and domain
+            and any(_domain_matches(domain, official_domain) for official_domain in official_domains)
+        ):
+            candidates.append((2, url))
 
     for item in page_links:
         url = item.get("url", "").strip()
@@ -461,7 +477,13 @@ async def search_independent_sources(
         page_image_url=fetch_res.page_image_url if verified else None,
         page_image_alt=fetch_res.page_image_alt if verified else None,
         official_apply_url=(
-            find_official_apply_url(fetch_res.page_links, official_domains, off_url)
+            find_official_apply_url(
+                fetch_res.page_links,
+                official_domains,
+                off_url,
+                extracted.how_to_apply,
+                extracted.urls_mentioned,
+            )
             if verified
             else None
         ),
