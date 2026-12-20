@@ -24,11 +24,8 @@
       hintFile: "ไม่เก็บรูปหลังตรวจเสร็จ ควรปิดชื่อ เบอร์โทร และเลขบัตรก่อนอัปโหลด",
       dropzonePrompt: "เลือกไฟล์ ลากมาวางที่นี่ หรือกด Ctrl+V / ⌘V เพื่อวางภาพหน้าจอ",
       clearFile: "ล้างภาพ",
-      reportButton: "รายงาน",
+      reportButton: "รายงานผลหรือนำส่งหลักฐาน",
       applicationTitle: "ช่องทางสมัครจากโพสต์",
-      evidenceTitle: "รายงานผลหรือนำส่งหลักฐาน",
-      evidenceNote: "ข้อมูลที่ส่งจะได้รับการตรวจสอบก่อนนำไปใช้",
-      evidenceButton: "รายงาน / ส่งหลักฐาน",
       submit: "ตรวจหลักฐาน",
       demoToggle: "ลองตัวอย่าง",
       steps: ["กำลังอ่านโพสต์", "กำลังค้นหาแหล่งทางการ", "กำลังสรุปผล"],
@@ -75,11 +72,8 @@
       hintFile: "Images are not kept after the check. Cover names, phone numbers and ID numbers before uploading.",
       dropzonePrompt: "Choose an image, drop it here, or press Ctrl+V / ⌘V to paste a screenshot.",
       clearFile: "Clear image",
-      reportButton: "Report",
+      reportButton: "Report this result or submit evidence",
       applicationTitle: "Application links from the post",
-      evidenceTitle: "Report this result or submit evidence",
-      evidenceNote: "Submissions are reviewed before use and do not automatically verify a source.",
-      evidenceButton: "Report / Submit Evidence",
       submit: "Check evidence",
       demoToggle: "Try an example",
       steps: ["Reading the post", "Searching official sources", "Summarising"],
@@ -151,9 +145,6 @@
     "th-official": "thOfficial",
     "report-top-button": "reportButton",
     "application-title": "applicationTitle",
-    "report-evidence-title": "evidenceTitle",
-    "report-evidence-note": "evidenceNote",
-    "report-evidence-link": "evidenceButton",
   };
 
   const el = (id) => document.getElementById(id);
@@ -175,7 +166,6 @@
     Object.entries(STATIC_TEXT).forEach(([id, key]) => setText(id, s[key]));
     const reportHref = `/report?lang=${lang}`;
     el("report-top-button").href = reportHref;
-    el("report-evidence-link").href = reportHref;
 
     ["th", "en"].forEach((code) => {
       const btn = el(`btn-lang-${code}`);
@@ -447,7 +437,7 @@
       scholarship: data.header.scholarship_name || "",
       source_url: data.section_b.url || "",
     });
-    el("report-evidence-link").href = `/report?${evidenceQuery.toString()}`;
+    el("report-top-button").href = `/report?${evidenceQuery.toString()}`;
 
     // What we found
     const dList = clearList("sec-d-list");
