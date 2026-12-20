@@ -120,6 +120,31 @@ def _is_social_domain(domain: str) -> bool:
     return any(domain == d or domain.endswith("." + d) for d in SOCIAL_WALL_DOMAINS)
 
 
+def _extract_page_image(soup: BeautifulSoup, page_url: str) -> tuple[str | None, str | None]:
+    """Read the page's declared preview image; the caller decides whether to display it."""
+    image_value = None
+    for key, attr in (("property", "og:image"), ("name", "twitter:image")):
+        tag = soup.find("meta", attrs={key: attr})
+        if tag and tag.get("content"):
+            image_value = str(tag["content"]).strip()
+            break
+    if not image_value:
+        return None, None
+
+    image_url = urljoin(page_url, image_value)
+    parsed = urlparse(image_url)
+    if parsed.scheme not in ("http", "https") or not parsed.hostname:
+        return None, None
+
+    image_alt = None
+    for key, attr in (("property", "og:image:alt"), ("name", "twitter:image:alt")):
+        tag = soup.find("meta", attrs={key: attr})
+        if tag and tag.get("content"):
+            image_alt = str(tag["content"]).strip()[:240]
+            break
+    return image_url, image_alt
+
+
 async def fetch_url(url: str) -> FetchResult:
     """Fetch a URL safely (SSRF-protected), served from the saved demo cache when demo mode is on."""
     key = url.strip()
@@ -198,6 +223,7 @@ async def _fetch_url_live(url: str) -> FetchResult:
             soup = BeautifulSoup(html, "html.parser")
 
             title = soup.title.string.strip() if soup.title and soup.title.string else None
+            page_image_url, page_image_alt = _extract_page_image(soup, current_url)
 
             for tag in soup(["script", "style", "noscript", "svg"]):
                 tag.decompose()
@@ -229,6 +255,8 @@ async def _fetch_url_live(url: str) -> FetchResult:
                 domain=domain,
                 final_url=current_url,
                 social_handle=social_handle,
+                page_image_url=page_image_url,
+                page_image_alt=page_image_alt,
             )
 
     except httpx.TimeoutException:

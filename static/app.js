@@ -26,6 +26,9 @@
       clearFile: "ล้างภาพ",
       reportButton: "รายงานผล / ส่งหลักฐาน",
       applicationTitle: "ช่องทางสมัครจากโพสต์",
+      sourceImageTitle: "ภาพจากหน้าเว็บไซต์ทุนที่ยืนยันโดเมนแล้ว",
+      sourceImageNote: "ใช้เพื่อประกอบบริบทเท่านั้น ไม่ได้ยืนยันข้อเสนอทุนนี้",
+      sourceImageLink: "ดูหน้าแหล่งข้อมูล",
       submit: "ตรวจหลักฐาน",
       demoToggle: "ลองตัวอย่าง",
       steps: ["กำลังอ่านโพสต์", "กำลังค้นหาแหล่งทางการ", "กำลังสรุปผล"],
@@ -74,6 +77,9 @@
       clearFile: "Clear image",
       reportButton: "Report this result / submit evidence",
       applicationTitle: "Application links from the post",
+      sourceImageTitle: "Image from the verified official scholarship page",
+      sourceImageNote: "Context only; this image does not verify the scholarship offer.",
+      sourceImageLink: "View source page",
       submit: "Check evidence",
       demoToggle: "Try an example",
       steps: ["Reading the post", "Searching official sources", "Summarising"],
@@ -145,6 +151,9 @@
     "th-official": "thOfficial",
     "report-top-button": "reportButton",
     "application-title": "applicationTitle",
+    "source-image-title": "sourceImageTitle",
+    "source-image-note": "sourceImageNote",
+    "source-image-link": "sourceImageLink",
   };
 
   const el = (id) => document.getElementById(id);
@@ -426,6 +435,29 @@
   function renderPostReport(data) {
     const s = I18N[data.report_lang] || t();
     el("report-container").classList.remove("hidden");
+
+    const sourceImage = data.section_e.source_image;
+    const imageCard = el("source-image-card");
+    const image = el("source-image");
+    image.classList.add("hidden");
+    imageCard.classList.add("hidden");
+    if (sourceImage && sourceImage.image_url && sourceImage.source_url) {
+      const imageParams = new URLSearchParams({
+        image_url: sourceImage.image_url,
+        source_url: sourceImage.source_url,
+      });
+      image.src = `/api/source-image?${imageParams.toString()}`;
+      image.alt = sourceImage.alt || s.sourceImageTitle;
+      image.onload = () => {
+        image.classList.remove("hidden");
+        imageCard.classList.remove("hidden");
+      };
+      image.onerror = () => imageCard.classList.add("hidden");
+      el("source-image-link").href = sourceImage.source_url;
+    } else {
+      image.src = "";
+      imageCard.classList.add("hidden");
+    }
 
     const appLinks = el("application-links");
     appLinks.innerHTML = "";

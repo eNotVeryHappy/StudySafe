@@ -413,5 +413,7 @@ async def search_independent_sources(
         note=note,
         apply_channel_matches=apply_matches,
         official_domains=official_domains,
+        page_image_url=fetch_res.page_image_url if verified else None,
+        page_image_alt=fetch_res.page_image_alt if verified else None,
     )
     return section_b, track_record[:6]

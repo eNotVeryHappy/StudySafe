@@ -13,13 +13,45 @@ from fastapi.testclient import TestClient
 from app.main import app
 from app.models import FetchResult
 from app.pipeline.extractor import detect_language, extract_scholarship_info
-from app.pipeline.fetcher import validate_url_safe
+from app.pipeline.fetcher import _extract_page_image, validate_url_safe
 from app.pipeline.poster import classify_poster
 from app.pipeline.searcher import classify_source_type, is_independent_source
 
 DEMOS_PATH = Path(__file__).resolve().parent.parent / "app" / "data" / "demo_posts.json"
 with DEMOS_PATH.open("r", encoding="utf-8") as fh:
     DEMOS = json.load(fh)["demos"]
+
+
+def test_extract_page_image_resolves_official_page_metadata():
+    from bs4 import BeautifulSoup
+
+    soup = BeautifulSoup(
+        '<meta property="og:image" content="/media/scholarship.webp">'
+        '<meta property="og:image:alt" content="Previous scholarship recipients">',
+        "html.parser",
+    )
+    image_url, image_alt = _extract_page_image(soup, "https://www.chevening.org/scholarships/")
+    assert image_url == "https://www.chevening.org/media/scholarship.webp"
+    assert image_alt == "Previous scholarship recipients"
+
+
+def test_extract_page_image_rejects_non_web_urls():
+    from bs4 import BeautifulSoup
+
+    soup = BeautifulSoup('<meta property="og:image" content="data:image/png;base64,abc">', "html.parser")
+    assert _extract_page_image(soup, "https://www.chevening.org/scholarships/") == (None, None)
+
+
+def test_source_image_proxy_rejects_unverified_sources_without_fetching():
+    client = TestClient(app)
+    response = client.get(
+        "/api/source-image",
+        params={
+            "image_url": "https://example.net/scholarship.png",
+            "source_url": "https://example.net/scholarships/",
+        },
+    )
+    assert response.status_code == 404
 
 
 def test_ssrf_blocks_private_loopback_and_schemes():

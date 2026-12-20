@@ -36,6 +36,8 @@ class FetchResult(BaseModel):
     login_wall: bool = False
     error: str | None = None
     ocr_engine: str | None = None
+    page_image_url: str | None = None
+    page_image_alt: str | None = None
 
 
 class ExtractedScholarship(BaseModel):
@@ -94,6 +96,8 @@ class OfficialSourceResult(BaseModel):
     # False: at least one apply link points somewhere else. None: nothing to compare.
     apply_channel_matches: bool | None = None
     official_domains: list[str] = Field(default_factory=list)
+    page_image_url: str | None = None
+    page_image_alt: str | None = None
 
 
 OverallStatus = Literal["evidence_found", "not_enough_evidence", "warning_signs"]
@@ -117,6 +121,7 @@ class ReportHeader(BaseModel):
 class SectionE(BaseModel):
     official_links: list[dict[str, str]] = Field(default_factory=list)
     application_links: list[dict[str, str]] = Field(default_factory=list)
+    source_image: dict[str, str] | None = None
     aoc_1441: dict[str, str] = Field(default_factory=dict)
     guidance: list[str] = Field(default_factory=list)
 

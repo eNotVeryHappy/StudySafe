@@ -239,6 +239,14 @@ def build_report(
             )
             seen_e.add(item.url)
 
+    source_image = None
+    if section_b.verified_source and section_b.url and section_b.page_image_url:
+        source_image = {
+            "image_url": section_b.page_image_url,
+            "source_url": section_b.url,
+            "alt": section_b.page_image_alt or section_b.title or "Image from the official scholarship page",
+        }
+
     # These URLs come from the untrusted post. Keep them separate from official
     # sources and label them clearly so users can verify before applying.
     application_links: list[dict[str, str]] = []
@@ -296,6 +304,7 @@ def build_report(
         section_e=SectionE(
             official_links=official_links[:5],
             application_links=application_links[:5],
+            source_image=source_image,
             aoc_1441=aoc_1441,
             guidance=guidance,
         ),

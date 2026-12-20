@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import base64
+import asyncio
 import io
 import json
 import os
@@ -10,19 +11,20 @@ from typing import Literal
 from urllib.parse import urlparse
 from uuid import uuid4
 
+import httpx
 from dotenv import load_dotenv
 from fastapi import FastAPI, File, Form, HTTPException, UploadFile
-from fastapi.responses import FileResponse
+from fastapi.responses import FileResponse, Response
 from fastapi.staticfiles import StaticFiles
 from PIL import Image
 
 from app.models import CheckRequest, EvidenceReport, FetchResult
 from app.pipeline import demo_cache
 from app.pipeline.extractor import extract_scholarship_info
-from app.pipeline.fetcher import extract_text_from_image, fetch_url
+from app.pipeline.fetcher import extract_domain, extract_text_from_image, fetch_url, validate_url_safe
 from app.pipeline.poster import identify_poster
 from app.pipeline.report import build_report
-from app.pipeline.searcher import search_independent_sources
+from app.pipeline.searcher import is_verified_source, search_independent_sources
 
 load_dotenv()
 
@@ -32,7 +34,9 @@ DEMOS_PATH = Path(__file__).resolve().parent / "data" / "demo_posts.json"
 SUBMISSIONS_DB_PATH = Path(os.getenv("SUBMISSIONS_DB_PATH", str(Path(__file__).resolve().parent / "data" / "submissions.sqlite3")))
 MAX_EVIDENCE_FILES = 4
 MAX_EVIDENCE_BYTES = 5 * 1024 * 1024
+MAX_SOURCE_IMAGE_BYTES = 3 * 1024 * 1024
 ALLOWED_EVIDENCE_TYPES = {"image/png", "image/jpeg", "image/webp"}
+ALLOWED_SOURCE_IMAGE_TYPES = {"image/png", "image/jpeg", "image/webp"}
 
 app = FastAPI(
     title="StudySafe",
@@ -78,6 +82,61 @@ async def report_page() -> FileResponse:
 @app.get("/health")
 async def health() -> dict[str, str]:
     return {"status": "ok"}
+
+
+@app.get("/api/source-image")
+async def get_official_source_image(image_url: str, source_url: str) -> Response:
+    """Proxy a small image only from the same curated domain as a verified source page."""
+    if demo_cache.is_demo_mode():
+        raise HTTPException(status_code=404, detail="Source images are unavailable in offline demo mode.")
+    source_domain = extract_domain(source_url)
+    image_domain = extract_domain(image_url)
+    if not source_domain or not is_verified_source(source_url) or image_domain != source_domain:
+        raise HTTPException(status_code=404, detail="No verified source image is available.")
+
+    is_safe, _ = await asyncio.to_thread(validate_url_safe, image_url)
+    if not is_safe:
+        raise HTTPException(status_code=404, detail="No verified source image is available.")
+
+    try:
+        async with httpx.AsyncClient(timeout=8.0, follow_redirects=False) as client:
+            async with client.stream("GET", image_url, headers={"User-Agent": "StudySafe/0.1"}) as upstream:
+                if upstream.status_code != 200:
+                    raise HTTPException(status_code=404, detail="Source image is unavailable.")
+                media_type = upstream.headers.get("content-type", "").split(";", 1)[0].lower()
+                if media_type not in ALLOWED_SOURCE_IMAGE_TYPES:
+                    raise HTTPException(status_code=415, detail="Source did not provide a supported image.")
+                content_length = upstream.headers.get("content-length")
+                if content_length and int(content_length) > MAX_SOURCE_IMAGE_BYTES:
+                    raise HTTPException(status_code=413, detail="Source image is too large.")
+                chunks: list[bytes] = []
+                total = 0
+                async for chunk in upstream.aiter_bytes():
+                    total += len(chunk)
+                    if total > MAX_SOURCE_IMAGE_BYTES:
+                        raise HTTPException(status_code=413, detail="Source image is too large.")
+                    chunks.append(chunk)
+    except HTTPException:
+        raise
+    except (httpx.HTTPError, ValueError) as exc:
+        raise HTTPException(status_code=502, detail="Could not load the source image.") from exc
+
+    image_bytes = b"".join(chunks)
+    try:
+        with Image.open(io.BytesIO(image_bytes)) as image:
+            if image.width * image.height > 25_000_000:
+                raise HTTPException(status_code=413, detail="Source image dimensions are too large.")
+            image.verify()
+    except HTTPException:
+        raise
+    except Exception as exc:
+        raise HTTPException(status_code=415, detail="Source image is invalid.") from exc
+
+    return Response(
+        content=image_bytes,
+        media_type=media_type,
+        headers={"Cache-Control": "public, max-age=3600", "X-Content-Type-Options": "nosniff"},
+    )
 
 
 @app.get("/api/demos")

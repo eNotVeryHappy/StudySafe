@@ -29,6 +29,8 @@ CHEVENING_FETCH = FetchResult(
     page_title="Chevening Scholarships | Official Site",
     domain="chevening.org",
     final_url="https://www.chevening.org/apply/",
+    page_image_url="https://www.chevening.org/media/scholars.webp",
+    page_image_alt="Chevening scholars",
 )
 
 
@@ -85,6 +87,11 @@ def test_demo2_real_aggregator_post_still_gets_evidence_found():
     assert data["section_b"]["apply_channel_matches"] is True
     assert data["header"]["overall_status"] == "evidence_found"
     assert data["header"]["overall_status_label"] == "Evidence found"
+    assert data["section_e"]["source_image"] == {
+        "image_url": "https://www.chevening.org/media/scholars.webp",
+        "source_url": "https://www.chevening.org/apply/",
+        "alt": "Chevening scholars",
+    }
 
 
 def test_thai_labels_and_no_safe_wording_anywhere_in_output():
