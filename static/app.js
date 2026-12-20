@@ -38,6 +38,7 @@
       errEmpty: "กรุณาวางลิงก์หรือข้อความที่ต้องการตรวจ",
       errNoFile: "กรุณาเลือกรูปหน้าจอก่อน",
       errRequest: "ตรวจไม่สำเร็จ",
+      errUrlFetch: "เปิดลิงก์นี้ไม่ได้ เช่น โพสต์ Facebook ที่ต้องล็อกอิน หรือเว็บที่ไม่มีอยู่จริง ให้คัดลอกข้อความโพสต์มาวางในแท็บ \"วางข้อความโพสต์\" หรือแนบรูปหน้าจอแทน",
       errNetwork: "เชื่อมต่อเซิร์ฟเวอร์ไม่ได้",
       eyebrowPost: "ผลตรวจโพสต์",
       call1441: "โทร 1441 สายด่วนแจ้งกลโกงออนไลน์",
@@ -90,6 +91,7 @@
       errEmpty: "Please enter a link or text to check.",
       errNoFile: "Please choose a screenshot first.",
       errRequest: "The check did not finish",
+      errUrlFetch: "We could not open this link (for example a Facebook post that needs a login, or a site that does not exist). Copy the post's text into \"Paste post text\", or attach a screenshot instead.",
       errNetwork: "Could not reach the server",
       eyebrowPost: "Post check result",
       call1441: "Call 1441 scam hotline",
@@ -493,7 +495,10 @@
 
     const appLinks = el("application-links");
     appLinks.innerHTML = "";
-    const applications = data.section_e.application_links || [];
+    // Links pasted in the post are offered only when independent evidence was found.
+    // A link from a risky or unconfirmed post must never be one click away.
+    const applications =
+      data.header.overall_status === "evidence_found" ? data.section_e.application_links || [] : [];
     el("application-actions").classList.toggle("hidden", applications.length === 0);
     applications.forEach((item) => appLinks.appendChild(link(item.url, item.label || item.url, "inline-flex min-h-11 items-center rounded-lg border border-[#6B79A8] px-4 text-sm font-medium text-[#233D91] underline")));
     const evidenceQuery = new URLSearchParams({
@@ -626,6 +631,10 @@
 
       const payload = await resp.json();
       if (!resp.ok) {
+        if (tab === "url" && resp.status === 422) {
+          showError(s.errUrlFetch);
+          return;
+        }
         const detail = payload?.detail?.message || payload?.detail;
         showError(`${s.errRequest}${typeof detail === "string" ? `: ${detail}` : ""}`);
         return;
@@ -677,7 +686,8 @@
     const [cfg, demos] = await Promise.all([loadJSON("/api/config"), loadJSON("/api/demos")]);
     demoMode = !!(cfg && cfg.demo_mode);
     el("demo-banner").classList.toggle("hidden", !demoMode);
-    demosData = (demos && demos.demos) || [];
+    // Demo 4 points at a site that no longer resolves, so it only shows an error: keep it out of the menu.
+    demosData = ((demos && demos.demos) || []).filter((d) => d.id !== "demo_4");
     applyLanguage(uiLang);
   }
 

@@ -16,6 +16,8 @@
       message: "What should we review?",
       images: "Attach evidence images (up to 4, 5 MB each)",
       submit: "Submit for review",
+      privacyNote: "What we keep: the details and images you send, and your email if you give one. We use them only to review this report and contact you about it. Do not include ID card, passport or bank account numbers; cover them in images.",
+      privacyConsent: "I agree to StudySafe keeping this information to review my report.",
       sending: "Submitting…",
       success: "Submitted and pending review.",
       invalidFiles: "Attach at most 4 PNG, JPG, or WEBP images, each no larger than 5 MB.",
@@ -37,6 +39,8 @@
       message: "ต้องการให้ตรวจสอบเรื่องใด",
       images: "แนบภาพหลักฐาน (สูงสุด 4 ภาพ ภาพละ 5 MB)",
       submit: "ส่งเพื่อตรวจสอบ",
+      privacyNote: "ข้อมูลที่เราเก็บ: รายละเอียดและรูปที่คุณส่ง และอีเมลถ้าคุณใส่ไว้ เราใช้เพื่อตรวจสอบรายงานนี้และติดต่อกลับเรื่องรายงานนี้เท่านั้น อย่าใส่เลขบัตรประชาชน พาสปอร์ต หรือเลขบัญชีธนาคาร และปิดข้อมูลเหล่านี้ในรูปก่อนส่ง",
+      privacyConsent: "ฉันยินยอมให้ StudySafe เก็บข้อมูลนี้เพื่อตรวจสอบรายงานของฉัน",
       sending: "กำลังส่ง…",
       success: "ส่งแล้วและอยู่ระหว่างรอตรวจสอบ",
       invalidFiles: "แนบภาพ PNG, JPG หรือ WEBP ได้สูงสุด 4 ภาพ ภาพละไม่เกิน 5 MB",
@@ -63,6 +67,8 @@
   el("message-label").textContent = t.message;
   el("images-label").textContent = t.images;
   el("submit-button").textContent = t.submit;
+  el("privacy-note").textContent = t.privacyNote;
+  el("privacy-consent-label").textContent = t.privacyConsent;
   el("scholarship-name").value = params.get("scholarship") || "";
   el("source-url").value = params.get("source_url") || "";
 

@@ -53,6 +53,13 @@
         <input id="evidence-images" type="file" accept="image/png,image/jpeg,image/webp" multiple class="block w-full text-sm text-[#4A5578] file:mr-4 file:min-h-11 file:rounded-lg file:border file:border-[#6B79A8] file:bg-[#EEF2FB] file:px-4 file:text-sm file:font-medium file:text-[#14213D]" />
         <p id="file-list" class="mt-1 text-sm text-[#4A5578]"></p>
       </div>
+      <div class="rounded-lg border border-[#C9D4EE] bg-[#EEF2FB] p-3 space-y-2">
+        <p id="privacy-note" class="text-sm text-[#1F2D5C]">What we keep: the details and images you send, and your email if you give one. We use them only to review this report and contact you about it. Do not include ID card, passport or bank account numbers; cover them in images.</p>
+        <label class="flex items-start gap-2 text-sm font-medium text-[#14213D]">
+          <input id="privacy-consent" type="checkbox" required class="mt-0.5 h-5 w-5 accent-[#233D91]" />
+          <span id="privacy-consent-label">I agree to StudySafe keeping this information to review my report.</span>
+        </label>
+      </div>
       <div class="flex flex-wrap items-center gap-3">
         <button id="submit-button" type="submit" class="min-h-11 px-5 rounded-lg bg-[#233D91] hover:bg-[#1A2E73] text-[#FFFFFF] text-base font-semibold focus:outline-2 focus:outline-offset-2 focus:outline-[#233D91]">Submit for review</button>
         <span id="submit-status" role="status" aria-live="polite" class="text-sm text-[#4A5578]"></span>
