@@ -10,7 +10,8 @@ from fastapi import FastAPI, File, Form, HTTPException, UploadFile
 from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
 
-from app.models import CheckRequest, EvidenceReport, FetchResult
+from app.models import CheckRequest, EvidenceReport, FetchResult, ParentCheckRequest, ParentReport
+from app.pipeline import demo_cache, parent
 from app.pipeline.extractor import extract_scholarship_info
 from app.pipeline.fetcher import extract_text_from_image, fetch_url
 from app.pipeline.poster import identify_poster
@@ -68,6 +69,28 @@ async def health() -> dict[str, str]:
 async def get_demos() -> dict:
     with DEMOS_PATH.open("r", encoding="utf-8") as fh:
         return json.load(fh)
+
+
+@app.get("/api/config")
+async def get_config() -> dict:
+    """Lets the page show the demo-mode banner, so nobody mistakes saved results for live ones."""
+    return {"demo_mode": demo_cache.is_demo_mode()}
+
+
+@app.get("/api/parent-checklist")
+async def get_parent_checklist(lang: Literal["th", "en"] = "th") -> dict:
+    return {"lang": lang, "items": parent.checklist_for(lang)}
+
+
+@app.post("/api/parent-check", response_model=ParentReport)
+async def parent_check(req: ParentCheckRequest) -> ParentReport:
+    story = req.story.strip()
+    if not story:
+        raise HTTPException(status_code=400, detail="Story cannot be empty.")
+    lang = parent.resolve_lang(story, req.lang)
+    facts, search_target = parent.extract_story_facts(story, lang)
+    section_b, _ = await search_independent_sources(search_target, lang)
+    return parent.build_parent_report(story, req.answers, facts, section_b, lang)
 
 
 @app.post("/api/check", response_model=EvidenceReport)

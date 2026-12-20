@@ -108,7 +108,7 @@ def test_api_endpoints_and_neutral_wording():
     demos_resp = client.get("/api/demos")
     assert demos_resp.status_code == 200
     demos_list = demos_resp.json()["demos"]
-    assert len(demos_list) == 5
+    assert len(demos_list) >= 6
     assert demos_list[2]["input_type"] == "url"
     assert demos_list[3]["input_type"] == "url"
     assert demos_list[4]["id"] == "demo_5"

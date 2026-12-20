@@ -52,6 +52,35 @@
       "poster_domain": "dek-d.com",
       "content_en": "ประกาศรับสมัครทุนรัฐบาลไทย (ทุน ก.พ. / OCSC) ประจำปีงบประมาณ 2569\nแชร์โดย: Dek-D.com (https://www.dek-d.com/studyabroad)\nผู้ให้ทุน: สำนักงานคณะกรรมการข้าราชการพลเรือน (สำนักงาน ก.พ. / OCSC)\nมูลค่าทุน: ทุนเต็มจำนวน ครอบคลุมค่าเล่าเรียน ค่าใช้จ่ายรายเดือน และตั๋วเครื่องบินไป-กลับ\nคุณสมบัติ: สัญชาติไทย อายุไม่เกินที่กำหนด และมีผลคะแนนภาษาตามเกณฑ์ ก.พ.\nค่าสมัคร: สมัครผ่านระบบออนไลน์ทางการ ไม่มีค่าดำเนินการล่วงหน้าให้บุคคลทั่วไป\nหมดเขตรับสมัคร: 31 มกราคม 2569\nวิธีสมัคร: สมัครโดยตรงผ่านเว็บไซต์ทางการของสำนักงาน ก.พ. ที่ https://www.ocsc.go.th/",
       "content_th": "ประกาศรับสมัครทุนรัฐบาลไทย (ทุน ก.พ. / OCSC) ประจำปีงบประมาณ 2569\nแชร์โดย: Dek-D.com (https://www.dek-d.com/studyabroad)\nผู้ให้ทุน: สำนักงานคณะกรรมการข้าราชการพลเรือน (สำนักงาน ก.พ. / OCSC)\nมูลค่าทุน: ทุนเต็มจำนวน ครอบคลุมค่าเล่าเรียน ค่าใช้จ่ายรายเดือน และตั๋วเครื่องบินไป-กลับ\nคุณสมบัติ: สัญชาติไทย อายุไม่เกินที่กำหนด และมีผลคะแนนภาษาตามเกณฑ์ ก.พ.\nค่าสมัคร: สมัครผ่านระบบออนไลน์ทางการ ไม่มีค่าดำเนินการล่วงหน้าให้บุคคลทั่วไป\nหมดเขตรับสมัคร: 31 มกราคม 2569\nวิธีสมัคร: สมัครโดยตรงผ่านเว็บไซต์ทางการของสำนักงาน ก.พ. ที่ https://www.ocsc.go.th/"
+    },
+    {
+      "id": "demo_6",
+      "label_en": "Demo 6: Parent gets a LINE from their child",
+      "label_th": "ตัวอย่างที่ 6: แม่ได้ LINE จากลูก",
+      "description_en": "Fictional scene: a child says they won a US scholarship and the family must show 1 million baht. Based on the fake-police pattern in ACSC cases.",
+      "description_th": "ฉากสมมติ: ลูกบอกว่าได้ทุนเรียนอเมริกา ต้องโชว์เงิน 1 ล้านบาท ตามรูปแบบตำรวจปลอมในเคสของ ACSC",
+      "input_type": "parent",
+      "content_th": "ลูกส่ง LINE มาบอกว่าได้ทุนเรียนต่ออเมริกา แต่ต้องโชว์เงินในบัญชี 1 ล้านบาท เพื่อยืนยันกับสถานทูต ลูกบอกว่ามีเจ้าหน้าที่ตำรวจโทรมาช่วยดูเรื่องเอกสาร ต้องโอนเข้าบัญชีค้ำประกันภายในวันนี้ แล้วจะได้เงินคืนหลังได้วีซ่า",
+      "content_en": "My child sent a LINE message saying they won a scholarship to study in the US, but we must show 1 million baht in an account for the embassy. A police officer called to help with the documents. We have to transfer into a guarantee account today and will get it back after the visa.",
+      "answers": {
+        "police_claim": "yes",
+        "transfer_to_prove": "unsure",
+        "secrecy": "yes",
+        "always_on_call": "yes",
+        "isolated": "no",
+        "urgent_today": "yes"
+      }
+    },
+    {
+      "id": "demo_7",
+      "label_en": "Demo 7: Real name, fake apply link",
+      "label_th": "ตัวอย่างที่ 7: ชื่อทุนจริง แต่ลิงก์สมัครปลอม",
+      "description_en": "Fictional post using the real Chevening name with a look-alike apply link. Shows the checker looks at where the post sends you, not just the name.",
+      "description_th": "โพสต์สมมติที่ใช้ชื่อทุน Chevening จริง แต่ลิงก์สมัครเป็นเว็บหน้าตาคล้าย แสดงว่าแอปดูว่าโพสต์พาไปสมัครที่ไหน ไม่ได้ดูแค่ชื่อทุน",
+      "input_type": "text",
+      "poster_domain": "chevening-apply.com",
+      "content_en": "Chevening Scholarships 2026/2027 — UK Government fully funded Master's\nProvider: Chevening (UK FCDO)\nAmount: Full tuition, monthly stipend and return flights\nEligibility: Bachelor's degree and 2 years of work experience\nDeadline: 5 November 2026\nHow to apply: Register at https://chevening-apply.com/th/register",
+      "content_th": "เปิดรับสมัครทุน Chevening Scholarships 2026/2027 ทุนรัฐบาลสหราชอาณาจักร ปริญญาโทเต็มจำนวน\nผู้ให้ทุน: Chevening (UK FCDO)\nมูลค่าทุน: ค่าเล่าเรียนเต็มจำนวน ค่าครองชีพรายเดือน และตั๋วเครื่องบินไป-กลับ\nคุณสมบัติ: จบปริญญาตรี และมีประสบการณ์ทำงานอย่างน้อย 2 ปี\nหมดเขตรับสมัคร: 5 พฤศจิกายน 2569\nวิธีสมัคร: ลงทะเบียนที่ https://chevening-apply.com/th/register"
     }
   ]
 }
