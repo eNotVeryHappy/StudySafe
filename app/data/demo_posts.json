@@ -63,6 +63,16 @@
       "poster_domain": "chevening-apply.com",
       "content_en": "Chevening Scholarships 2026/2027 — UK Government fully funded Master's\nProvider: Chevening (UK FCDO)\nAmount: Full tuition, monthly stipend and return flights\nEligibility: Bachelor's degree and 2 years of work experience\nDeadline: 5 November 2026\nHow to apply: Register at https://chevening-apply.com/th/register",
       "content_th": "เปิดรับสมัครทุน Chevening Scholarships 2026/2027 ทุนรัฐบาลสหราชอาณาจักร ปริญญาโทเต็มจำนวน\nผู้ให้ทุน: Chevening (UK FCDO)\nมูลค่าทุน: ค่าเล่าเรียนเต็มจำนวน ค่าครองชีพรายเดือน และตั๋วเครื่องบินไป-กลับ\nคุณสมบัติ: จบปริญญาตรี และมีประสบการณ์ทำงานอย่างน้อย 2 ปี\nหมดเขตรับสมัคร: 5 พฤศจิกายน 2569\nวิธีสมัคร: ลงทะเบียนที่ https://chevening-apply.com/th/register"
+    },
+    {
+      "id": "demo_7",
+      "label_en": "Demo 7: Overseas job, visa fee",
+      "label_th": "ตัวอย่างที่ 7: งานต่างประเทศ เรียกค่าวีซ่า",
+      "description_en": "Fictional overseas job post modelled on the 2025 Finland fish-packing scam: high pay, no experience, visa and insurance fees up front, contact by LINE.",
+      "description_th": "โพสต์สมมติแบบเดียวกับกลโกงงานแพ็กปลาฟินแลนด์ รายได้สูง ไม่ต้องมีประสบการณ์ เรียกค่าวีซ่าและค่าประกันก่อน ให้ทักไลน์",
+      "input_type": "text",
+      "content_en": "Fish-packing jobs in Finland, earn 80,000 THB a month, no experience needed.\nPay the visa fee of 35,000 THB and insurance of 15,000 THB before you fly.\nVisa guaranteed. Contact us on LINE: @finjob",
+      "content_th": "รับสมัครงานแพ็กปลาฟินแลนด์ รายได้ 80,000 บาท/เดือน ไม่ต้องมีประสบการณ์\nจ่ายค่าวีซ่า 35,000 บาท ค่าประกัน 15,000 บาท ก่อนบิน ได้วีซ่าแน่นอน\nทักไลน์ @finjob"
     }
   ]
 }

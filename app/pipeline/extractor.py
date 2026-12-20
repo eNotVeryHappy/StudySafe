@@ -15,7 +15,8 @@ URL_RE = re.compile(r"https?://[^\s<>\"')\]]+")
 HANDLE_RE = re.compile(r"(?<!\w)@[A-Za-z0-9_.-]{3,}")
 
 UPFRONT_FEE_RE = re.compile(
-    r"(?:ค่าดำเนินการ|ค่ามัดจำ|ค่าจองสิทธิ์|โอนเงิน|processing fee|registration fee|admin fee|deposit|reserve your seat)",
+    r"(?:ค่าดำเนินการ|ค่ามัดจำ|ค่าจองสิทธิ์|โอนเงิน|ค่านายหน้า|ค่าหัวคิว|ค่าวีซ่า|ค่าทำวีซ่า|ค่าประกัน|ค่าเอกสาร|ค่าตั๋ว|"
+    r"processing fee|registration fee|admin fee|deposit|reserve your seat|visa fee|agency fee|placement fee|broker fee)",
     re.IGNORECASE,
 )
 APPLICATION_FEE_POS_RE = re.compile(
@@ -28,18 +29,21 @@ NO_FEE_RE = re.compile(
 )
 # A money demand next to an amount ("โอนค่ามัดจำ 500 บาท", "deposit of $50") is an upfront fee
 # even if the post also says "free to apply" somewhere else.
-_MONEY_WORDS = r"(?:ค่ามัดจำ|ค่าดำเนินการ|ค่าจองสิทธิ์|โอนเงิน|โอน|มัดจำ|deposit|processing fee|registration fee|admin fee|transfer)"
+_MONEY_WORDS = (
+    r"(?:ค่ามัดจำ|ค่าดำเนินการ|ค่าจองสิทธิ์|ค่านายหน้า|ค่าหัวคิว|ค่าวีซ่า|ค่าทำวีซ่า|ค่าประกัน|ค่าเอกสาร|ค่าตั๋ว|"
+    r"โอนเงิน|โอน|มัดจำ|deposit|processing fee|registration fee|admin fee|visa fee|agency fee|placement fee|broker fee|transfer)"
+)
 _AMOUNT = r"(?:[\$£€฿]\s?\d[\d,.]*|\d[\d,.]*\s?(?:บาท|thb|baht|usd|dollars?|฿|k\b))"
 MONEY_DEMAND_WITH_AMOUNT_RE = re.compile(
     rf"(?:{_MONEY_WORDS}[^\n]{{0,40}}?{_AMOUNT}|{_AMOUNT}[^\n]{{0,25}}?{_MONEY_WORDS})",
     re.IGNORECASE,
 )
 GUARANTEE_RE = re.compile(
-    r"(?:การันตี|ได้ทุนแน่นอน|รับทุน\s*100%|guaranteed|100%\s*(?:guaranteed|scholarship|chance))",
+    r"(?:การันตี|ได้ทุนแน่นอน|ได้วีซ่าแน่นอน|ได้งานแน่นอน|ผ่านแน่นอน|รับทุน\s*100%|guaranteed|100%\s*(?:guaranteed|scholarship|chance|visa))",
     re.IGNORECASE,
 )
 PRIVATE_CHAT_RE = re.compile(
-    r"(?:แอดไลน์|ทักแชท|line\s*oa|line\s*id|whatsapp|telegram|\bdm\b|ทัก\s*inbox)",
+    r"(?:แอดไลน์|ทักไลน์|ทักแชท|ติดต่อไลน์|ไลน์\s*:?\s*@|line\s*:?\s*@|line\s*oa|line\s*id|whatsapp|telegram|\bdm\b|ทัก\s*inbox|ติดต่อ\s*inbox)",
     re.IGNORECASE,
 )
 SENSITIVE_ID_RE = re.compile(

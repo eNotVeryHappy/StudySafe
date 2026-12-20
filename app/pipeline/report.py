@@ -25,16 +25,16 @@ def _build_observations(
 
     if "upfront_fee" in flags:
         obs.append(
-            "This post mentions an upfront, processing, or registration fee. Most legitimate government and university scholarships do not charge fees to reserve a seat; confirm directly on the official provider site before paying."
+            "This post asks for money upfront (a processing, deposit, visa, insurance or agency fee). Legitimate scholarships do not charge to reserve a seat, and for overseas jobs, check the agency with Thailand's Department of Employment first; confirm on the official site before paying."
             if lang == "en"
-            else "โพสต์นี้มีการกล่าวถึงค่าดำเนินการ ค่ามัดจำ หรือค่าจองสิทธิ์ โดยทั่วไปทุนรัฐบาลและมหาวิทยาลัยทางการมักไม่เรียกเก็บเงินเพื่อจองสิทธิ์ ควรตรวจสอบกับเว็บไซต์ทางการของผู้ให้ทุนก่อนโอนเงิน"
+            else "โพสต์นี้เรียกเงินล่วงหน้า (เช่น ค่าดำเนินการ ค่ามัดจำ ค่าวีซ่า ค่าประกัน หรือค่านายหน้า) ทุนการศึกษาทางการไม่เก็บเงินเพื่อจองสิทธิ์ และการไปทำงานต่างประเทศควรตรวจกับกรมการจัดหางานก่อน ควรยืนยันกับเว็บไซต์ทางการก่อนโอนเงิน"
         )
 
     if "guaranteed_award" in flags:
         obs.append(
-            "This post uses guaranteed-award language (e.g., '100% guaranteed'). Legitimate scholarships normally select recipients through competitive review."
+            "This post promises a guaranteed result (e.g., '100% guaranteed', 'visa guaranteed'). Real scholarships select through review, and no one can guarantee a visa."
             if lang == "en"
-            else "โพสต์นี้มีการใช้ถ้อยคำรับรองผล (เช่น 'การันตีได้ทุน 100%') โดยปกติทุนการศึกษาที่ถูกต้องจะมีกระบวนการคัดเลือกตามคุณสมบัติ"
+            else "โพสต์นี้ใช้คำรับรองผล (เช่น 'การันตีได้ทุน 100%' หรือ 'ได้วีซ่าแน่นอน') ทุนจริงมีการคัดเลือกตามคุณสมบัติ และไม่มีใครรับรองผลวีซ่าได้"
         )
 
     if "private_chat" in flags:

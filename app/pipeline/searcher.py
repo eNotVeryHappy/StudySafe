@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import asyncio
+import re
 from typing import Literal
 from urllib.parse import urlparse
 
@@ -144,6 +145,49 @@ def apply_channel_matches(apply_domains: list[str], official_domains: list[str])
     return all(any(_domain_matches(a, o) for o in official_domains) for a in apply_domains)
 
 
+_GENERIC_WORDS = {
+    "scholarship", "scholarships", "programme", "program", "official", "fully", "funded", "master's",
+    "masters", "degree", "university", "government", "study", "abroad", "apply", "application",
+    "ทุน", "ทุนการศึกษา", "รับสมัคร", "เปิดรับสมัคร", "ทุนรัฐบาล", "ปริญญาโท", "ปริญญาตรี",
+}
+
+
+def _name_keywords(extracted: ExtractedScholarship) -> list[str]:
+    """Distinctive words from the post's scholarship name and provider, for matching search results."""
+    not_specified = {"not specified", "ไม่ระบุในโพสต์"}
+    words: list[str] = []
+    for field in (extracted.name, extracted.provider):
+        if not field or field.lower() in not_specified:
+            continue
+        for w in re.split(r"[\s/()\[\],:;\-\u2014|]+", field.lower()):
+            w = w.strip(".'\"")
+            if len(w) < 3 or w.startswith("@") or w.isdigit() or w in _GENERIC_WORDS or w in words:
+                continue
+            if re.fullmatch(r"\d{4}(?:/\d{2,4})?", w):
+                continue
+            words.append(w)
+    return words
+
+
+def result_is_about_post(url: str, title: str, snippet: str, extracted: ExtractedScholarship) -> bool:
+    """A search result may stand as the official page only if it is about this post's scholarship.
+
+    It must sit on a curated domain of a provider the post names, or its title and snippet must
+    share distinctive words with the post's scholarship name or provider. Any .ac.th or .go.th
+    page that a search happens to return is not enough.
+    """
+    domain = extract_domain(url)
+    for prov in providers_named_in(extracted):
+        if any(_domain_matches(domain, d) for d in prov.get("domains", [])):
+            return True
+    keywords = _name_keywords(extracted)
+    if not keywords:
+        return False
+    text = f"{title} {snippet}".lower()
+    hits = sum(1 for k in keywords if k in text)
+    return hits >= min(2, len(keywords))
+
+
 def _ddgs_search_sync(query: str, max_results: int = 6) -> list[dict]:
     try:
         with DDGS() as ddgs:
@@ -219,7 +263,11 @@ async def search_independent_sources(
         if stype is None:
             continue
 
-        if official_candidate is None and stype in ("official_site", "government", "university", "foundation"):
+        if (
+            official_candidate is None
+            and stype in ("official_site", "government", "university", "foundation")
+            and result_is_about_post(url, title, snippet, extracted)
+        ):
             official_candidate = (url, title, stype)
 
         track_record.append(

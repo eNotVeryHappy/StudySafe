@@ -38,7 +38,7 @@ def test_demo_mode_replays_every_demo_without_network(monkeypatch):
                     assert r.status_code == 422  # the .xyz site does not resolve; saved as a failed fetch
                     continue
                 status = r.json()["header"]["overall_status"]
-                expected = {"demo_1": "warning_signs", "demo_6": "not_enough_evidence"}.get(demo["id"], "evidence_found")
+                expected = {"demo_1": "warning_signs", "demo_6": "not_enough_evidence", "demo_7": "warning_signs"}.get(demo["id"], "evidence_found")
                 assert status == expected, (demo["id"], lang, status)
     demo_cache.reset()
 

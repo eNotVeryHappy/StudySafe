@@ -93,3 +93,30 @@ def test_thai_labels_and_no_safe_wording_anywhere_in_output():
         assert data["header"]["overall_status_label"] in ("พบหลักฐานรองรับ", "หลักฐานยังไม่พอ", "พบสัญญาณเสี่ยง")
         dumped = json.dumps(data, ensure_ascii=False).lower().replace("studysafe", "")
         assert not re.search(r"\bsafe\b|ปลอดภัย", dumped), "verdict wording must not say safe"
+
+
+FINLAND_JOB_POST = (
+    "รับสมัครงานแพ็กปลาฟินแลนด์ รายได้ 80,000 บาท/เดือน ไม่ต้องมีประสบการณ์\n"
+    "ค่าวีซ่า 35,000 บาท ค่าประกัน 15,000 บาท ทักไลน์ @finjob"
+)
+UNRELATED_UNIVERSITY_RESULTS = [
+    {
+        "title": "รับสมัครนักศึกษาระดับบัณฑิตศึกษา มหาวิทยาลัยเชียงใหม่",
+        "href": "https://admission.reg.cmu.ac.th/graduate/",
+        "body": "ประกาศรับสมัครปริญญาโท ปีการศึกษา 2569",
+    }
+]
+
+
+def test_unrelated_university_page_is_not_the_official_page():
+    data = _check(FINLAND_JOB_POST, UNRELATED_UNIVERSITY_RESULTS, lang="th")
+    assert data["section_b"]["found"] is False
+    assert data["header"]["overall_status"] == "warning_signs"
+
+
+def test_overseas_job_fees_and_line_contact_are_flagged():
+    flags = detect_observation_flags(FINLAND_JOB_POST)
+    assert "upfront_fee" in flags
+    assert "private_chat" in flags
+    assert "upfront_fee" in detect_observation_flags("งานฟาร์มออสเตรเลีย จ่ายค่านายหน้า 150,000 บาท")
+    assert "guaranteed_award" in detect_observation_flags("ได้วีซ่าแน่นอน")
